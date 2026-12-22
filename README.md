@@ -1,7 +1,7 @@
 # Transit ridership map
 
 An interactive map and ranked list of how heavily every Metro Vancouver bus, SkyTrain, SeaBus and West Coast Express
-route is used, 2016 to 2025. It is the `/transit/` section of [Pattullometrics](https://pattullometrics.pages.dev/transit/),
+route and station is used, 2016 to 2025. It is the `/transit/` section of [Pattullometrics](https://pattullometrics.pages.dev/transit/),
 whose deploy job copies `site/` from this repo.
 
 `site/` is static and complete. To run it: `python -m http.server 8000 -d site`, then open http://localhost:8000
@@ -22,6 +22,11 @@ by the report each file was published with.
 
 - TransLink changed how it counts bus boardings in 2022 (counters on buses before, Compass Card data since).
 - Canada Line totals for 2016 and 2017 were read from the 2018 rail dashboard; Expo/Millennium is the SkyTrain station total less that.
+- TransLink publishes Expo and Millennium as one total. The split is an estimate from station boardings: one-line stations count
+  toward their line, and the three shared stations are divided by the passengers each line carries beside them. For 2017 it gives
+  73/13/13% (Expo only, Millennium only, shared); TransLink's 2017 review says 75/13/12%.
+- Station boardings and exits by hour are weekday averages: 2016 to 2019 and 2022 to 2025 (West Coast Express from 2018).
+- Colours are TransLink's line colours from its schedule data; light blue for local buses is ours. The map can also colour by ridership.
 - The 95, 96, 239 and 43 became the R5, R1, R2 and R4. Their 2018 totals under the old and new numbers agree.
 - Every year is drawn on the current route shapes. Route 222's is from
   [translink-derived-datasets](https://github.com/carsonyl/translink-derived-datasets).

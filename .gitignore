@@ -2,3 +2,4 @@ gtfs/
 *.zip
 node_modules/
 __pycache__/
+.claude/

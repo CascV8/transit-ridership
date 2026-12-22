@@ -21,9 +21,15 @@ for f,yc,lc,cols,years in(('source/2022/*bus_keyindicators_year.csv','Year','lin
 # the SkyTrain lines should add up to their stations in every year
 for y in range(2016,2026):
     for k in('wk','yr'):
-        a=sum(R[i]['y'][str(y)].get(k) or 0 for i in('canada-line','expo-millennium'));b=sum(f['properties'].get(f'{k}{y}') or 0 for f in N if f['properties'].get('sys')=='sky')
+        a=sum(R[i]['y'][str(y)].get(k) or 0 for i in('canada-line','expo-line','millennium-line'));b=sum(f['properties'].get(f'{k}{y}') or 0 for f in N if f['properties'].get('sys')=='sky')
         n+=1
         if a and abs(a-b)/a>.005:bad.append(('stations vs lines',y,k,round(a),round(b)))
+# each station's hours should add up to its weekday total
+for r in R.values():
+    for y,e in r['y'].items():
+        if r['mode']=='station' and 'hour' in e:
+            n+=1
+            if abs(sum(e['hour'])-e['wk'])>max(15,.015*e['wk']):bad.append(('hours',r['id'],y,sum(e['hour']),e['wk']))
 for r in R.values():
     if r['map'] and not any(f['properties'].get('id')==r['id'] for f in N):bad.append(('no line',r['id']))
 print(n,'values checked,',len(bad),'mismatches');print(*bad[:20],sep='\n');sys.exit(bool(bad))
