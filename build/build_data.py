@@ -1,0 +1,275 @@
+"""Build site/routes.json and site/network.json.
+usage: python -I build_data.py <source dir> <unzipped gtfs dir> <out dir>
+Each year comes from the report noted beside it below; see README.md for what each report covers."""
+import csv,sys,re,json,math,glob,os,zipfile,collections as C
+T,G,OUT=sys.argv[1:]
+def rd(p):
+    raw=open(p,'rb').read()
+    try:t=raw.decode('utf-8-sig')
+    except UnicodeDecodeError:t=raw.decode('cp1252')
+    return csv.DictReader(t.splitlines())
+def src(y,n):
+    f=glob.glob(f'{T}/{y}/{n}');assert len(f)==1,(y,n,f);return list(rd(f[0]))
+def xl(p):
+    z=zipfile.ZipFile(p);ss=[re.sub('<[^>]+>','',x) for x in re.findall(r'<si>(.*?)</si>',z.read('xl/sharedStrings.xml').decode(),re.S)]
+    return [[ss[int(v)] if 't="s"' in a else v for a,v in re.findall(r'<c ([^>]*)><v>(.*?)</v>',r)] for r in re.findall(r'<row .*?</row>',z.read('xl/worksheets/sheet1.xml').decode(),re.S)]
+norm=lambda s:re.sub(r'^0+','',s)
+def num(v,d=1):
+    v=(v or '').replace(',','').strip()
+    return None if v in('','NULL','-') or v[0] in '<R' else round(float(v),d) if d else round(float(v))
+D={'MF':'wk','Mon-Fri':'wk','Sat':'sat','SAT':'sat','Sun/Hol':'sun','SUN':'sun'}
+YEARS=[str(y) for y in range(2016,2026)]
+# ---- gtfs
+routes={r['route_id']:r for r in rd(G+'/routes.txt')}
+byshort={norm(r['route_short_name']):r for r in routes.values() if r['route_short_name']}
+trips=list(rd(G+'/trips.txt'))
+shp=C.defaultdict(list)
+for r in rd(G+'/shapes.txt'):
+    shp[r['shape_id']].append((int(r['shape_pt_sequence']),float(r['shape_pt_lon']),float(r['shape_pt_lat']),float(r['shape_dist_traveled'] or 0)))
+for s in shp.values(): s.sort()
+def simp(p,eps=4e-5):
+    if len(p)<3:return p
+    k=math.cos(math.radians(49.2));keep={0,len(p)-1};st=[(0,len(p)-1)]
+    while st:
+        a,b=st.pop();ax,ay=p[a][0]*k,p[a][1];bx,by=p[b][0]*k,p[b][1];dx,dy=bx-ax,by-ay;L=dx*dx+dy*dy;m=0;mi=None
+        for i in range(a+1,b):
+            x,y=p[i][0]*k,p[i][1];t=0 if L==0 else max(0,min(1,((x-ax)*dx+(y-ay)*dy)/L))
+            d=math.hypot(x-ax-t*dx,y-ay-t*dy)
+            if d>m:m,mi=d,i
+        if m>eps:keep.add(mi);st+=[(a,mi),(mi,b)]
+    return [p[i] for i in sorted(keep)]
+rnd=lambda p:[[round(x,5),round(y,5)] for x,y in p]
+use=C.defaultdict(C.Counter)
+for t in trips:
+    if t['shape_id']:use[(t['route_id'],t['direction_id'])][t['shape_id']]+=1
+def lines(rid):
+    out=[]
+    for d in '01':
+        c=use.get((rid,d))
+        if not c:continue
+        n=sum(c.values())
+        for i,(s,k) in enumerate(c.most_common(4)):
+            if i==0 or k/n>=.15: out.append(rnd(simp([(x[1],x[2]) for x in shp[s]])))
+    return out
+feats=[];recs=[]
+def feat(geom,**p):feats.append({'type':'Feature','properties':p,'geometry':geom})
+# ---- bus
+B=C.defaultdict(dict)   # label -> year -> measures
+lab=lambda l:'/'.join(norm(p) for p in l.split('/'))
+KEYS=['yr','wk','sat','sun','bph','crowd','load','otp','bunch','kmh']
+def bus(rows,ycol,lcol,cols,years):
+    for r in rows:
+        if r[ycol] in years:
+            m={k:num(r[c],0 if k in('yr','wk','sat','sun') else 1) for k,c in zip(KEYS,cols)}
+            if any(v is not None for v in m.values()):B[lab(r[lcol])][r[ycol]]=m
+bus(src(2022,'tspr2022_bus_keyindicators_year.csv'),'Year','line_no',['Annual_Boardings','Avg Daily Brdgs MF','Avg Daily Brdgs Sat','Avg Daily Brdgs SunHol','Average_Boarding_Per_Revenue_Hour','Perc_Trips_w_Overcrowding','Average_Peak_Load_Factor','On_Time_Performance_Percentage','Bus_Bunching_Percentage','AVG_speed_km_per_hr'],{'2018','2019','2022'})
+bus(src(2025,'tspr2025_bus_yearline.csv'),'CalendarYear','Lineno_renamed',['AnnualBoardings','AVG_Daily_Boardings_MF','AVG_Daily_Boardings_Sat','AVG_Daily_Boardings_SunHol','Average_Boarding_Per_Revenue_Hour','Perc_Trips_w_Overcrowding','Average_Peak_Load_Factor','On_Time_Performance_Percentage','Bus_Bunching_Percentage','AVG_speed_km_per_hr'],{'2023','2024','2025'})
+# fall 2020 and fall 2021: daily boardings only
+for y,f in((2020,'tspr-2020---avg-daily-bus*.csv'),(2021,'tspr-fall-2021-avg-daily-bus*.csv')):
+    for r in src(y,f):
+        v=num(r['AvgDailyBoardings'],0)
+        if v is not None:B[lab(r['Route'])].setdefault(str(y),{})[D[r['DayType']]]=v
+# 2017, and the routes the 2018 spreadsheet leaves out (NightBus and others): yearly totals from the PDF reports' ranked tables.
+# Renames shown by equal 2018 totals in the PDF (old number) and the spreadsheet (new number).
+RENAMED={'96':'R1','95':'R5','239':'R2','43':'R4'}
+for y in('2017','2018'):
+    for r in src(2017,f'bus_annual_boardings_{y}_from_pdf.csv'):
+        l=lab(r['Route'])
+        if l=='SeaBus' or (y=='2018' and (l in RENAMED or l in('246','68/70') or y in B.get(l,{}))):continue
+        m={'yr':num(r['AnnualBoardings'],0)}
+        if l in RENAMED:m['was']=l;l=RENAMED[l]
+        B[l][y]=m
+# TransLink reports these pairs together in the spreadsheets but apart in 2017, 2020 and 2021: add them up
+for pair in [l for l in list(B) if '/' in l]:
+    a,b=pair.split('/')
+    for y in('2017','2020','2021'):
+        pa,pb=B.get(a,{}).get(y),B.get(b,{}).get(y)
+        if pa and pb and y not in B[pair]:
+            B[pair][y]={k:pa[k]+pb[k] for k in pa if k in pb}
+            del B[a][y],B[b][y]
+    for x in(a,b):
+        if x in B and not B[x]:del B[x]
+# how full, by time of day, fall weekdays, busier direction
+BAND={'04:00-06:00':'4','06:00-09:00':'6','09:00-15:00':'9','15:00-18:00':'15','18:00-21:00':'18','21:00-24:00':'21','24:00-04:00':'24'}
+def prof(l,y,h,v):
+    if v is not None and y in B.get(l,{}):
+        p=B[l][y].setdefault('prof',{});p[h]=max(p.get(h,0),round(v))
+for r in src(2025,'tspr2025_bus_peakload*.csv'):
+    if r['Season']=='Fall' and r['DayType']=='MF':prof(lab(r['Lineno_renamed']),r['SeasonYear'],r['HourRange'],num(r['Average_Peak_Load_Factor']))
+for r in xl(glob.glob(T+'/2022/*timerange.xlsx')[0])[1:]:
+    if len(r)==16 and r[2]=='MF' and r[3]=='Fall':
+        for v in(r[13],r[15]):prof(lab(r[1]),r[0],BAND[r[4]],None if v=='NULL' else float(v)*100)
+OLDNAME={}
+rows=list(csv.reader(open(glob.glob(T+'/2019/*bus-key*')[0],encoding='utf-8-sig')))
+for r in rows[1:]:
+    if r and r[0]:OLDNAME[lab(r[0])]=re.sub(r'\b(Stn|Exch|Ubc|Sfu|Bcit)\b',lambda m:{'Ubc':'UBC','Sfu':'SFU','Bcit':'BCIT'}.get(m[0],m[0]),r[2].strip().title())
+SEASONAL={'42':'Spanish Banks (seasonal)','150':'White Pine Beach (seasonal)','179':'Buntzen Lake (seasonal)','222':'Metrotown / Phibbs Exchange'}
+nomap=[];oldused=[]
+def oldshape(p):
+    ml=[]
+    for f in sorted(glob.glob(f'{T}/old-shapes/{p.zfill(3)}-*.geojson')):
+        j=json.load(open(f,encoding='utf8'))
+        for q in ([j] if j['type']=='Feature' else j['features']):
+            gm=q['geometry']
+            for l in ([gm['coordinates']] if gm['type']=='LineString' else gm['coordinates']):ml.append(rnd(simp([(c[0],c[1]) for c in l])))
+    if ml:oldused.append(p)
+    return ml
+for label,y in B.items():
+    parts=label.split('/');g=[byshort[p] for p in parts if p in byshort];ident='route-'+'-'.join(parts).lower()
+    name=' + '.join(dict.fromkeys(x['route_long_name'] for x in g)) or SEASONAL.get(label) or OLDNAME.get(label) or ' + '.join(OLDNAME[p] for p in parts if p in OLDNAME) or ('Community shuttle' if label[0]=='C' else 'Discontinued route')
+    ml=[l for x in g for l in lines(x['route_id'])]
+    if not ml:ml=[l for p in parts for l in oldshape(p)]
+    if ml:feat({'type':'MultiLineString','coordinates':ml},id=ident)
+    else:nomap.append(label)
+    recs.append(dict(id=ident,label=label,name=name,mode='rapid' if label[0]=='R' else 'night' if label[0]=='N' else 'bus',map=bool(ml),former=not g,y=dict(sorted(y.items()))))
+# ---- rail + seabus + wce
+rl={r['route_long_name']:i for i,r in routes.items() if r['route_type']!='3'}
+stops={s['stop_id']:s for s in rd(G+'/stops.txt')}
+parent=lambda s:stops[s['parent_station']] if s['parent_station'] else s
+railtrip={}
+for t in trips:
+    if t['route_id'] in(rl['Canada Line'],rl['Expo Line'],rl['Millennium Line']) and t['shape_id']:railtrip.setdefault((t['route_id'],t['shape_id']),t['trip_id'])
+want={v:k for k,v in railtrip.items()};seq=C.defaultdict(list)
+_f=open(G+'/stop_times.txt',encoding='utf-8-sig');_h=next(_f)
+for r in csv.DictReader([_h]+[l for l in _f if l[:l.index(',')] in want]):
+    seq[r['trip_id']].append((int(r['stop_sequence']),float(r['shape_dist_traveled'] or 0),r['stop_id']))
+def key(n):
+    n=re.sub(r'\s+(stn|station)\b.*$','',n.lower()).replace('avenue','').replace('av','') if not n.lower().startswith('vancouver') else 'vancouver city'
+    n=re.sub(r'[^a-z0-9]','',n.replace(' st','').replace('street',''))
+    for a,b in(('commercial','comm'),('waterfront','waterfront'),('brentwood','brentwood'),('lougheed','lougheed'),('production','production'),('stadium','stadium'),('main','main'),('joyce','joyce'),('29th','29'),('22nd','22'),('lafarge','lafarge'),('mood','moody'),('sperling','sperling'),('seaisland','seaisland'),('yvr','yvr'),('coquitlam','coqu'),('langara','langara'),('oakridge','oakridge'),('richmondbrig','brighouse'),('vancouvercity','vcc_ctr')):
+        if n.startswith(a):return b
+    return n
+cut={}
+for tid,s in seq.items():
+    s.sort();rid,sid=want[tid];pts=shp[sid]
+    for (_,d0,a),(_,d1,b) in zip(s,s[1:]):
+        ka,kb=key(parent(stops[a])['stop_name']),key(parent(stops[b])['stop_name']);k=frozenset((ka,kb))
+        if k in cut or len(k)<2:continue
+        def at(d):
+            for p,q in zip(pts,pts[1:]):
+                if p[3]<=d<=q[3]:
+                    f=0 if q[3]==p[3] else (d-p[3])/(q[3]-p[3]);return(p[1]+f*(q[1]-p[1]),p[2]+f*(q[2]-p[2]))
+            return(pts[-1][1],pts[-1][2])
+        cut[k]=rnd(simp([at(d0)]+[(p[1],p[2]) for p in pts if d0<p[3]<d1]+[at(d1)],2e-5))
+# Capstan opened in Dec 2024: before that trains ran Aberdeen - Bridgeport directly
+_a,_b=cut[frozenset(('aberdeen','capstan'))],cut[frozenset(('capstan','bridgeport'))]
+if _a[-1]!=_b[0]:
+    if _a[0]==_b[0] or math.dist(_a[0],_b[0])<math.dist(_a[-1],_b[0]):_a=_a[::-1]
+    if math.dist(_a[-1],_b[-1])<math.dist(_a[-1],_b[0]):_b=_b[::-1]
+cut[frozenset(('aberdeen','bridgeport'))]=_a+_b
+seg=C.defaultdict(lambda:C.defaultdict(float));meta={}
+def segrow(yr,mode,day,a,b,d,v):
+    k=(mode,frozenset((key(a),key(b))))
+    if len(k[1])<2:return
+    seg[k][D[day]+yr]+=float(v)
+    if d=='Inbound' or k not in meta:meta[k]=(a,b)
+for r in src(2019,'*raildaily-passenger*'):
+    if r['Year'] in('2016','2017','2018'):segrow(r['Year'],r['Line'],r['DayType'],r['FromStn_Long'],r['ToStn_Long'],r['SegDir'],r['AvgDailyTravs'])
+for y,years in((2023,{'2019','2022'}),(2025,{'2023','2024','2025'})):
+    for r in src(y,'*rail_avgdailypassengervol*'):
+        if r['TravYear'] in years:segrow(r['TravYear'],r['SegMode'],r['DayType'],r['FromStn_Long'],r['ToStn_Long'],r['SegDir'],r['AvgDailyVol'])
+clean=lambda s:re.sub(r' Stn.*$','',s).replace('29th Av','29th Avenue').replace('Moody Center','Moody Centre').replace('Commercial Drive','Commercial-Broadway').replace('22nd St','22nd Street')
+miss=[]
+for k,v in seg.items():
+    if k[1] not in cut:miss.append(meta[k]);continue
+    a,b=map(clean,meta[k])
+    feat({'type':'LineString','coordinates':cut[k[1]]},id='canada-line' if k[0]=='C' else 'expo-millennium',seg=f'{a} – {b}',**{x:round(n) for x,n in v.items()})
+hourly=C.defaultdict(lambda:C.defaultdict(lambda:[0]*24))
+def hrow(yr,m,a,b,d,h,v):
+    # both directions share one From/To pair (the inbound order); Direction tells them apart
+    hourly[(m,yr)][' to '.join([clean(a),clean(b)][::1 if d=='Inbound' else -1])][int(h)]=round(float(v))
+for r in src(2022,'*rollinghour*'):
+    if r['DayType']=='MF' and r['Minute_15'] in('0','00'):hrow(r['Year'],r['Line'],r['FromStn_Long'],r['ToStn_Long'],r['Direction'],r['Hour_24'],r['AvgHrlyVol'])
+for r in src(2025,'*rollinghour*'):
+    if r['DayType']=='MF' and r['Minute_15']=='0':hrow(r['TravYear'],r['SegMode'],r['FromStn_Long'],r['ToStn_Long'],r['Direction'],r['Hour_24'],r['AvgHrlyVol'])
+LINE={'Canada Line':('canada-line','C','Canada','Canada Line'),'Expo/Millennium':('expo-millennium','M','Expo/Mill','Expo and Millennium Lines'),'West Coast Express':('west-coast-express','W','WCE','West Coast Express')}
+which=lambda s:LINE[next(k for k in LINE if s.startswith(k))]
+rr={i:dict(id=i,label=l,name=n,mode='rail',map=True,former=False,y={}) for i,_,l,n in LINE.values()}
+def rail(i,y):return rr[i]['y'].setdefault(y,{})
+fl=lambda v:float(v.replace(',','')) if v and v.strip() not in('','NULL') else 0
+# 2016-17: the report's dashboard gives the Canada Line; the rest of the SkyTrain station total is Expo/Millennium
+CANADA={'2016':(43526000,133300,95800,81200),'2017':(46253000,140300,107700,88400)}
+tot=C.defaultdict(float)
+for r in src(2019,'*skytrainannual*'):tot[r['Calendar_Year'],'yr']+=fl(r['Annual_Station_Boardings'])
+for r in src(2019,'*skytraindaily-boardings*'):tot[r['Calendar_Year'],D[r['Day_Type']]]+=fl(r['Average_Daily_Station_Boardings'])
+for y,c in CANADA.items():
+    for k,v in zip(('yr','wk','sat','sun'),c):rail('canada-line',y)[k]=v;rail('expo-millennium',y)[k]=round(tot[y,k]-v,-3 if k=='yr' else -2)
+for r in src(2019,'*west-coast*'):
+    if r['Calendar_Year'] in CANADA and r['Day_Type']=='MF':e=rail('west-coast-express',r['Calendar_Year']);e['wk']=e.get('wk',0)+round(fl(r['Average_Daily_Station_Boardings']))
+for r in src(2022,'*annual_boarding_by_line*'):
+    i=which(r['Line'])[0];e=rail(i,r['Calendar_Year']);e['yr']=e.get('yr',0)+round(fl(r['Annual_Boardings']))
+    if i!='west-coast-express' or r['Day_Type']=='MF':e[D[r['Day_Type']]]=round(fl(r['Average_Daily_Boardings']))
+for y,f in((2020,'*avg-daily-skytrain*'),(2021,'*avg-daily-skytrain*')):
+    for r in src(y,f):
+        e=rail(which(r['Mode/Line'])[0],str(y));k=D[r['DayType']];e[k]=e.get(k,0)+round(fl(r['AvgDailyBoardings']))
+for r in src(2025,'*rail_ridership*'):
+    e=rail(which(r['Mode'])[0],r['CalendarYear']);e.update(yr=num(r['Annual_Boardings'],0),wk=num(r['AvgBrdgs_MF'],0),sat=num(r['AvgBrdgs_Sat'],0),sun=num(r['AvgBrdgs_SunHol'],0))
+for i,m,_,_ in LINE.values():
+    for y,e in rr[i]['y'].items():
+        h=hourly.get((m,y))
+        if h:b=max(h,key=lambda z:max(h[z]));e['hour']=h[b];e['hourAt']=b
+def h12(s):
+    m=re.match(r'(\d+):00(?: (AM|PM))? to \d+:00 (AM|PM)',s)
+    return int(m[1])%12+(12 if (m[2] or m[3])=='PM' else 0)
+wh=C.defaultdict(lambda:[0]*24)
+for y,f,c,dc in((2022,'*wce_avgdaily*','Calendar_Year','Day_Type'),(2025,'*wce_yearstationdaytypehourly*','CalendarYear','DayType')):
+    for r in src(y,f):
+        if r[dc]=='MF':wh[r[c]][h12(r['Hour'])]+=fl(r['Average_Daily_Station_Boardings'])
+for yr,h in wh.items():rail('west-coast-express',yr).update(hour=[round(x) for x in h],hourAt='all stations')
+sb=dict(id='seabus',label='SeaBus',name='Waterfront to Lonsdale Quay',mode='rail',map=True,former=False,y={})
+IND={'Annual Boardings':('yr',1),'Average Boardings per Revenue Hour':('bph',1),'Average Daily Boardings by Day Type: Mon-Fri':('wk',1),'Average Daily Boardings by Day Type: Saturday':('sat',1),'Average Daily Boardings by Day Type: Sunday/Holidays':('sun',1),'Peak Passenger Load (Factor)':('load',100)}
+for y,k,v in xl(glob.glob(T+'/2019/*seabus-annual*.xlsx')[0])[1:]:
+    if y in YEARS and k.strip() in IND:a,m=IND[k.strip()];x=float(v)*m;sb['y'].setdefault(y,{})[a]=round(x,1) if a in('bph','load') else round(x)
+for y,f,c,cols in((2022,'*seabus_keyindicators_year.csv','Year',['Annual_APC_Boardings','AVG_Daily_APC_Boardings_MF','AVG_Daily_APC_Boardings_Sat','AVG_Daily_APC_Boardings_SunHol','Average_APC_Boarding_Per_Revenue_Hour','Average_Peak_Load_Factor']),(2025,'*seabus_year.csv','CalendarYear',['AnnualBoardings','AVG_Daily_Boardings_MF','AVG_Daily_Boardings_Sat','AVG_Daily_Boardings_SunHol','Boarding_Per_Revenue_Hours','AvgPkLoadFactor'])):
+    for r in src(y,f):sb['y'][r[c]]={k:num(r[q],1 if k in('bph','load') else 0) for k,q in zip(('yr','wk','sat','sun','bph','load'),cols)}
+for r in src(2021,'*seabus*'):e=sb['y'].setdefault('2021',{});k=D[r['DayType']];e[k]=e.get(k,0)+int(r['AvgDailyBoardings'])
+def sbh(y,h,v):
+    e=sb['y'][y];e.setdefault('hour',[0]*24);e['hourAt']='both directions, fall';e['hour'][int(h)%24]+=round(float(v))
+for r in src(2019,'*seabuspassenger*'):
+    if r['Year'] in('2017','2018') and r['Sheet']=='Fall' and r['Day_Type']=='Mon-Fri':sbh(r['Year'],r['Start_Hour_24'],r['Hourly Volume'])
+for y,f,c,s,d,h,years in((2022,'*seabus_hourly*','SheetYear','SheetSeason','DayType','Hour_24',{'2019','2022'}),(2025,'*seabus_capvol*','SeasonYear','Season','day_type','Hourly',{'2023','2024','2025'})):
+    for r in src(y,f):
+        if r[c] in years and r[s]=='Fall' and r[d]=='MF':sbh(r[c],r[h],r['AvgDailyVolume'])
+for e in list(rr.values())+[sb]:e['y']=dict(sorted(e['y'].items()))
+recs+=list(rr.values())+[sb]
+feat({'type':'MultiLineString','coordinates':lines(rl['SeaBus'])},id='seabus')
+feat({'type':'MultiLineString','coordinates':lines(rl['West Coast Express'])},id='west-coast-express')
+# ---- stations
+sp={}
+for s in stops.values():
+    if s['location_type']=='1':sp[key(s['stop_name'])]=(s['stop_name'],float(s['stop_lon']),float(s['stop_lat']))
+stn={}
+def st(name,sysm,y,k,v):
+    q=key(name)
+    if q not in sp:
+        if ('station',name) not in miss:miss.append(('station',name))
+        return
+    if v is None:return
+    e=stn.setdefault((q,sysm),{'name':sp[q][0],'sys':sysm,'xy':[round(sp[q][1],5),round(sp[q][2],5)]});e[k+y]=e.get(k+y,0)+v
+for r in src(2019,'*skytrainannual*'):
+    if r['Calendar_Year'] in CANADA:st(r['Station_Name'],'sky',r['Calendar_Year'],'yr',num(r['Annual_Station_Boardings'],0))
+for r in src(2019,'*skytraindaily-boardings*'):
+    if r['Calendar_Year'] in CANADA:st(r['Station_Name'],'sky',r['Calendar_Year'],D[r['Day_Type']],num(r['Average_Daily_Station_Boardings'],0))
+for r in src(2019,'*west-coast*'):
+    if r['Calendar_Year'] in CANADA and r['Day_Type']=='MF':st(r['Station_Name'],'wce',r['Calendar_Year'],'wk',num(r['Average_Daily_Station_Boardings'],0))
+for r in src(2022,'*skytrain_boardings*'):st(r['Station_Name'],'sky',r['Calendar_Year'],'yr',num(r['Annual_Station_Boardings'],0))
+for r in src(2022,'*skytrain_avgdaily*'):st(r['Station_Name'],'sky',r['Calendar_Year'],D[r['Day_Type']],num(r['Average_Daily_Station_Boardings'],0))
+for r in src(2022,'*wce_boardings*'):st(r['Station_Name'],'wce',r['Calendar_Year'],'yr',num(r['Annual_Station_Boardings'],0))
+wd=C.defaultdict(float)
+for r in src(2022,'*wce_avgdaily*'):
+    if r['Day_Type']=='MF':wd[r['Station_Name'],r['Calendar_Year']]+=fl(r['Average_Daily_Station_Boardings'])
+for (n,y),v in wd.items():st(n,'wce',y,'wk',round(v))
+for y in(2020,2021):
+    for r in src(y,'*avg-daily-skytrain*'):
+        w=r['Mode/Line'].startswith('West')
+        if not w or r['DayType']=='Mon-Fri':st(r['Station'],'wce' if w else 'sky',str(y),D[r['DayType']],num(r['AvgDailyBoardings'],0))
+for f,sysm in(('*skytrain_yearstation.csv','sky'),('*wce_yearstation.csv','wce')):
+    for r in src(2025,f):
+        for k,c in(('yr','AnnualStationBrdgs'),('wk','AvgStationBrdgs_MF'),('sat','AvgStationBrdgs_Sat'),('sun','AvgStationBrdgs_SunHol')):st(r['StationName'],sysm,r['CalendarYear'],k,num(r.get(c),0))
+for e in stn.values():
+    xy=e.pop('xy');feats.append({'type':'Feature','properties':{**e,'station':1},'geometry':{'type':'Point','coordinates':xy}})
+dump=lambda rows:'[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in rows)+'\n]\n'
+open(OUT+'/routes.json','w',encoding='utf8').write(dump(recs));open(OUT+'/network.json','w',encoding='utf8').write(dump(feats))
+print('records',len(recs),'features',len(feats),'segments',sum('seg' in f['properties'] for f in feats),'stations',len(stn))
+print('no map',len(nomap),nomap,'\nold shapes',oldused,'\nper year',{y:(sum(y in r['y'] for r in recs),sum((r['y'].get(y) or {}).get('wk') is not None for r in recs),sum((r['y'].get(y) or {}).get('yr') is not None for r in recs)) for y in YEARS},'\nmissing',miss)
+ids=[r['id'] for r in recs];print('unique ids',len(ids)==len(set(ids)))

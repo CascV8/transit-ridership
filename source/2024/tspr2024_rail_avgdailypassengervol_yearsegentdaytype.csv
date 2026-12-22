@@ -1,0 +1,985 @@
+﻿TravYear,SegMode,DayType,FromStn_Short,ToStn_Short,FromStn_Long,ToStn_Long,SegDir,SegID,AvgDailyVol
+2022,C,MF,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,12489.66704
+2022,C,MF,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,12322.34838
+2022,C,MF,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,25661.07564
+2022,C,MF,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,24971.32067
+2022,C,MF,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,21296.43756
+2022,C,MF,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,21451.96126
+2022,C,MF,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,26980.56815
+2022,C,MF,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,26496.63514
+2022,C,MF,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,10922.84026
+2022,C,MF,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,10589.21433
+2022,C,MF,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,25724.04555
+2022,C,MF,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,25593.87538
+2022,C,MF,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,24355.03549
+2022,C,MF,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,24442.93166
+2022,C,MF,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,25954.97115
+2022,C,MF,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,25526.70032
+2022,C,MF,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,25898.13413
+2022,C,MF,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,24822.46599
+2022,C,MF,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,8415.712063
+2022,C,MF,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,7963.153792
+2022,C,MF,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,5899.801077
+2022,C,MF,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,5882.439924
+2022,C,MF,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,5855.069718
+2022,C,MF,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,6018.007249
+2022,C,MF,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,11263.00545
+2022,C,MF,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,10459.33957
+2022,C,MF,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,5797.060489
+2022,C,MF,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,5680.1218
+2022,C,MF,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,22311.16068
+2022,C,MF,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,21043.77562
+2022,C,Sat,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,10907.90578
+2022,C,Sat,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,10662.5426
+2022,C,Sat,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,22043.40024
+2022,C,Sat,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,20943.40841
+2022,C,Sat,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,19194.35702
+2022,C,Sat,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,19143.36945
+2022,C,Sat,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,22889.25197
+2022,C,Sat,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,21886.03878
+2022,C,Sat,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,9291.814893
+2022,C,Sat,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,8905.926442
+2022,C,Sat,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,21898.99554
+2022,C,Sat,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,21289.19296
+2022,C,Sat,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,21065.43034
+2022,C,Sat,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,20766.2963
+2022,C,Sat,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,22031.2332
+2022,C,Sat,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,21138.05668
+2022,C,Sat,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,22183.80264
+2022,C,Sat,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,20840.25999
+2022,C,Sat,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,6995.997692
+2022,C,Sat,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,6613.236703
+2022,C,Sat,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,5364.081255
+2022,C,Sat,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,5173.989709
+2022,C,Sat,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,6034.754427
+2022,C,Sat,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,6047.848009
+2022,C,Sat,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,9178.965272
+2022,C,Sat,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,8215.709919
+2022,C,Sat,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,5422.140931
+2022,C,Sat,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,5186.883487
+2022,C,Sat,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,18862.14027
+2022,C,Sat,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,17541.52805
+2022,C,Sun/Hol,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,8764.081367
+2022,C,Sun/Hol,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,8658.610715
+2022,C,Sun/Hol,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,17749.39765
+2022,C,Sun/Hol,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,17523.85461
+2022,C,Sun/Hol,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,16620.7492
+2022,C,Sun/Hol,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,16307.35276
+2022,C,Sun/Hol,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,18778.71208
+2022,C,Sun/Hol,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,18401.43791
+2022,C,Sun/Hol,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,7456.981119
+2022,C,Sun/Hol,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,7277.623997
+2022,C,Sun/Hol,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,18434.6471
+2022,C,Sun/Hol,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,17922.58237
+2022,C,Sun/Hol,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,17946.04625
+2022,C,Sun/Hol,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,17594.722
+2022,C,Sun/Hol,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,18329.14754
+2022,C,Sun/Hol,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,17803.84222
+2022,C,Sun/Hol,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,17800.19402
+2022,C,Sun/Hol,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,17396.0666
+2022,C,Sun/Hol,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,5684.424973
+2022,C,Sun/Hol,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,5487.587053
+2022,C,Sun/Hol,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,5765.371256
+2022,C,Sun/Hol,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,5203.794661
+2022,C,Sun/Hol,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,6261.677397
+2022,C,Sun/Hol,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,6047.258466
+2022,C,Sun/Hol,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,7455.859953
+2022,C,Sun/Hol,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,6871.042674
+2022,C,Sun/Hol,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,5854.17518
+2022,C,Sun/Hol,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,5228.197972
+2022,C,Sun/Hol,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,15269.00682
+2022,C,Sun/Hol,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,14656.00469
+2022,M,MF,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,13331.22376
+2022,M,MF,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,13470.48855
+2022,M,MF,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,10817.53157
+2022,M,MF,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,10857.33093
+2022,M,MF,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,13097.7744
+2022,M,MF,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,12763.45063
+2022,M,MF,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,10493.08615
+2022,M,MF,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,12361.23261
+2022,M,MF,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,16641.38178
+2022,M,MF,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,17158.97358
+2022,M,MF,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,48556.8338
+2022,M,MF,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,47902.17162
+2022,M,MF,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,7750.324855
+2022,M,MF,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,7831.054618
+2022,M,MF,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,1874.000834
+2022,M,MF,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,2117.028841
+2022,M,MF,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,36870.56469
+2022,M,MF,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,35397.21363
+2022,M,MF,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,41456.7302
+2022,M,MF,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,39814.80201
+2022,M,MF,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,13648.60358
+2022,M,MF,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,13184.59446
+2022,M,MF,GV,BU,Granville Stn,Burrard Stn,Inbound,26,24443.0096
+2022,M,MF,GV,BU,Granville Stn,Burrard Stn,Outbound,26,25633.37971
+2022,M,MF,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,25011.58658
+2022,M,MF,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,23748.38264
+2022,M,MF,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,12547.35669
+2022,M,MF,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,11971.62469
+2022,M,MF,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,8758.810037
+2022,M,MF,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,8797.207861
+2022,M,MF,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,43180.0624
+2022,M,MF,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,42862.99921
+2022,M,MF,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,10846.98265
+2022,M,MF,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,5151.136776
+2022,M,MF,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,11298.73186
+2022,M,MF,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,11141.19518
+2022,M,MF,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,11545.4274
+2022,M,MF,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,11681.27436
+2022,M,MF,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,12958.82676
+2022,M,MF,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,12834.05525
+2022,M,MF,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,1853.996201
+2022,M,MF,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,1911.320106
+2022,M,MF,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,4571.903639
+2022,M,MF,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,4418.659927
+2022,M,MF,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,9581.160355
+2022,M,MF,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,9493.555714
+2022,M,MF,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,45912.72485
+2022,M,MF,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,44904.78905
+2022,M,MF,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,41856.84121
+2022,M,MF,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,41482.11479
+2022,M,MF,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,45047.41516
+2022,M,MF,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,44639.41156
+2022,M,MF,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,37938.99352
+2022,M,MF,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,36770.64041
+2022,M,MF,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,42190.52845
+2022,M,MF,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,41837.89395
+2022,M,MF,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,11250.20261
+2022,M,MF,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,11063.9119
+2022,M,MF,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,15142.43704
+2022,M,MF,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,14362.56443
+2022,M,MF,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,43085.32532
+2022,M,MF,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,41378.44745
+2022,M,MF,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,14483.21196
+2022,M,MF,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,13893.56378
+2022,M,MF,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,14640.53701
+2022,M,MF,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,14640.3273
+2022,M,MF,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,21701.35589
+2022,M,MF,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,20918.29406
+2022,M,MF,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,11695.95516
+2022,M,MF,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,11400.85253
+2022,M,MF,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,29537.51901
+2022,M,MF,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,28530.11828
+2022,M,MF,ST,GV,Stadium Stn,Granville Stn,Inbound,46,39230.91077
+2022,M,MF,ST,GV,Stadium Stn,Granville Stn,Outbound,46,38698.27858
+2022,M,MF,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,44205.99963
+2022,M,MF,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,43858.01671
+2022,M,MF,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,38489.11207
+2022,M,MF,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,37100.89257
+2022,M,Sat,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,9022.700638
+2022,M,Sat,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,9051.516188
+2022,M,Sat,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,9068.111279
+2022,M,Sat,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,8915.210005
+2022,M,Sat,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,10235.75859
+2022,M,Sat,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,9622.679216
+2022,M,Sat,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,9471.429702
+2022,M,Sat,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,10835.39541
+2022,M,Sat,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,12958.59072
+2022,M,Sat,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,14563.15991
+2022,M,Sat,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,42661.5228
+2022,M,Sat,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,40217.27641
+2022,M,Sat,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,6287.565838
+2022,M,Sat,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,6227.75501
+2022,M,Sat,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,935.1733226
+2022,M,Sat,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,1045.246274
+2022,M,Sat,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,28016.43444
+2022,M,Sat,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,26654.66035
+2022,M,Sat,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,33178.57732
+2022,M,Sat,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,31082.91926
+2022,M,Sat,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,10699.564
+2022,M,Sat,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,9978.196532
+2022,M,Sat,GV,BU,Granville Stn,Burrard Stn,Inbound,26,19259.62698
+2022,M,Sat,GV,BU,Granville Stn,Burrard Stn,Outbound,26,19989.20038
+2022,M,Sat,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,18553.76208
+2022,M,Sat,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,17582.36522
+2022,M,Sat,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,9379.457029
+2022,M,Sat,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,8642.384338
+2022,M,Sat,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,7001.521329
+2022,M,Sat,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,6881.261381
+2022,M,Sat,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,36951.90512
+2022,M,Sat,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,35423.54911
+2022,M,Sat,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,7634.90618
+2022,M,Sat,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,3519.449316
+2022,M,Sat,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,8285.875743
+2022,M,Sat,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,7912.729999
+2022,M,Sat,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,7773.318734
+2022,M,Sat,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,7854.272201
+2022,M,Sat,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,8806.104946
+2022,M,Sat,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,8538.041699
+2022,M,Sat,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,1214.091828
+2022,M,Sat,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,1271.082865
+2022,M,Sat,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,3623.204253
+2022,M,Sat,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,3456.963897
+2022,M,Sat,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,7804.968042
+2022,M,Sat,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,7669.779046
+2022,M,Sat,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,40017.86198
+2022,M,Sat,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,37350.94899
+2022,M,Sat,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,36011.3161
+2022,M,Sat,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,34841.10056
+2022,M,Sat,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,38046.93529
+2022,M,Sat,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,36280.45193
+2022,M,Sat,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,29581.71445
+2022,M,Sat,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,28342.16743
+2022,M,Sat,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,36547.56493
+2022,M,Sat,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,35391.20113
+2022,M,Sat,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,8215.41286
+2022,M,Sat,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,7848.837448
+2022,M,Sat,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,11881.69266
+2022,M,Sat,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,10813.92888
+2022,M,Sat,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,34655.72491
+2022,M,Sat,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,32521.86717
+2022,M,Sat,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,11423.93091
+2022,M,Sat,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,10554.79986
+2022,M,Sat,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,9898.096369
+2022,M,Sat,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,9781.662642
+2022,M,Sat,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,16173.5502
+2022,M,Sat,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,15544.67176
+2022,M,Sat,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,8620.506065
+2022,M,Sat,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,8133.2561
+2022,M,Sat,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,22160.09664
+2022,M,Sat,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,21188.70185
+2022,M,Sat,ST,GV,Stadium Stn,Granville Stn,Inbound,46,32991.53032
+2022,M,Sat,ST,GV,Stadium Stn,Granville Stn,Outbound,46,31429.16539
+2022,M,Sat,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,37533.75762
+2022,M,Sat,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,35932.10068
+2022,M,Sat,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,30419.60746
+2022,M,Sat,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,28689.30954
+2022,M,Sun/Hol,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,6812.025682
+2022,M,Sun/Hol,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,6960.160475
+2022,M,Sun/Hol,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,6511.783407
+2022,M,Sun/Hol,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,6585.901425
+2022,M,Sun/Hol,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,7151.450536
+2022,M,Sun/Hol,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,7040.112578
+2022,M,Sun/Hol,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,7369.2313
+2022,M,Sun/Hol,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,8519.16631
+2022,M,Sun/Hol,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,9644.895662
+2022,M,Sun/Hol,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,10400.96627
+2022,M,Sun/Hol,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,30586.15853
+2022,M,Sun/Hol,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,30719.44258
+2022,M,Sun/Hol,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,4641.704051
+2022,M,Sun/Hol,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,4680.48103
+2022,M,Sun/Hol,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,663.6536514
+2022,M,Sun/Hol,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,730.0008601
+2022,M,Sun/Hol,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,21040.02839
+2022,M,Sun/Hol,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,20401.20693
+2022,M,Sun/Hol,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,24564.15334
+2022,M,Sun/Hol,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,23685.92102
+2022,M,Sun/Hol,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,7451.048953
+2022,M,Sun/Hol,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,7219.496001
+2022,M,Sun/Hol,GV,BU,Granville Stn,Burrard Stn,Inbound,26,14764.99685
+2022,M,Sun/Hol,GV,BU,Granville Stn,Burrard Stn,Outbound,26,15912.88507
+2022,M,Sun/Hol,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,14232.88192
+2022,M,Sun/Hol,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,13764.01244
+2022,M,Sun/Hol,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,6573.272886
+2022,M,Sun/Hol,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,6312.924303
+2022,M,Sun/Hol,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,5118.662376
+2022,M,Sun/Hol,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,5139.463878
+2022,M,Sun/Hol,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,27324.92351
+2022,M,Sun/Hol,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,27453.69964
+2022,M,Sun/Hol,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,5827.317094
+2022,M,Sun/Hol,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,2707.962919
+2022,M,Sun/Hol,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,5810.322502
+2022,M,Sun/Hol,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,5756.635883
+2022,M,Sun/Hol,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,5859.591079
+2022,M,Sun/Hol,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,5988.994137
+2022,M,Sun/Hol,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,6295.572865
+2022,M,Sun/Hol,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,6261.114501
+2022,M,Sun/Hol,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,891.5974873
+2022,M,Sun/Hol,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,980.4906889
+2022,M,Sun/Hol,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,2703.430708
+2022,M,Sun/Hol,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,2638.386295
+2022,M,Sun/Hol,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,5644.354239
+2022,M,Sun/Hol,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,5664.311562
+2022,M,Sun/Hol,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,28912.70828
+2022,M,Sun/Hol,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,28676.64452
+2022,M,Sun/Hol,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,26959.65582
+2022,M,Sun/Hol,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,27005.16815
+2022,M,Sun/Hol,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,27901.31398
+2022,M,Sun/Hol,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,28071.3501
+2022,M,Sun/Hol,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,22085.50853
+2022,M,Sun/Hol,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,21642.52568
+2022,M,Sun/Hol,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,27283.6815
+2022,M,Sun/Hol,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,27390.92599
+2022,M,Sun/Hol,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,5781.747559
+2022,M,Sun/Hol,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,5721.198634
+2022,M,Sun/Hol,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,8375.66143
+2022,M,Sun/Hol,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,7909.198126
+2022,M,Sun/Hol,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,25717.38336
+2022,M,Sun/Hol,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,24863.67974
+2022,M,Sun/Hol,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,8048.092819
+2022,M,Sun/Hol,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,7734.02521
+2022,M,Sun/Hol,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,7443.749775
+2022,M,Sun/Hol,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,7470.9694
+2022,M,Sun/Hol,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,12476.40552
+2022,M,Sun/Hol,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,12199.67553
+2022,M,Sun/Hol,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,6031.417655
+2022,M,Sun/Hol,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,5900.346697
+2022,M,Sun/Hol,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,16939.43985
+2022,M,Sun/Hol,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,16498.62436
+2022,M,Sun/Hol,ST,GV,Stadium Stn,Granville Stn,Inbound,46,24636.46494
+2022,M,Sun/Hol,ST,GV,Stadium Stn,Granville Stn,Outbound,46,24675.81071
+2022,M,Sun/Hol,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,27602.32417
+2022,M,Sun/Hol,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,27802.20265
+2022,M,Sun/Hol,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,22608.94384
+2022,M,Sun/Hol,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,21925.0181
+2023,C,MF,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,15294.13241
+2023,C,MF,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,14793.36573
+2023,C,MF,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,31244.35059
+2023,C,MF,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,30494.93593
+2023,C,MF,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,26751.96807
+2023,C,MF,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,26849.72257
+2023,C,MF,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,32840.72146
+2023,C,MF,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,32214.60467
+2023,C,MF,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,13444.65693
+2023,C,MF,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,12734.15691
+2023,C,MF,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,31594.63265
+2023,C,MF,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,31373.24297
+2023,C,MF,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,30211.40087
+2023,C,MF,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,30252.75132
+2023,C,MF,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,31617.14223
+2023,C,MF,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,31086.25905
+2023,C,MF,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,31477.05043
+2023,C,MF,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,30320.86049
+2023,C,MF,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,10171.64251
+2023,C,MF,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,9412.446393
+2023,C,MF,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,7597.024549
+2023,C,MF,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,7552.423182
+2023,C,MF,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,7646.253433
+2023,C,MF,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,7849.509073
+2023,C,MF,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,13766.25405
+2023,C,MF,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,13061.01756
+2023,C,MF,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,7388.404121
+2023,C,MF,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,7206.655014
+2023,C,MF,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,27181.88032
+2023,C,MF,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,25776.27075
+2023,C,Sat,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,13267.53345
+2023,C,Sat,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,12946.47948
+2023,C,Sat,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,25852.85587
+2023,C,Sat,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,24570.35041
+2023,C,Sat,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,23535.3983
+2023,C,Sat,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,23248.96838
+2023,C,Sat,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,27022.50091
+2023,C,Sat,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,25730.12663
+2023,C,Sat,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,11327.82736
+2023,C,Sat,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,10862.02054
+2023,C,Sat,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,26102.08583
+2023,C,Sat,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,25263.87655
+2023,C,Sat,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,25354.08838
+2023,C,Sat,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,24853.63417
+2023,C,Sat,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,26064.93473
+2023,C,Sat,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,24920.08982
+2023,C,Sat,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,25856.29736
+2023,C,Sat,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,24390.9344
+2023,C,Sat,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,8382.666249
+2023,C,Sat,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,7950.815419
+2023,C,Sat,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,6852.468008
+2023,C,Sat,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,6523.086277
+2023,C,Sat,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,7796.933501
+2023,C,Sat,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,7702.253513
+2023,C,Sat,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,10546.00422
+2023,C,Sat,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,9733.32923
+2023,C,Sat,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,6845.303494
+2023,C,Sat,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,6431.996197
+2023,C,Sat,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,21843.81803
+2023,C,Sat,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,20481.94551
+2023,C,Sun/Hol,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,10623.8004
+2023,C,Sun/Hol,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,10435.32394
+2023,C,Sun/Hol,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,20613.88488
+2023,C,Sun/Hol,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,20340.60984
+2023,C,Sun/Hol,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,20124.59651
+2023,C,Sun/Hol,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,19699.77142
+2023,C,Sun/Hol,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,21896.33278
+2023,C,Sun/Hol,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,21433.59492
+2023,C,Sun/Hol,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,9046.269818
+2023,C,Sun/Hol,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,8757.389906
+2023,C,Sun/Hol,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,21753.12468
+2023,C,Sun/Hol,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,21123.6631
+2023,C,Sun/Hol,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,21360.078
+2023,C,Sun/Hol,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,20891.9632
+2023,C,Sun/Hol,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,21433.31645
+2023,C,Sun/Hol,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,20789.49359
+2023,C,Sun/Hol,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,20576.30391
+2023,C,Sun/Hol,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,20147.22319
+2023,C,Sun/Hol,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,6783.21565
+2023,C,Sun/Hol,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,6502.677422
+2023,C,Sun/Hol,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,7131.80767
+2023,C,Sun/Hol,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,6452.701017
+2023,C,Sun/Hol,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,7961.795283
+2023,C,Sun/Hol,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,7637.237248
+2023,C,Sun/Hol,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,8556.614959
+2023,C,Sun/Hol,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,8095.528805
+2023,C,Sun/Hol,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,7175.791998
+2023,C,Sun/Hol,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,6404.135982
+2023,C,Sun/Hol,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,17584.6314
+2023,C,Sun/Hol,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,17005.13413
+2023,M,MF,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,16645.17185
+2023,M,MF,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,16835.02424
+2023,M,MF,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,13673.87811
+2023,M,MF,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,13676.45731
+2023,M,MF,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,16387.64927
+2023,M,MF,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,16035.10599
+2023,M,MF,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,13275.75026
+2023,M,MF,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,16076.64579
+2023,M,MF,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,20523.01977
+2023,M,MF,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,21003.35439
+2023,M,MF,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,60181.62381
+2023,M,MF,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,59639.61042
+2023,M,MF,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,9526.35716
+2023,M,MF,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,9604.900679
+2023,M,MF,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,2452.972962
+2023,M,MF,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,2744.81912
+2023,M,MF,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,46812.69466
+2023,M,MF,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,44872.12386
+2023,M,MF,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,52212.52551
+2023,M,MF,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,50127.22591
+2023,M,MF,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,17091.1514
+2023,M,MF,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,16467.55031
+2023,M,MF,GV,BU,Granville Stn,Burrard Stn,Inbound,26,29858.30583
+2023,M,MF,GV,BU,Granville Stn,Burrard Stn,Outbound,26,31982.91411
+2023,M,MF,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,32387.79163
+2023,M,MF,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,30694.71498
+2023,M,MF,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,15594.46519
+2023,M,MF,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,14887.00196
+2023,M,MF,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,10786.24357
+2023,M,MF,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,10846.79648
+2023,M,MF,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,53364.77772
+2023,M,MF,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,53192.67342
+2023,M,MF,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,14263.32961
+2023,M,MF,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,6962.806589
+2023,M,MF,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,13987.73421
+2023,M,MF,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,13764.50087
+2023,M,MF,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,14532.08482
+2023,M,MF,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,14740.09398
+2023,M,MF,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,15902.68149
+2023,M,MF,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,15658.87199
+2023,M,MF,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,2230.788181
+2023,M,MF,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,2273.582865
+2023,M,MF,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,5496.067905
+2023,M,MF,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,5282.507981
+2023,M,MF,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,11798.64164
+2023,M,MF,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,11692.99421
+2023,M,MF,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,56680.72777
+2023,M,MF,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,55811.6081
+2023,M,MF,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,52288.09059
+2023,M,MF,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,51931.34067
+2023,M,MF,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,55490.67508
+2023,M,MF,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,55288.45182
+2023,M,MF,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,47801.95988
+2023,M,MF,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,46281.52341
+2023,M,MF,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,52661.4351
+2023,M,MF,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,52384.77109
+2023,M,MF,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,13923.21257
+2023,M,MF,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,13670.20122
+2023,M,MF,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,18828.17403
+2023,M,MF,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,17935.46331
+2023,M,MF,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,54184.75071
+2023,M,MF,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,52024.50728
+2023,M,MF,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,17951.82138
+2023,M,MF,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,17227.87146
+2023,M,MF,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,18292.57689
+2023,M,MF,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,18297.66111
+2023,M,MF,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,27957.02086
+2023,M,MF,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,26972.49773
+2023,M,MF,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,14517.12134
+2023,M,MF,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,14104.17154
+2023,M,MF,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,38427.84478
+2023,M,MF,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,37050.13927
+2023,M,MF,ST,GV,Stadium Stn,Granville Stn,Inbound,46,48609.93008
+2023,M,MF,ST,GV,Stadium Stn,Granville Stn,Outbound,46,48224.54343
+2023,M,MF,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,54520.67456
+2023,M,MF,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,54365.17784
+2023,M,MF,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,48638.19161
+2023,M,MF,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,46831.16722
+2023,M,Sat,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,11048.64164
+2023,M,Sat,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,11052.55337
+2023,M,Sat,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,11085.286
+2023,M,Sat,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,10931.37727
+2023,M,Sat,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,12190.7436
+2023,M,Sat,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,11566.02898
+2023,M,Sat,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,11233.71638
+2023,M,Sat,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,13200.86384
+2023,M,Sat,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,15328.09371
+2023,M,Sat,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,17113.25548
+2023,M,Sat,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,50054.80127
+2023,M,Sat,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,47430.87206
+2023,M,Sat,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,7586.851861
+2023,M,Sat,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,7508.057889
+2023,M,Sat,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,1123.810884
+2023,M,Sat,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,1269.909417
+2023,M,Sat,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,34434.9553
+2023,M,Sat,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,32781.0956
+2023,M,Sat,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,40164.33101
+2023,M,Sat,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,37698.46853
+2023,M,Sat,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,12758.99681
+2023,M,Sat,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,11910.19468
+2023,M,Sat,GV,BU,Granville Stn,Burrard Stn,Inbound,26,22449.87124
+2023,M,Sat,GV,BU,Granville Stn,Burrard Stn,Outbound,26,23736.57151
+2023,M,Sat,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,23198.30372
+2023,M,Sat,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,21972.80711
+2023,M,Sat,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,11221.65701
+2023,M,Sat,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,10371.36385
+2023,M,Sat,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,8461.903344
+2023,M,Sat,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,8305.568012
+2023,M,Sat,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,43729.6408
+2023,M,Sat,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,42180.37955
+2023,M,Sat,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,9540.463536
+2023,M,Sat,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,4455.341888
+2023,M,Sat,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,9932.798898
+2023,M,Sat,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,9500.526773
+2023,M,Sat,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,9603.463373
+2023,M,Sat,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,9669.050472
+2023,M,Sat,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,10587.33304
+2023,M,Sat,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,10267.55326
+2023,M,Sat,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,1471.851097
+2023,M,Sat,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,1540.131703
+2023,M,Sat,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,4283.736098
+2023,M,Sat,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,4048.126591
+2023,M,Sat,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,9444.666193
+2023,M,Sat,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,9292.999853
+2023,M,Sat,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,46913.16428
+2023,M,Sat,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,44203.45817
+2023,M,Sat,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,43072.26151
+2023,M,Sat,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,41857.5036
+2023,M,Sat,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,44763.08201
+2023,M,Sat,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,42932.38288
+2023,M,Sat,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,36013.54282
+2023,M,Sat,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,34498.02219
+2023,M,Sat,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,43637.01265
+2023,M,Sat,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,42499.22648
+2023,M,Sat,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,9861.445266
+2023,M,Sat,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,9447.942326
+2023,M,Sat,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,14149.95728
+2023,M,Sat,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,12979.12571
+2023,M,Sat,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,41848.86883
+2023,M,Sat,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,39369.85325
+2023,M,Sat,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,13508.55178
+2023,M,Sat,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,12537.41542
+2023,M,Sat,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,12070.79189
+2023,M,Sat,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,11917.50287
+2023,M,Sat,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,20107.04697
+2023,M,Sat,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,19353.89936
+2023,M,Sat,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,10320.53641
+2023,M,Sat,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,9730.82693
+2023,M,Sat,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,27691.80868
+2023,M,Sat,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,26526.47116
+2023,M,Sat,ST,GV,Stadium Stn,Granville Stn,Inbound,46,38407.8943
+2023,M,Sat,ST,GV,Stadium Stn,Granville Stn,Outbound,46,36987.06947
+2023,M,Sat,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,44285.0742
+2023,M,Sat,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,42634.06486
+2023,M,Sat,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,37034.29186
+2023,M,Sat,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,34922.42635
+2023,M,Sun/Hol,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,8226.292084
+2023,M,Sun/Hol,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,8350.769067
+2023,M,Sun/Hol,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,7896.906649
+2023,M,Sun/Hol,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,8005.011014
+2023,M,Sun/Hol,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,8444.07058
+2023,M,Sun/Hol,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,8364.233565
+2023,M,Sun/Hol,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,8747.956421
+2023,M,Sun/Hol,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,10220.41745
+2023,M,Sun/Hol,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,11180.99616
+2023,M,Sun/Hol,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,12145.38413
+2023,M,Sun/Hol,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,35659.31996
+2023,M,Sun/Hol,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,35743.09604
+2023,M,Sun/Hol,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,5558.512005
+2023,M,Sun/Hol,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,5608.987537
+2023,M,Sun/Hol,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,806.0617908
+2023,M,Sun/Hol,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,886.1571578
+2023,M,Sun/Hol,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,25551.56658
+2023,M,Sun/Hol,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,24750.7624
+2023,M,Sun/Hol,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,29510.87345
+2023,M,Sun/Hol,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,28418.0508
+2023,M,Sun/Hol,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,8782.663046
+2023,M,Sun/Hol,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,8526.039485
+2023,M,Sun/Hol,GV,BU,Granville Stn,Burrard Stn,Inbound,26,16906.48343
+2023,M,Sun/Hol,GV,BU,Granville Stn,Burrard Stn,Outbound,26,18403.33616
+2023,M,Sun/Hol,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,17746.43538
+2023,M,Sun/Hol,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,17028.97463
+2023,M,Sun/Hol,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,7739.296251
+2023,M,Sun/Hol,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,7451.795234
+2023,M,Sun/Hol,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,6136.62363
+2023,M,Sun/Hol,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,6172.943224
+2023,M,Sun/Hol,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,32050.52099
+2023,M,Sun/Hol,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,32242.31285
+2023,M,Sun/Hol,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,7245.954562
+2023,M,Sun/Hol,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,3397.857123
+2023,M,Sun/Hol,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,6859.665924
+2023,M,Sun/Hol,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,6813.276123
+2023,M,Sun/Hol,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,7168.590269
+2023,M,Sun/Hol,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,7276.421541
+2023,M,Sun/Hol,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,7477.225625
+2023,M,Sun/Hol,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,7445.803723
+2023,M,Sun/Hol,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,1104.298357
+2023,M,Sun/Hol,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,1191.425163
+2023,M,Sun/Hol,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,3205.611845
+2023,M,Sun/Hol,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,3088.519745
+2023,M,Sun/Hol,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,6783.672966
+2023,M,Sun/Hol,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,6826.223635
+2023,M,Sun/Hol,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,33695.55675
+2023,M,Sun/Hol,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,33401.65311
+2023,M,Sun/Hol,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,32095.86153
+2023,M,Sun/Hol,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,32212.88799
+2023,M,Sun/Hol,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,32519.47153
+2023,M,Sun/Hol,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,32766.67342
+2023,M,Sun/Hol,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,26575.39166
+2023,M,Sun/Hol,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,25988.27904
+2023,M,Sun/Hol,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,32430.50377
+2023,M,Sun/Hol,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,32686.42488
+2023,M,Sun/Hol,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,6836.103109
+2023,M,Sun/Hol,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,6786.63432
+2023,M,Sun/Hol,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,9823.382807
+2023,M,Sun/Hol,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,9350.314056
+2023,M,Sun/Hol,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,30804.04433
+2023,M,Sun/Hol,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,29763.83301
+2023,M,Sun/Hol,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,9394.825711
+2023,M,Sun/Hol,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,9072.726851
+2023,M,Sun/Hol,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,8946.661303
+2023,M,Sun/Hol,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,8935.424678
+2023,M,Sun/Hol,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,15408.21336
+2023,M,Sun/Hol,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,15002.21303
+2023,M,Sun/Hol,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,7109.692924
+2023,M,Sun/Hol,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,6969.094152
+2023,M,Sun/Hol,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,20909.49397
+2023,M,Sun/Hol,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,20393.72976
+2023,M,Sun/Hol,ST,GV,Stadium Stn,Granville Stn,Inbound,46,28869.10216
+2023,M,Sun/Hol,ST,GV,Stadium Stn,Granville Stn,Outbound,46,28731.14082
+2023,M,Sun/Hol,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,32291.83806
+2023,M,Sun/Hol,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,32544.923
+2023,M,Sun/Hol,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,27221.66822
+2023,M,Sun/Hol,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,26309.98959
+2024,C,MF,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,16257.05869
+2024,C,MF,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,15968.03106
+2024,C,MF,AB,CP,Aberdeen Stn,Capstan Stn,Inbound,215,13685.54422
+2024,C,MF,AB,CP,Aberdeen Stn,Capstan Stn,Outbound,215,13449.55653
+2024,C,MF,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,32851.89977
+2024,C,MF,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,31935.94276
+2024,C,MF,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,28166.83708
+2024,C,MF,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,28209.51405
+2024,C,MF,CP,BP,Capstan Stn,Bridgeport Stn,Inbound,216,14084.54628
+2024,C,MF,CP,BP,Capstan Stn,Bridgeport Stn,Outbound,216,13856.9183
+2024,C,MF,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,34541.59277
+2024,C,MF,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,33748.33122
+2024,C,MF,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,14258.7376
+2024,C,MF,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,13741.07051
+2024,C,MF,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,33226.49814
+2024,C,MF,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,32839.87341
+2024,C,MF,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,31730.47701
+2024,C,MF,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,31671.3197
+2024,C,MF,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,33220.65426
+2024,C,MF,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,32503.34528
+2024,C,MF,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,33114.32326
+2024,C,MF,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,31777.76634
+2024,C,MF,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,10650.63814
+2024,C,MF,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,10029.71068
+2024,C,MF,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,7920.540919
+2024,C,MF,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,7785.101009
+2024,C,MF,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,7770.658626
+2024,C,MF,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,7912.425003
+2024,C,MF,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,14308.11762
+2024,C,MF,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,13589.01983
+2024,C,MF,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,7689.179634
+2024,C,MF,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,7414.551292
+2024,C,MF,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,28657.96888
+2024,C,MF,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,27055.14937
+2024,C,Sat,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,13832.69994
+2024,C,Sat,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,13579.09492
+2024,C,Sat,AB,CP,Aberdeen Stn,Capstan Stn,Inbound,215,12975.83955
+2024,C,Sat,AB,CP,Aberdeen Stn,Capstan Stn,Outbound,215,12746.99245
+2024,C,Sat,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,26122.06618
+2024,C,Sat,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,24888.35525
+2024,C,Sat,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,24041.35751
+2024,C,Sat,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,23837.40035
+2024,C,Sat,CP,BP,Capstan Stn,Bridgeport Stn,Inbound,216,13365.61109
+2024,C,Sat,CP,BP,Capstan Stn,Bridgeport Stn,Outbound,216,13146.16867
+2024,C,Sat,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,27314.10816
+2024,C,Sat,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,26078.54539
+2024,C,Sat,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,11775.42924
+2024,C,Sat,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,11387.21037
+2024,C,Sat,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,26605.34921
+2024,C,Sat,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,25777.90354
+2024,C,Sat,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,25867.13366
+2024,C,Sat,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,25390.07491
+2024,C,Sat,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,26434.17445
+2024,C,Sat,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,25304.72041
+2024,C,Sat,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,26152.02428
+2024,C,Sat,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,24699.85116
+2024,C,Sat,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,8646.666459
+2024,C,Sat,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,8245.673118
+2024,C,Sat,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,7060.684543
+2024,C,Sat,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,6768.457527
+2024,C,Sat,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,7787.652793
+2024,C,Sat,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,7742.223805
+2024,C,Sat,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,10598.21911
+2024,C,Sat,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,9841.701179
+2024,C,Sat,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,7044.05059
+2024,C,Sat,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,6659.799469
+2024,C,Sat,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,22067.38251
+2024,C,Sat,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,20743.48457
+2024,C,Sun/Hol,AB,BP,Aberdeen Stn,Bridgeport Stn,Inbound,89,11172.69095
+2024,C,Sun/Hol,AB,BP,Aberdeen Stn,Bridgeport Stn,Outbound,89,11007.53729
+2024,C,Sun/Hol,AB,CP,Aberdeen Stn,Capstan Stn,Inbound,215,10252.40232
+2024,C,Sun/Hol,AB,CP,Aberdeen Stn,Capstan Stn,Outbound,215,10189.182
+2024,C,Sun/Hol,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Inbound,83,20966.86908
+2024,C,Sun/Hol,BC,OV,Broadway-City Hall Stn,Olympic Village Stn,Outbound,83,20713.35888
+2024,C,Sun/Hol,BP,MD,Bridgeport Stn,Marine Drive Stn,Inbound,88,20630.90607
+2024,C,Sun/Hol,BP,MD,Bridgeport Stn,Marine Drive Stn,Outbound,88,20094.0012
+2024,C,Sun/Hol,CP,BP,Capstan Stn,Bridgeport Stn,Inbound,216,10576.60238
+2024,C,Sun/Hol,CP,BP,Capstan Stn,Bridgeport Stn,Outbound,216,10569.54887
+2024,C,Sun/Hol,KE,BC,King Edward Stn,Broadway-City Hall Stn,Inbound,84,22301.17728
+2024,C,Sun/Hol,KE,BC,King Edward Stn,Broadway-City Hall Stn,Outbound,84,21803.67468
+2024,C,Sun/Hol,LA,AB,Lansdowne Stn,Aberdeen Stn,Inbound,90,9444.356884
+2024,C,Sun/Hol,LA,AB,Lansdowne Stn,Aberdeen Stn,Outbound,90,9177.761108
+2024,C,Sun/Hol,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Inbound,86,22255.45239
+2024,C,Sun/Hol,LG,OR,Langara-49th Stn,Oakridge-41st Stn,Outbound,86,21557.69542
+2024,C,Sun/Hol,MD,LG,Marine Drive Stn,Langara-49th Stn,Inbound,87,21873.7152
+2024,C,Sun/Hol,MD,LG,Marine Drive Stn,Langara-49th Stn,Outbound,87,21277.90575
+2024,C,Sun/Hol,OR,KE,Oakridge-41st Stn,King Edward Stn,Inbound,85,21870.33268
+2024,C,Sun/Hol,OR,KE,Oakridge-41st Stn,King Edward Stn,Outbound,85,21162.47154
+2024,C,Sun/Hol,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Inbound,82,20949.52931
+2024,C,Sun/Hol,OV,YT,Olympic Village Stn,Yaletown-Roundhouse Stn,Outbound,82,20515.90505
+2024,C,Sun/Hol,RB,LA,Brighouse Stn,Lansdowne Stn,Inbound,91,7066.128202
+2024,C,Sun/Hol,RB,LA,Brighouse Stn,Lansdowne Stn,Outbound,91,6771.810871
+2024,C,Sun/Hol,SI,TE,Sea Island Stn,Templeton Stn,Inbound,93,7277.153117
+2024,C,Sun/Hol,SI,TE,Sea Island Stn,Templeton Stn,Outbound,93,6510.147241
+2024,C,Sun/Hol,TE,BP,Templeton Stn,Bridgeport Stn,Inbound,92,7955.664606
+2024,C,Sun/Hol,TE,BP,Templeton Stn,Bridgeport Stn,Outbound,92,7513.758667
+2024,C,Sun/Hol,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Inbound,80,8588.257697
+2024,C,Sun/Hol,VA,WC,Vancouver City Centre Stn,Waterfront Stn - CL,Outbound,80,8186.254368
+2024,C,Sun/Hol,YA,SI,YVR-Airport Stn,Sea Island Stn,Inbound,94,7344.381601
+2024,C,Sun/Hol,YA,SI,YVR-Airport Stn,Sea Island Stn,Outbound,94,6452.6455
+2024,C,Sun/Hol,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Inbound,81,17851.19575
+2024,C,Sun/Hol,YT,VA,Yaletown-Roundhouse Stn,Vancouver City Centre Stn,Outbound,81,17250.53888
+2024,M,MF,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,16415.89549
+2024,M,MF,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,16421.75004
+2024,M,MF,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,14340.84533
+2024,M,MF,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,14167.43679
+2024,M,MF,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,17447.37078
+2024,M,MF,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,17086.11155
+2024,M,MF,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,14090.81566
+2024,M,MF,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,17369.70417
+2024,M,MF,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,19580.0181
+2024,M,MF,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,20988.28914
+2024,M,MF,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,63925.82199
+2024,M,MF,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,63607.46157
+2024,M,MF,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,9822.074527
+2024,M,MF,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,9777.000657
+2024,M,MF,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,2590.927836
+2024,M,MF,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,2940.834748
+2024,M,MF,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,51192.97915
+2024,M,MF,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,48897.72699
+2024,M,MF,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,56636.90868
+2024,M,MF,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,54338.76066
+2024,M,MF,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,18135.33702
+2024,M,MF,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,17433.88402
+2024,M,MF,GV,BU,Granville Stn,Burrard Stn,Inbound,26,30890.06148
+2024,M,MF,GV,BU,Granville Stn,Burrard Stn,Outbound,26,33862.05555
+2024,M,MF,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,35267.93326
+2024,M,MF,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,33452.59054
+2024,M,MF,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,16558.51124
+2024,M,MF,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,15801.95813
+2024,M,MF,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,11113.76801
+2024,M,MF,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,11054.63589
+2024,M,MF,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,57470.79487
+2024,M,MF,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,57492.22141
+2024,M,MF,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,13523.30098
+2024,M,MF,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,6942.517475
+2024,M,MF,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,14930.35634
+2024,M,MF,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,14652.8508
+2024,M,MF,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,13880.71278
+2024,M,MF,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,13785.22157
+2024,M,MF,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,16586.65853
+2024,M,MF,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,16342.88602
+2024,M,MF,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,2332.266815
+2024,M,MF,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,2329.711462
+2024,M,MF,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,5745.735114
+2024,M,MF,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,5491.894556
+2024,M,MF,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,12203.67695
+2024,M,MF,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,11927.36231
+2024,M,MF,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,60163.38471
+2024,M,MF,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,59574.72149
+2024,M,MF,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,56546.94676
+2024,M,MF,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,56284.52307
+2024,M,MF,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,59508.67654
+2024,M,MF,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,59547.87046
+2024,M,MF,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,52077.69787
+2024,M,MF,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,50317.27193
+2024,M,MF,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,56884.19225
+2024,M,MF,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,56717.26513
+2024,M,MF,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,14835.9026
+2024,M,MF,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,14521.11476
+2024,M,MF,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,20341.5108
+2024,M,MF,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,19381.38262
+2024,M,MF,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,58649.01573
+2024,M,MF,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,56278.15411
+2024,M,MF,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,19010.6394
+2024,M,MF,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,18214.35117
+2024,M,MF,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,18247.75323
+2024,M,MF,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,18049.08753
+2024,M,MF,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,30437.45103
+2024,M,MF,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,29423.5611
+2024,M,MF,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,15430.66314
+2024,M,MF,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,14979.30238
+2024,M,MF,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,42303.94815
+2024,M,MF,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,40802.95269
+2024,M,MF,ST,GV,Stadium Stn,Granville Stn,Inbound,46,51192.31875
+2024,M,MF,ST,GV,Stadium Stn,Granville Stn,Outbound,46,50988.11963
+2024,M,MF,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,58580.81695
+2024,M,MF,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,58638.76071
+2024,M,MF,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,52923.74998
+2024,M,MF,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,50918.16637
+2024,M,Sat,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,11238.20578
+2024,M,Sat,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,11107.02492
+2024,M,Sat,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,11334.96844
+2024,M,Sat,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,11132.41396
+2024,M,Sat,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,12622.71685
+2024,M,Sat,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,12046.64829
+2024,M,Sat,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,11529.03933
+2024,M,Sat,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,13750.75083
+2024,M,Sat,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,13760.65833
+2024,M,Sat,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,16483.33442
+2024,M,Sat,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,52176.42594
+2024,M,Sat,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,49548.27249
+2024,M,Sat,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,7695.254305
+2024,M,Sat,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,7550.843409
+2024,M,Sat,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,1165.535946
+2024,M,Sat,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,1368.616467
+2024,M,Sat,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,37033.95979
+2024,M,Sat,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,35217.94009
+2024,M,Sat,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,42614.76751
+2024,M,Sat,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,40096.65126
+2024,M,Sat,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,13189.8519
+2024,M,Sat,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,12311.96761
+2024,M,Sat,GV,BU,Granville Stn,Burrard Stn,Inbound,26,22715.47585
+2024,M,Sat,GV,BU,Granville Stn,Burrard Stn,Outbound,26,24424.43677
+2024,M,Sat,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,25179.5154
+2024,M,Sat,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,24030.89157
+2024,M,Sat,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,11582.40291
+2024,M,Sat,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,10750.62155
+2024,M,Sat,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,8621.762111
+2024,M,Sat,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,8406.633073
+2024,M,Sat,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,45778.82718
+2024,M,Sat,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,44368.4211
+2024,M,Sat,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,8912.369338
+2024,M,Sat,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,4323.043507
+2024,M,Sat,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,10306.05761
+2024,M,Sat,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,9922.991928
+2024,M,Sat,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,9579.525758
+2024,M,Sat,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,9433.468893
+2024,M,Sat,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,10912.93103
+2024,M,Sat,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,10639.0834
+2024,M,Sat,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,1483.110481
+2024,M,Sat,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,1500.567509
+2024,M,Sat,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,4286.341785
+2024,M,Sat,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,4042.791614
+2024,M,Sat,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,9633.986743
+2024,M,Sat,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,9420.986714
+2024,M,Sat,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,48917.21039
+2024,M,Sat,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,46239.80787
+2024,M,Sat,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,45245.60865
+2024,M,Sat,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,44074.81982
+2024,M,Sat,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,46850.57951
+2024,M,Sat,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,45163.30241
+2024,M,Sat,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,38566.75202
+2024,M,Sat,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,36949.15209
+2024,M,Sat,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,45737.12665
+2024,M,Sat,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,44654.1464
+2024,M,Sat,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,10225.39502
+2024,M,Sat,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,9854.445794
+2024,M,Sat,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,14585.04368
+2024,M,Sat,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,13393.72388
+2024,M,Sat,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,44280.1327
+2024,M,Sat,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,41742.27753
+2024,M,Sat,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,13896.4234
+2024,M,Sat,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,12911.91447
+2024,M,Sat,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,12393.22225
+2024,M,Sat,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,12081.71161
+2024,M,Sat,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,21819.38414
+2024,M,Sat,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,21112.60679
+2024,M,Sat,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,10720.51058
+2024,M,Sat,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,10152.79291
+2024,M,Sat,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,30476.79386
+2024,M,Sat,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,29342.94657
+2024,M,Sat,ST,GV,Stadium Stn,Granville Stn,Inbound,46,39345.93245
+2024,M,Sat,ST,GV,Stadium Stn,Granville Stn,Outbound,46,37925.76323
+2024,M,Sat,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,46380.62901
+2024,M,Sat,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,44847.85763
+2024,M,Sat,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,39438.07835
+2024,M,Sat,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,37307.90952
+2024,M,Sun/Hol,BD,SA,Braid Stn,Sapperton Stn,Inbound,56,8387.52079
+2024,M,Sun/Hol,BD,SA,Braid Stn,Sapperton Stn,Outbound,56,8443.160615
+2024,M,Sun/Hol,BQ,LH,Burquitlam Stn,Lougheed Stn,Inbound,68,8215.401794
+2024,M,Sun/Hol,BQ,LH,Burquitlam Stn,Lougheed Stn,Outbound,68,8249.685254
+2024,M,Sun/Hol,BR,GM,Brentwood Stn,Gilmore Stn,Inbound,38,8861.290635
+2024,M,Sun/Hol,BR,GM,Brentwood Stn,Gilmore Stn,Outbound,38,8815.687858
+2024,M,Sun/Hol,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Inbound,23,9095.932214
+2024,M,Sun/Hol,BU,WF,Burrard Stn,Waterfront Stn - Expo/SeaBus,Outbound,23,10797.41733
+2024,M,Sun/Hol,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Inbound,59,10195.5994
+2024,M,Sun/Hol,BW,CM,Commercial-Broadway Stn,Commercial Drive Stn,Outbound,59,11714.32812
+2024,M,Sun/Hol,BW,MN,Commercial-Broadway Stn,Main Street Stn,Inbound,60,37646.03292
+2024,M,Sun/Hol,BW,MN,Commercial-Broadway Stn,Main Street Stn,Outbound,60,37967.45278
+2024,M,Sun/Hol,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Inbound,74,5747.26256
+2024,M,Sun/Hol,CC,IC,Coquitlam Central Stn - Millennium,Inlet Centre Stn,Outbound,74,5729.257474
+2024,M,Sun/Hol,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Inbound,29,813.7522326
+2024,M,Sun/Hol,CM,VC,Commercial Drive Stn,VCC-Clark Stn,Outbound,29,918.6222585
+2024,M,Sun/Hol,CO,NW,Columbia Stn,New Westminster Stn,Inbound,14,27630.0822
+2024,M,Sun/Hol,CO,NW,Columbia Stn,New Westminster Stn,Outbound,14,26800.23657
+2024,M,Sun/Hol,ED,RO,Edmonds Stn,Royal Oak Stn,Inbound,8,31581.05049
+2024,M,Sun/Hol,ED,RO,Edmonds Stn,Royal Oak Stn,Outbound,8,30504.97696
+2024,M,Sun/Hol,GM,RU,Gilmore Stn,Rupert Stn,Inbound,36,9220.91892
+2024,M,Sun/Hol,GM,RU,Gilmore Stn,Rupert Stn,Outbound,36,8970.405526
+2024,M,Sun/Hol,GV,BU,Granville Stn,Burrard Stn,Inbound,26,17255.72838
+2024,M,Sun/Hol,GV,BU,Granville Stn,Burrard Stn,Outbound,26,19229.94139
+2024,M,Sun/Hol,GW,SR,Gateway Stn,Scott Road Stn,Inbound,19,19235.8652
+2024,M,Sun/Hol,GW,SR,Gateway Stn,Scott Road Stn,Outbound,19,18718.3568
+2024,M,Sun/Hol,HO,BR,Holdom Stn,Brentwood Stn,Inbound,40,8097.568208
+2024,M,Sun/Hol,HO,BR,Holdom Stn,Brentwood Stn,Outbound,40,7799.696062
+2024,M,Sun/Hol,IC,MC,Inlet Centre Stn,Moody Center Stn,Inbound,72,6369.585016
+2024,M,Sun/Hol,IC,MC,Inlet Centre Stn,Moody Center Stn,Outbound,72,6325.695885
+2024,M,Sun/Hol,JY,TN,Joyce Stn,29th Av Stn,Inbound,67,33989.3221
+2024,M,Sun/Hol,JY,TN,Joyce Stn,29th Av Stn,Outbound,67,34303.37314
+2024,M,Sun/Hol,KG,SC,King George Stn,Surrey Central Stn,Inbound,25,6877.395129
+2024,M,Sun/Hol,KG,SC,King George Stn,Surrey Central Stn,Outbound,25,3337.210305
+2024,M,Sun/Hol,LC,SP,Lake City Way Stn,Sperling Stn,Inbound,44,7219.750021
+2024,M,Sun/Hol,LC,SP,Lake City Way Stn,Sperling Stn,Outbound,44,7148.267887
+2024,M,Sun/Hol,LH,BD,Lougheed Stn,Braid Stn,Inbound,53,7184.392884
+2024,M,Sun/Hol,LH,BD,Lougheed Stn,Braid Stn,Outbound,53,7210.264438
+2024,M,Sun/Hol,LH,PW,Lougheed Stn,Production Way Stn,Inbound,50,7793.062707
+2024,M,Sun/Hol,LH,PW,Lougheed Stn,Production Way Stn,Outbound,50,7738.630099
+2024,M,Sun/Hol,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Inbound,78,1177.411661
+2024,M,Sun/Hol,LL,LN,Lafarge Lake/Douglas College Stn,Lincoln Stn,Outbound,78,1249.455253
+2024,M,Sun/Hol,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Inbound,76,3338.361727
+2024,M,Sun/Hol,LN,CC,Lincoln Stn,Coquitlam Central Stn - Millennium,Outbound,76,3189.969878
+2024,M,Sun/Hol,MC,BQ,Moody Center Stn,Burquitlam Stn,Inbound,70,7055.164407
+2024,M,Sun/Hol,MC,BQ,Moody Center Stn,Burquitlam Stn,Outbound,70,7004.33338
+2024,M,Sun/Hol,MN,ST,Main Street Stn,Stadium Stn,Inbound,57,35492.75008
+2024,M,Sun/Hol,MN,ST,Main Street Stn,Stadium Stn,Outbound,57,35520.1674
+2024,M,Sun/Hol,MT,PT,Metrotown Stn,Patterson Stn,Inbound,4,34147.64172
+2024,M,Sun/Hol,MT,PT,Metrotown Stn,Patterson Stn,Outbound,4,34264.32576
+2024,M,Sun/Hol,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Inbound,62,34477.41134
+2024,M,Sun/Hol,NA,BW,Nanaimo Stn,Commercial-Broadway Stn,Outbound,62,34829.77504
+2024,M,Sun/Hol,NW,TS,New Westminster Stn,22nd St Stn,Inbound,12,28598.17142
+2024,M,Sun/Hol,NW,TS,New Westminster Stn,22nd St Stn,Outbound,12,28043.03391
+2024,M,Sun/Hol,PT,JY,Patterson Stn,Joyce Stn,Inbound,3,34437.59864
+2024,M,Sun/Hol,PT,JY,Patterson Stn,Joyce Stn,Outbound,3,34751.10055
+2024,M,Sun/Hol,PW,LC,Production Way Stn,Lake City Way Stn,Inbound,48,7176.586889
+2024,M,Sun/Hol,PW,LC,Production Way Stn,Lake City Way Stn,Outbound,48,7109.166088
+2024,M,Sun/Hol,RE,CM,Renfrew Stn,Commercial Drive Stn,Inbound,32,10200.48612
+2024,M,Sun/Hol,RE,CM,Renfrew Stn,Commercial Drive Stn,Outbound,32,9756.670503
+2024,M,Sun/Hol,RO,MT,Royal Oak Stn,Metrotown Stn,Inbound,6,32941.52911
+2024,M,Sun/Hol,RO,MT,Royal Oak Stn,Metrotown Stn,Outbound,6,31889.4135
+2024,M,Sun/Hol,RU,RE,Rupert Stn,Renfrew Stn,Inbound,34,9755.944298
+2024,M,Sun/Hol,RU,RE,Rupert Stn,Renfrew Stn,Outbound,34,9461.49438
+2024,M,Sun/Hol,SA,CO,Sapperton Stn,Columbia Stn,Inbound,16,9234.055363
+2024,M,Sun/Hol,SA,CO,Sapperton Stn,Columbia Stn,Outbound,16,9131.354572
+2024,M,Sun/Hol,SC,GW,Surrey Central Stn,Gateway Stn,Inbound,21,16684.93438
+2024,M,Sun/Hol,SC,GW,Surrey Central Stn,Gateway Stn,Outbound,21,16470.49412
+2024,M,Sun/Hol,SP,HO,Sperling Stn,Holdom Stn,Inbound,42,7479.478711
+2024,M,Sun/Hol,SP,HO,Sperling Stn,Holdom Stn,Outbound,42,7316.664356
+2024,M,Sun/Hol,SR,CO,Scott Road Stn,Columbia Stn,Inbound,17,22865.19546
+2024,M,Sun/Hol,SR,CO,Scott Road Stn,Columbia Stn,Outbound,17,22465.82125
+2024,M,Sun/Hol,ST,GV,Stadium Stn,Granville Stn,Inbound,46,29859.23594
+2024,M,Sun/Hol,ST,GV,Stadium Stn,Granville Stn,Outbound,46,30066.72261
+2024,M,Sun/Hol,TN,NA,29th Av Stn,Nanaimo Stn,Inbound,64,34238.55243
+2024,M,Sun/Hol,TN,NA,29th Av Stn,Nanaimo Stn,Outbound,64,34632.35889
+2024,M,Sun/Hol,TS,ED,22nd St Stn,Edmonds Stn,Inbound,10,29195.2052
+2024,M,Sun/Hol,TS,ED,22nd St Stn,Edmonds Stn,Outbound,10,28331.69879

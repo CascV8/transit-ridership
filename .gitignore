@@ -1,0 +1,4 @@
+gtfs/
+*.zip
+node_modules/
+__pycache__/

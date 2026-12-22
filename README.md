@@ -1,0 +1,44 @@
+# Transit ridership map
+
+An interactive map and ranked list of how heavily every Metro Vancouver bus, SkyTrain, SeaBus and West Coast Express
+route is used, 2016 to 2025. It is the `/transit/` section of [Pattullometrics](https://pattullometrics.pages.dev/transit/),
+whose deploy job copies `site/` from this repo.
+
+`site/` is static and complete. To run it: `python -m http.server 8000 -d site`, then open http://localhost:8000
+
+## Where each year comes from
+
+All of it is from TransLink's yearly [Transit Service Performance Reviews](https://www.translink.ca/tspr). `source/` is sorted
+by the report each file was published with.
+
+| Year | Buses | SkyTrain, SeaBus, West Coast Express |
+|---|---|---|
+| 2016 | none to download | 2019 report |
+| 2017 | yearly totals, from the 2017 report's PDF | 2019 report |
+| 2018 | 2022 report; NightBus and a few others from the 2018 PDF | 2019 and 2022 reports |
+| 2019, 2022 | 2022 report | 2022 and 2023 reports |
+| 2020, 2021 | fall daily boardings only | fall daily boardings only (no SeaBus in 2020) |
+| 2023 to 2025 | 2025 report | 2025 report |
+
+- TransLink changed how it counts bus boardings in 2022 (counters on buses before, Compass Card data since).
+- Canada Line totals for 2016 and 2017 were read from the 2018 rail dashboard; Expo/Millennium is the SkyTrain station total less that.
+- The 95, 96, 239 and 43 became the R5, R1, R2 and R4. Their 2018 totals under the old and new numbers agree.
+- Every year is drawn on the current route shapes. Route 222's is from
+  [translink-derived-datasets](https://github.com/carsonyl/translink-derived-datasets).
+
+## Rebuilding
+
+```
+curl -LO https://gtfs-static.translink.ca/gtfs/google_transit.zip     # unzip into gtfs/
+python -I build/build_data.py source gtfs site                        # routes.json, network.json
+python build/check.py                                                 # compare with the spreadsheets
+node build/build_basemap.mjs <node_modules> site/basemap.json         # only if the streets need refreshing
+```
+
+The basemap script needs `@mapbox/vector-tile` and `pbf`. Python needs nothing beyond the standard library.
+
+## Licences
+
+Contains information licensed under the Open Government Licence – TransLink. Route data used in this product is provided by
+permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or
+service. Streets and water © OpenStreetMap contributors (ODbL), via OpenMapTiles and OpenFreeMap. This is not a TransLink product.
