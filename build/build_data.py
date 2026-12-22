@@ -158,6 +158,12 @@ if _a[-1]!=_b[0]:
     if math.dist(_a[-1],_b[-1])<math.dist(_a[-1],_b[0]):_b=_b[::-1]
 cut[frozenset(('aberdeen','bridgeport'))]=_a+_b
 seg=C.defaultdict(lambda:C.defaultdict(float));meta={}
+# TransLink reports Expo and Millennium together. Only these stations and the track between two of them are shared.
+MILL={key(n+' Station') for n in('VCC-Clark','Renfrew','Rupert','Gilmore','Brentwood Town Centre','Holdom','Sperling-Burnaby Lake','Lake City Way','Burquitlam','Moody Centre','Inlet Centre','Coquitlam Central','Lincoln','Lafarge Lake-Douglas')}
+BOTH={key(n+' Station') for n in('Commercial-Broadway','Production Way-University','Lougheed Town Centre')}
+def lines_of(ks):
+    if ks<=BOTH:return['expo-line','millennium-line']
+    return['millennium-line'] if ks<=MILL|BOTH else['expo-line']
 def segrow(yr,mode,day,a,b,d,v):
     k=(mode,frozenset((key(a),key(b))))
     if len(k[1])<2:return
@@ -173,7 +179,9 @@ miss=[]
 for k,v in seg.items():
     if k[1] not in cut:miss.append(meta[k]);continue
     a,b=map(clean,meta[k])
-    feat({'type':'LineString','coordinates':cut[k[1]]},id='canada-line' if k[0]=='C' else 'expo-millennium',seg=f'{a} – {b}',**{x:round(n) for x,n in v.items()})
+    on=['canada-line'] if k[0]=='C' else lines_of(k[1])
+    for i,l in enumerate(on):   # shared track: one line each side, both with the combined passengers
+        feat({'type':'LineString','coordinates':cut[k[1]]},id=l,seg=f'{a} – {b}'+(' (both lines)' if len(on)>1 else ''),**({'side':2*i-1} if len(on)>1 else {}),**{x:round(n) for x,n in v.items()})
 hourly=C.defaultdict(lambda:C.defaultdict(lambda:[0]*24))
 def hrow(yr,m,a,b,d,h,v):
     # both directions share one From/To pair (the inbound order); Direction tells them apart
@@ -266,6 +274,49 @@ for y in(2020,2021):
 for f,sysm in(('*skytrain_yearstation.csv','sky'),('*wce_yearstation.csv','wce')):
     for r in src(2025,f):
         for k,c in(('yr','AnnualStationBrdgs'),('wk','AvgStationBrdgs_MF'),('sat','AvgStationBrdgs_Sat'),('sun','AvgStationBrdgs_SunHol')):st(r['StationName'],sysm,r['CalendarYear'],k,num(r.get(c),0))
+# ---- split Expo/Millennium: boardings at one-line stations go to that line; at shared stations they are divided by the
+# passengers each line carries on its own tracks beside the station. 2020-21 have no track counts, so use the mean of 2019 and 2022.
+def share(y,d):
+    def vol(*ps):return sum(seg[('M',frozenset(map(key,p)))][d+y] for p in ps)
+    B=('Commercial-Broadway Stn',);L='Lougheed Stn'
+    e1=vol(('Nanaimo Stn',*B),(*B,'Main Street Stn'));m1=vol(('Renfrew Stn',*B),(*B,'VCC-Clark Stn'))
+    e2=vol(('Braid Stn',L));m2=vol(('Burquitlam Stn',L),('Production Way Stn','Lake City Way Stn'))
+    assert min(e1,m1,e2,m2)>0,(y,d,e1,m1,e2,m2)
+    return e1/(e1+m1),e2/(e2+m2)
+combo=next(r for r in recs if r['id']=='expo-millennium');recs.remove(combo)
+two={i:dict(id=i,label=l,name=n,mode='rail',map=True,former=False,y={}) for i,l,n in(('expo-line','Expo','Expo Line'),('millennium-line','Millennium','Millennium Line'))}
+for y,c in combo['y'].items():
+    for k in('yr','wk','sat','sun'):
+        if c.get(k) is None:continue
+        d='wk' if k=='yr' else k;a,b=share(y,d) if y not in('2020','2021') else [sum(x)/2 for x in zip(share('2019',d),share('2022',d))]
+        g=lambda q:stn.get((q,'sky'),{}).get(k+y,0)
+        mill=sum(map(g,MILL));cb=g(key('Commercial-Broadway Station'));lp=sum(map(g,BOTH))-cb
+        m=round(mill+cb*(1-a)+lp*(1-b))
+        for i,v in(('millennium-line',m),('expo-line',round(c[k])-m)):
+            e=two[i]['y'].setdefault(y,{});e[k]=v;e.setdefault('all',{})[k]=round(c[k]);e.setdefault('sh',{})[k]=round(cb+lp)
+    h=hourly.get(('M',y),{})
+    for i in two:
+        own={n:v for n,v in h.items() if lines_of(frozenset(map(key,n.split(' to '))))==[i]}
+        if own:b=max(own,key=lambda z:max(own[z]));two[i]['y'][y].update(hour=own[b],hourAt=b)
+recs+=two.values()
+for (q,sysm),e in stn.items():
+    e['on']='west-coast-express' if sysm=='wce' else 'canada-line expo-line' if q=='waterfront' else ' '.join(['millennium-line'] if q in MILL else ['expo-line','millennium-line'] if q in BOTH else ['canada-line'] if any(k[0]=='C' and q in k[1] for k in seg) else ['expo-line'])
+# ---- stations as records of their own, with weekday boardings (hour) and exits (off) by hour
+sh=C.defaultdict(lambda:([0]*24,[0]*24))
+for y,f,c,years,nm,dc,sysm in((2019,'*skytraindaily-ridership*','Calendar_Year',{'2016','2017','2018'},'Station_Name','Day_Type','sky'),(2023,'*skytainavgalights*','CalendarYear',{'2019','2022'},'StationName','DayType','sky'),(2025,'*skytrainavgalights*','CalendarYear',{'2023','2024','2025'},'StationName','DayType','sky'),
+  (2022,'*wce_avgdaily*','Calendar_Year',{'2018','2019','2022'},'Station_Name','Day_Type','wce'),(2025,'*wce_yearstationdaytypehourly*','CalendarYear',{'2023','2024','2025'},'StationName','DayType','wce')):
+    for r in src(y,f):
+        if r[c] in years and r[dc]=='MF':
+            on,off=sh[key(r[nm]),sysm,r[c]];h=h12(r['Hour']);on[h]+=round(fl(r['Average_Daily_Station_Boardings']));off[h]+=round(fl(r['Average_Daily_Station_Alightings']))
+SHORT={'canada-line':'Canada','expo-line':'Expo','millennium-line':'Mill','west-coast-express':'WCE'}
+for (q,sysm),e in stn.items():
+    n=re.sub(r' Station$','',e['name']);i='station-'+('wce-' if sysm=='wce' else '')+re.sub('[^a-z0-9]+','-',n.lower()).strip('-');e['id']=i
+    l=e['on'].split();ys={}
+    for y in YEARS:
+        v={k:e[k+y] for k in('yr','wk','sat','sun') if e.get(k+y) is not None}
+        if sum(sh[q,sysm,y][0]):v.update(hour=sh[q,sysm,y][0],off=sh[q,sysm,y][1])
+        if v:ys[y]=v
+    recs.append(dict(id=i,label='/'.join(SHORT[x].replace('Canada','Can') for x in l) if len(l)>1 else {'millennium-line':'Millennium'}.get(l[0],SHORT[l[0]]),name=n,mode='station',on=l,map=True,former=False,y=ys))
 for e in stn.values():
     xy=e.pop('xy');feats.append({'type':'Feature','properties':{**e,'station':1},'geometry':{'type':'Point','coordinates':xy}})
 dump=lambda rows:'[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in rows)+'\n]\n'
