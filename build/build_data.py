@@ -104,24 +104,94 @@ rows=list(csv.reader(open(glob.glob(T+'/2019/*bus-key*')[0],encoding='utf-8-sig'
 for r in rows[1:]:
     if r and r[0]:OLDNAME[lab(r[0])]=re.sub(r'\b(Stn|Exch|Ubc|Sfu|Bcit)\b',lambda m:{'Ubc':'UBC','Sfu':'SFU','Bcit':'BCIT'}.get(m[0],m[0]),r[2].strip().title())
 SEASONAL={'42':'Spanish Banks (seasonal)','150':'White Pine Beach (seasonal)','179':'Buntzen Lake (seasonal)','222':'Metrotown / Phibbs Exchange'}
-nomap=[];oldused=[]
-def oldshape(p):
-    ml=[]
-    for f in sorted(glob.glob(f'{T}/old-shapes/{p.zfill(3)}-*.geojson')):
-        j=json.load(open(f,encoding='utf8'))
-        for q in ([j] if j['type']=='Feature' else j['features']):
-            gm=q['geometry']
-            for l in ([gm['coordinates']] if gm['type']=='LineString' else gm['coordinates']):ml.append(rnd(simp([(c[0],c[1]) for c in l])))
-    if ml:oldused.append(p)
-    return ml
+nomap=[]
+LINES={int(re.search(r'(\d+)\.json',f)[1]):json.load(open(f)) for f in glob.glob(T+'/route-lines/2*.json')}   # year -> route -> pattern -> lines
+NAMES={'R2':'Marine Drive'}   # today's schedule names it Marine-Willingdon, after its 2026 extension to Metrotown
+OFFICIAL={int(y):o for y,o in json.load(open(T+'/route-lines/official.json')).items()};fromofficial=[]
+KX,KY=111320*math.cos(math.radians(49.2)),110574
+STEP=30
+def dots(ls,step=STEP):
+    """Points every 30 m along the lines, in metres."""
+    out=[]
+    for l in ls:
+        for a,b in zip(l,l[1:]):
+            ax,ay,bx,by=a[0]*KX,a[1]*KY,b[0]*KX,b[1]*KY;n=max(1,int(math.hypot(bx-ax,by-ay)/step))
+            out+=[(ax+(bx-ax)*i/n,ay+(by-ay)*i/n) for i in range(n)]
+    return out
+def cells(pts,c=45):return {(int(x//c)+i,int(y//c)+j) for x,y in pts for i in(-1,0,1) for j in(-1,0,1)}
+def missing(pts,cs,c=45):return [p for p in pts if (int(p[0]//c),int(p[1]//c)) not in cs]
+def split(n):
+    m=re.match(r'(.*-)([A-Z]*)(\d+)(.*)$',n);return (m[1],int(m[3]),len(m[4]),m[4]) if m else (n,99,9,'')
+def mains(pat):
+    """The main pattern in each direction."""
+    best={}
+    for n in pat:
+        d,num,k,suf=split(n)
+        if d not in best or (num,k,suf)<best[d][0]:best[d]=((num,k,suf),n)
+    return [n for _,n in best.values()]
+PC={}
+def pd(num,y,n):
+    """Cached (points, cells) for one pattern."""
+    k=(num,y,n)
+    if k not in PC:d=dots(LINES[y][num][n]);PC[k]=(d,cells(d))
+    return PC[k]
+RL={}
+def route_line(num,y):
+    if (num,y) in RL:return RL[num,y]
+    pat=LINES[y].get(num)
+    if not pat:return None
+    use=list(pat) if y==2025 else mains(pat);have=set().union(*(pd(num,y,n)[1] for n in use));ref=None
+    if y!=2025:   # a branch counts when another year's main lines, or the 2025 schedule's common ones, also run there
+        for n in sorted(set(pat)-set(use),key=split):
+            d,cs=pd(num,y,n);new=missing(d,have)
+            if len(new)*STEP<=max(600,.15*STEP*len(d)):continue
+            if ref is None:ref=set().union(*(pd(num,z,q)[1] for z,e in LINES.items() if z!=y and num in e for q in(e[num] if z==2025 else mains(e[num]))))
+            if len(missing(new,ref))<.1*len(new):use.append(n);have|=cs
+    RL[num,y]=[l for n in use for l in pat[n]];return RL[num,y]
+OLDNUM={v:k for k,v in RENAMED.items()}
+nearest=[];CHG={}
+def by_year(label,years):
+    """[(lines, [years])], newest first; a year shares the next year's shape unless more than 300 m differs."""
+    out=[]
+    for y in sorted(years,reverse=True):
+        if y==2016:continue
+        ls=[]
+        for q in label.split('/'):
+            got=route_line(q,y) or (route_line(OLDNUM[q],y) if q in OLDNUM else None)
+            if not got:
+                for z in sorted(LINES,key=lambda z:(abs(z-y),z)):
+                    got=route_line(q,z)
+                    if got:nearest.append((label,y,z));break
+            ls+=got or []
+        o=OFFICIAL.get(y,{}).get(label) or OFFICIAL.get(y,{}).get(OLDNUM.get(label))
+        if o:   # the archive misses some routes and branches: add its patterns that TransLink's own line follows, or use that line
+            od=dots(o,60);gap=missing(od,cells(dots(ls))) if ls else od
+            if len(gap)>.2*len(od):
+                for q in label.split('/'):
+                    q=q if q in LINES[y] else OLDNUM.get(q)
+                    for n in sorted(LINES[y].get(q,{}),key=split):
+                        left=missing(gap,pd(q,y,n)[1])
+                        if len(left)<.6*len(gap):ls=ls+LINES[y][q][n];gap=left
+            if len(gap)>.2*len(od):ls=o;fromofficial.append((label,y))
+        if not ls:continue
+        if out:
+            b,cb=last;a=dots(ls)
+            far=STEP*max(len(missing(a,cb)),len(missing(b,cells(a))))
+            if far<300:out[-1][1].append(y);continue
+            if far>=1500:CHG.setdefault(label,[]).append(min(out[-1][1]))
+        out.append((ls,[y]));last=dots(ls);last=(last,cells(last))
+    return out
 for label,y in B.items():
     parts=label.split('/');g=[byshort[p] for p in parts if p in byshort];ident='route-'+'-'.join(parts).lower()
-    name=' + '.join(dict.fromkeys(x['route_long_name'] for x in g)) or SEASONAL.get(label) or OLDNAME.get(label) or ' + '.join(OLDNAME[p] for p in parts if p in OLDNAME) or ('Community shuttle' if label[0]=='C' else 'Discontinued route')
-    ml=[l for x in g for l in lines(x['route_id'])]
-    if not ml:ml=[l for p in parts for l in oldshape(p)]
-    if ml:feat({'type':'MultiLineString','coordinates':ml},id=ident)
-    else:nomap.append(label)
-    recs.append(dict(id=ident,label=label,name=name,mode='rapid' if label[0]=='R' else 'night' if label[0]=='N' else 'bus',map=bool(ml),former=not g,y=dict(sorted(y.items()))))
+    name=' + '.join(dict.fromkeys(NAMES.get(norm(x['route_short_name']),x['route_long_name']) for x in g)) or SEASONAL.get(label) or OLDNAME.get(label) or ' + '.join(OLDNAME[p] for p in parts if p in OLDNAME) or ('Community shuttle' if label[0]=='C' else 'Discontinued route')
+    shapes=by_year(label,map(int,y));drawn={z for _,ys in shapes for z in ys}
+    for ls,ys in shapes:feat({'type':'MultiLineString','coordinates':[[list(c) for c in l] for l in ls]},id=ident,ys=' '.join(map(str,sorted(ys))))
+    for z,e in y.items():
+        if int(z) not in drawn:e['nomap']=1;nomap.append(label+"'"+z[2:])
+        if label in OLDNUM and z in('2018','2019'):e['was']=OLDNUM[label]
+    real=CHG.get(label)
+    ml=bool(shapes)
+    recs.append(dict(id=ident,label=label,name=name,mode='rapid' if label[0]=='R' else 'night' if label[0]=='N' else 'bus',map=ml,former=not g,**({'chg':sorted(real)} if real else {}),y=dict(sorted(y.items()))))
 # ---- rail + seabus + wce
 rl={r['route_long_name']:i for i,r in routes.items() if r['route_type']!='3'}
 stops={s['stop_id']:s for s in rd(G+'/stops.txt')}
@@ -317,10 +387,46 @@ for (q,sysm),e in stn.items():
         if sum(sh[q,sysm,y][0]):v.update(hour=sh[q,sysm,y][0],off=sh[q,sysm,y][1])
         if v:ys[y]=v
     recs.append(dict(id=i,label='/'.join(SHORT[x].replace('Canada','Can') for x in l) if len(l)>1 else {'millennium-line':'Millennium'}.get(l[0],SHORT[l[0]]),name=n,mode='station',on=l,map=True,former=False,y=ys))
+# ---- bus loops and exchanges (fall, buses only): totals from exchange_point, routes at each from bus_stop_exchange_only
+def ex(n):return list(csv.DictReader(open(f'{T}/exchanges/{n}.csv',encoding='utf8')))
+DAYS=(('wk','MF','MF_Avg_Daily_Boardings','MF_Avg_Daily_Alightings'),('sat','Sat','Sat_Avg_Daily_Boardings','Sat_Avg_Daily_Alighting'),('sun','SunHol','SunHol_Avg_Daily_Boardi','SunHol_Avg_Daily_Alight'))
+OFF={'MF':'Line_Avg_Daily_Alightings_MF','Sat':'Line_Avg_Daily_Alightings_Sat','SunHol':'Line_Avg_Daily_Alightings_SunHo'}
+same=lambda n:'Lynn Valley' if n.startswith('Lynn Valley') else n
+at=C.defaultdict(lambda:C.defaultdict(lambda:C.defaultdict(float)))   # (exchange,year) -> route -> wk/wkoff/...
+for r in ex('bus_stop_exchange_only'):
+    for n in {same(x.strip()) for x in r['Exchange_Connections'].split(';')}:
+        for k,d,_,_ in DAYS:
+            o=at[n,r['TSPR_Year']][lab(r['Line_Number'])];o[k]+=fl(r['Line_Avg_Daily_Boardings_'+d]);o[k+'off']+=fl(r[OFF[d]])
+loops={}
+known={r['label']:r['id'] for r in recs if r['mode'] in('bus','rapid','night')}
+FULL={'UBC':'UBC Exchange','SFU':'SFU Exchange','Marpole':'Marpole Loop','Kootenay':'Kootenay Loop','Dunbar':'Dunbar Loop','NightBus District':'NightBus District (downtown)','Tsawwassen Ferry Terminal':'Tsawwassen Ferry Terminal','Capilano University':'Capilano University','Horseshoe Bay':'Horseshoe Bay','Edgemont Village':'Edgemont Village','Deep Cove':'Deep Cove','Snug Cove':'Snug Cove','Park Royal':'Park Royal','Knight Street-Marine Drive':'Knight Street and Marine Drive','Caulfeild':'Caulfeild','Lynn Valley':'Lynn Valley'}
+stid={re.sub(r' Station$','',e['name']):e['id'] for e in sorted(stn.values(),key=lambda e:e['sys']=='sky')}
+for r in ex('exchange_point'):
+    n,y=same(r['Exchange_Name']),r['TSPR_Year'];rows={l:v for l,v in at.get((n,y),{}).items() if not re.search('Line|Express',l)};sea=rows.pop('SeaBus',None)
+    v={}
+    for k,_,c,o in DAYS:
+        on,off=fl(r['BusExch_'+c]),fl(r['BusExch_'+o])
+        if sea and y=='2024':on-=sea[k];off-=sea[k+'off']                 # only the 2024 table counts SeaBus passengers here
+        so=sum(x[k+'off'] for x in rows.values())
+        if off<.5*so:off=so                                              # Coquitlam Central 2022-23: the table's exits are far below its own routes
+        v[k]=round(on);v[k+'off']=round(off)
+    if not v['wk']:continue
+    v['at']=[[l,known.get(RENAMED.get(l,l.replace('68/70','68')),''),round(x['wk']),round(x['wkoff'])] for l,x in sorted(rows.items(),key=lambda z:-z[1]['wk']) if x['wk'] or x['wkoff']]
+    e=loops.setdefault(n,dict(id='loop-'+re.sub('[^a-z0-9]+','-',n.lower()).strip('-'),label='Station' if r['Exchange_Primary_Type']=='Station' else 'Loop',name=FULL.get(n) or n+(' Station' if r['Exchange_Primary_Type']=='Station' else ' Loop' if r['Exchange_Primary_Type']=='Loop' else ' Exchange'),mode='loop',map=True,former=False,y={},stn=stid.get(n)))
+    e['y'][y]=v;e['xy']=[round(float(r['Exch_Centre_Longitude']),5),round(float(r['Exch_Centre_Latitude']),5)]
+for e in loops.values():
+    xy=e.pop('xy');e['y']=dict(sorted(e['y'].items()));recs.append(e)
+    feats.append({'type':'Feature','properties':{'id':e['id'],'name':e['name'],'loop':1 if e['label']=='Loop' else 2},'geometry':{'type':'Point','coordinates':xy}})
+for r in recs:
+    if r['mode']=='station':
+        l=next((e['id'] for e in loops.values() if e['stn']==r['id']),None)
+        if l:r['loop']=l
+print('loops',len(loops),'without a matching station',[n for n,e in loops.items() if e['label']=='Station' and not e['stn']],'routes not in list',sorted({x[0] for e in loops.values() for y in e['y'].values() for x in y['at'] if not x[1]}))
 for e in stn.values():
     xy=e.pop('xy');feats.append({'type':'Feature','properties':{**e,'station':1},'geometry':{'type':'Point','coordinates':xy}})
 dump=lambda rows:'[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in rows)+'\n]\n'
 open(OUT+'/routes.json','w',encoding='utf8').write(dump(recs));open(OUT+'/network.json','w',encoding='utf8').write(dump(feats))
 print('records',len(recs),'features',len(feats),'segments',sum('seg' in f['properties'] for f in feats),'stations',len(stn))
-print('no map',len(nomap),nomap,'\nold shapes',oldused,'\nper year',{y:(sum(y in r['y'] for r in recs),sum((r['y'].get(y) or {}).get('wk') is not None for r in recs),sum((r['y'].get(y) or {}).get('yr') is not None for r in recs)) for y in YEARS},'\nmissing',miss)
+print('official line used',len(fromofficial),fromofficial)
+print('no map',len(nomap),nomap,'\ndrawn from another year',len(nearest),nearest[:60],'\nper year',{y:(sum(y in r['y'] for r in recs),sum((r['y'].get(y) or {}).get('wk') is not None for r in recs),sum((r['y'].get(y) or {}).get('yr') is not None for r in recs)) for y in YEARS},'\nmissing',miss)
 ids=[r['id'] for r in recs];print('unique ids',len(ids)==len(set(ids)))

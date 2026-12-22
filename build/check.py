@@ -24,6 +24,12 @@ for y in range(2016,2026):
         a=sum(R[i]['y'][str(y)].get(k) or 0 for i in('canada-line','expo-line','millennium-line'));b=sum(f['properties'].get(f'{k}{y}') or 0 for f in N if f['properties'].get('sys')=='sky')
         n+=1
         if a and abs(a-b)/a>.005:bad.append(('stations vs lines',y,k,round(a),round(b)))
+# loops: against the exchange table, and against the sum of their routes
+N2=lambda n:'Lynn Valley' if n.startswith('Lynn Valley') else n
+for r in rd('source/exchanges/exchange_point.csv'):
+    q=R.get('loop-'+__import__('re').sub('[^a-z0-9]+','-',N2(r['Exchange_Name']).lower()).strip('-'))
+    if float(r['BusExch_MF_Avg_Daily_Boardings'] or 0) and not(r['TSPR_Year']=='2024' and r['Exchange_Name'] in('Waterfront','Lonsdale Quay')):
+        same((r['Exchange_Name'],r['TSPR_Year']),q['y'][r['TSPR_Year']]['wk'],r['BusExch_MF_Avg_Daily_Boardings'],.6)
 # each station's hours should add up to its weekday total
 for r in R.values():
     for y,e in r['y'].items():
