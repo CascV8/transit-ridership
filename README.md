@@ -42,8 +42,8 @@ by the report each file was published with.
   `python -I build/read_old_reports.py <dir>` downloads and reads them (needs PyMuPDF). Where reports overlap the newest is used; 99% of repeated figures agree.
   2010 is read too but not shown, as only 86 routes were found. Expo and Millennium have no totals before 2016, only one-day station counts in 2011.
 - Bus loops and exchanges (`source/exchanges/`, `build/fetch_exchanges.py`): TransLink's TSPR open data catalogue, falls of 2019 and 2022 to 2024.
-- Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. Local buses use a grey scale, the colour furthest from all the others:
-  pale to black on the light map, grey to white on the dark one.
+- Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. Local buses use a pink scale, the hue no TransLink
+  service uses and the furthest from all of them: pale to deep pink on the light map, dark to bright pink on the dark one, never white.
 
 ## Rebuilding
 
