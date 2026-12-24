@@ -1,0 +1,81 @@
+Name,Year,yr,wk,sat,sun,bph,load,kmh,Report
+Aberdeen Station,2011,1276000,3400,4000,3400,,,,2015
+Aberdeen Station,2012,1278000,3400,4100,3400,,,,2015
+Aberdeen Station,2013,1247000,3300,4000,3300,,,,2015
+Aberdeen Station,2014,1366000,3700,4300,3500,,,,2015
+Aberdeen Station,2015,1612000,4400,5000,4100,,,,2015
+Bridgeport Station,2011,3068000,9300,7100,5900,,,,2015
+Bridgeport Station,2012,3328000,9900,8000,6600,,,,2015
+Bridgeport Station,2013,3360000,10000,8200,6800,,,,2015
+Bridgeport Station,2014,3323000,9900,8200,6700,,,,2015
+Bridgeport Station,2015,3468000,10400,8300,7000,,,,2015
+Broadway–City Hall Station,2011,4333000,13500,9500,7300,,,,2015
+Broadway–City Hall Station,2012,4330000,13500,9500,7100,,,,2015
+Broadway–City Hall Station,2013,4395000,13700,9700,7400,,,,2015
+Broadway–City Hall Station,2014,4027000,12600,8700,6700,,,,2015
+Broadway–City Hall Station,2015,3649000,11500,7600,6100,,,,2015
+King Edward Station,2011,1626000,5000,3800,3000,,,,2015
+King Edward Station,2012,1725000,5200,4100,3100,,,,2015
+King Edward Station,2013,1715000,5200,4000,3200,,,,2015
+King Edward Station,2014,1732000,5300,4000,3200,,,,2015
+King Edward Station,2015,1767000,5400,4000,3300,,,,2015
+Langara–49th Avenue Station,2011,1846000,6000,3400,2800,,,,2015
+Langara–49th Avenue Station,2012,1957000,6300,3700,2900,,,,2015
+Langara–49th Avenue Station,2013,2020000,6500,3900,3100,,,,2015
+Langara–49th Avenue Station,2014,2087000,6700,4000,3200,,,,2015
+Langara–49th Avenue Station,2015,2215000,7100,4100,3400,,,,2015
+Lansdowne Station,2011,1356000,4000,3400,2800,,,,2015
+Lansdowne Station,2012,1349000,4000,3400,2700,,,,2015
+Lansdowne Station,2013,1234000,3600,3200,2600,,,,2015
+Lansdowne Station,2014,1343000,4000,3400,2700,,,,2015
+Lansdowne Station,2015,1338000,4000,3300,2700,,,,2015
+Marine Drive Station,2011,1911000,5700,4500,3800,,,,2015
+Marine Drive Station,2012,2005000,6000,4800,3900,,,,2015
+Marine Drive Station,2013,1925000,5800,4600,3800,,,,2015
+Marine Drive Station,2014,1766000,5400,4100,3300,,,,2015
+Marine Drive Station,2015,1813000,5500,4100,3500,,,,2015
+Oakridge–41st Avenue Station,2011,2692000,8000,6600,5500,,,,2015
+Oakridge–41st Avenue Station,2012,2711000,8100,6700,5400,,,,2015
+Oakridge–41st Avenue Station,2013,2598000,7700,6500,5200,,,,2015
+Oakridge–41st Avenue Station,2014,2527000,7500,6200,5000,,,,2015
+Oakridge–41st Avenue Station,2015,2572000,7700,6200,5100,,,,2015
+Olympic Village Station,2011,1111000,3500,2300,1700,,,,2015
+Olympic Village Station,2012,1157000,3700,2400,1700,,,,2015
+Olympic Village Station,2013,1185000,3800,2400,1800,,,,2015
+Olympic Village Station,2014,1225000,3900,2400,1900,,,,2015
+Olympic Village Station,2015,1239000,4000,2400,1900,,,,2015
+Richmond–Brighouse Station,2011,3084000,9500,7000,5600,,,,2015
+Richmond–Brighouse Station,2012,3209000,9900,7300,5700,,,,2015
+Richmond–Brighouse Station,2013,3147000,9600,7200,5800,,,,2015
+Richmond–Brighouse Station,2014,3167000,9700,7200,5800,,,,2015
+Richmond–Brighouse Station,2015,3226000,9900,7200,5900,,,,2015
+Sea Island Centre Station,2011,187000,600,400,300,,,,2015
+Sea Island Centre Station,2012,198000,600,400,300,,,,2015
+Sea Island Centre Station,2013,180000,600,300,300,,,,2015
+Sea Island Centre Station,2014,176000,600,300,300,,,,2015
+Sea Island Centre Station,2015,195000,600,400,300,,,,2015
+Templeton Station,2011,749000,2200,1700,1700,,,,2015
+Templeton Station,2012,728000,2200,1600,1600,,,,2015
+Templeton Station,2013,686000,2100,1500,1500,,,,2015
+Templeton Station,2014,698000,2100,1400,1400,,,,2015
+Templeton Station,2015,932000,2700,2300,2300,,,,2015
+Vancouver City Centre Station,2011,4983000,15100,11800,9500,,,,2015
+Vancouver City Centre Station,2012,4764000,14300,11300,9200,,,,2015
+Vancouver City Centre Station,2013,5062000,15200,12200,10000,,,,2015
+Vancouver City Centre Station,2014,5182000,15600,12200,10300,,,,2015
+Vancouver City Centre Station,2015,5299000,16000,12300,10600,,,,2015
+Waterfront Station,2011,5184000,16200,11000,8800,,,,2015
+Waterfront Station,2012,4975000,15600,10400,8300,,,,2015
+Waterfront Station,2013,4406000,13800,9100,7500,,,,2015
+Waterfront Station,2014,4422000,13800,9400,7800,,,,2015
+Waterfront Station,2015,4393000,13700,9200,7700,,,,2015
+YVR–Airport Station,2011,2714000,7700,6700,7100,,,,2015
+YVR–Airport Station,2012,2716000,7700,6600,7000,,,,2015
+YVR–Airport Station,2013,2559000,7300,6200,6500,,,,2015
+YVR–Airport Station,2014,2581000,7400,6300,6500,,,,2015
+YVR–Airport Station,2015,2587000,7400,6100,6700,,,,2015
+Yaletown–Roundhouse Station,2011,2662000,8100,6300,4800,,,,2015
+Yaletown–Roundhouse Station,2012,2641000,8100,6200,4700,,,,2015
+Yaletown–Roundhouse Station,2013,2725000,8300,6500,5000,,,,2015
+Yaletown–Roundhouse Station,2014,2772000,8400,6500,5100,,,,2015
+Yaletown–Roundhouse Station,2015,2837000,8700,6600,5200,,,,2015

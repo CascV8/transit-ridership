@@ -18,7 +18,7 @@ def num(v,d=1):
     v=(v or '').replace(',','').strip()
     return None if v in('','NULL','-') or v[0] in '<R' else round(float(v),d) if d else round(float(v))
 D={'MF':'wk','Mon-Fri':'wk','Sat':'sat','SAT':'sat','Sun/Hol':'sun','SUN':'sun'}
-YEARS=[str(y) for y in range(2016,2026)]
+YEARS=[str(y) for y in range(2011,2026)]
 # ---- gtfs
 routes={r['route_id']:r for r in rd(G+'/routes.txt')}
 byshort={norm(r['route_short_name']):r for r in routes.values() if r['route_short_name']}
@@ -79,13 +79,22 @@ for y in('2017','2018'):
         m={'yr':num(r['AnnualBoardings'],0)}
         if l in RENAMED:m['was']=l;l=RENAMED[l]
         B[l][y]=m
+# 2011 to 2016: read from the PDF reports by read_old_reports.py. 2010 covers only 86 routes, so it is left out.
+OLDER=[str(y) for y in range(2011,2017)]
+def older(n):return [r for r in rd(f'{T}/older/{n}.csv') if r['Year'] in OLDER]
+def om(r,ks):return {k:v for k in ks if (v:=num(r[k],0 if k in('yr','wk','sat','sun') else 1))}
+for r in older('bus_routes'):
+    l=r['Name'];m=om(r,('yr','wk','sat','sun','bph','load','kmh'))
+    if not m:continue   # the reports print zeros for a route that had not started yet
+    if l in RENAMED:m['was']=l;l=RENAMED[l]
+    B[l][r['Year']]=m
 # TransLink reports these pairs together in the spreadsheets but apart in 2017, 2020 and 2021: add them up
 for pair in [l for l in list(B) if '/' in l]:
     a,b=pair.split('/')
-    for y in('2017','2020','2021'):
+    for y in(*OLDER,'2017','2020','2021'):
         pa,pb=B.get(a,{}).get(y),B.get(b,{}).get(y)
         if pa and pb and y not in B[pair]:
-            B[pair][y]={k:pa[k]+pb[k] for k in pa if k in pb}
+            B[pair][y]={k:pa[k]+pb[k] for k in('yr','wk','sat','sun') if k in pa and k in pb}
             del B[a][y],B[b][y]
     for x in(a,b):
         if x in B and not B[x]:del B[x]
@@ -100,6 +109,8 @@ for r in xl(glob.glob(T+'/2022/*timerange.xlsx')[0])[1:]:
     if len(r)==16 and r[2]=='MF' and r[3]=='Fall':
         for v in(r[13],r[15]):prof(lab(r[1]),r[0],BAND[r[4]],None if v=='NULL' else float(v)*100)
 OLDNAME={}
+word=lambda s:re.sub(r'\b(Stn|Exch|Ubc|Sfu|Bcit)\b',lambda m:{'Ubc':'UBC','Sfu':'SFU','Bcit':'BCIT'}.get(m[0],m[0]),re.sub(r'(\d)(St|Nd|Rd|Th)\b',lambda m:m[1]+m[2].lower(),s.strip().title()))
+for l,n in json.load(open(T+'/route-lines/old-names.json')).items():OLDNAME[l]=word(n)
 rows=list(csv.reader(open(glob.glob(T+'/2019/*bus-key*')[0],encoding='utf-8-sig')))
 for r in rows[1:]:
     if r and r[0]:OLDNAME[lab(r[0])]=re.sub(r'\b(Stn|Exch|Ubc|Sfu|Bcit)\b',lambda m:{'Ubc':'UBC','Sfu':'SFU','Bcit':'BCIT'}.get(m[0],m[0]),r[2].strip().title())
@@ -129,7 +140,7 @@ def mains(pat):
         d,num,k,suf=split(n)
         if d not in best or (num,k,suf)<best[d][0]:best[d]=((num,k,suf),n)
     return [n for _,n in best.values()]
-SCHED={2017,2025}   # from schedule files, which already hold only the common patterns
+SCHED={2015,2016,2017,2025}   # from schedule files, which already hold only the common patterns
 PC={}
 def pd(num,y,n):
     """Cached (points, cells) for one pattern."""
@@ -139,7 +150,7 @@ def pd(num,y,n):
 RL={}
 def route_line(num,y):
     if (num,y) in RL:return RL[num,y]
-    pat=LINES[y].get(num)
+    pat=LINES.get(y,{}).get(num)
     if not pat:return None
     use=list(pat) if y in SCHED else mains(pat);have=set().union(*(pd(num,y,n)[1] for n in use));ref=None
     if y not in SCHED:   # a branch counts when another year's main lines, or a schedule's common ones, also run there
@@ -155,11 +166,12 @@ def by_year(label,years):
     """[(lines, [years])], newest first; a year shares the next year's shape unless more than 300 m differs."""
     out=[]
     for y in sorted(years,reverse=True):
-        if y==2016:continue
         ls=[]
         for q in label.split('/'):
-            got=route_line(q,y) or (route_line(OLDNUM[q],y) if q in OLDNUM else None)
-            if not got:
+            z=max(y,2015)   # nothing older is archived, so 2011 to 2014 use the fall 2015 lines
+            got=route_line(q,z) or (route_line(OLDNUM[q],z) if q in OLDNUM else None)
+            if not got and y<2015:got=route_line(q,2016) or (route_line(OLDNUM[q],2016) if q in OLDNUM else None)
+            elif not got:
                 for z in sorted(LINES,key=lambda z:(abs(z-y),z)):
                     got=route_line(q,z)
                     if got:nearest.append((label,y,z));break
@@ -176,11 +188,14 @@ def by_year(label,years):
             if len(gap)>.2*len(od):ls=o;fromofficial.append((label,y))
         if not ls:continue
         if out:
+            if ls==prev:out[-1][1].append(y);continue
+            prev=ls
+            if not last:last=dots(out[-1][0]);last=(last,cells(last))
             b,cb=last;a=dots(ls)
             far=STEP*max(len(missing(a,cb)),len(missing(b,cells(a))))
             if far<300:out[-1][1].append(y);continue
             if far>=1500:CHG.setdefault(label,[]).append(min(out[-1][1]))
-        out.append((ls,[y]));last=dots(ls);last=(last,cells(last))
+        out.append((ls,[y]));prev=ls;last=None
     return out
 for label,y in B.items():
     parts=label.split('/');g=[byshort[p] for p in parts if p in byshort];ident='route-'+'-'.join(parts).lower()
@@ -231,6 +246,7 @@ cut[frozenset(('aberdeen','bridgeport'))]=_a+_b
 seg=C.defaultdict(lambda:C.defaultdict(float));meta={}
 # TransLink reports Expo and Millennium together. Only these stations and the track between two of them are shared.
 MILL={key(n+' Station') for n in('VCC-Clark','Renfrew','Rupert','Gilmore','Brentwood Town Centre','Holdom','Sperling-Burnaby Lake','Lake City Way','Burquitlam','Moody Centre','Inlet Centre','Coquitlam Central','Lincoln','Lafarge Lake-Douglas')}
+EVER={key(n+' Station') for n in('Burquitlam','Moody Centre','Inlet Centre','Coquitlam Central','Lincoln','Lafarge Lake-Douglas')}   # opened December 2016
 BOTH={key(n+' Station') for n in('Commercial-Broadway','Production Way-University','Lougheed Town Centre')}
 def lines_of(ks):
     if ks<=BOTH:return['expo-line','millennium-line']
@@ -252,7 +268,7 @@ for k,v in seg.items():
     a,b=map(clean,meta[k])
     on=['canada-line'] if k[0]=='C' else lines_of(k[1])
     for i,l in enumerate(on):   # shared track: one line each side, both with the combined passengers
-        feat({'type':'LineString','coordinates':cut[k[1]]},id=l,seg=f'{a} – {b}'+(' (both lines)' if len(on)>1 else ''),**({'side':2*i-1} if len(on)>1 else {}),**{x:round(n) for x,n in v.items()})
+        feat({'type':'LineString','coordinates':cut[k[1]]},id=l,seg=f'{a} – {b}'+(' (both lines)' if len(on)>1 else ''),**({'side':2*i-1} if len(on)>1 else {}),**({'since':2017 if not any(z.endswith('2016') for z in v) else 2016} if k[1]&EVER or k[1]==frozenset((key('Aberdeen Station'),key('Capstan Station'))) else {}),**{x:round(n) for x,n in v.items()})
 hourly=C.defaultdict(lambda:C.defaultdict(lambda:[0]*24))
 def hrow(yr,m,a,b,d,h,v):
     # both directions share one From/To pair (the inbound order); Direction tells them apart
@@ -309,6 +325,10 @@ for r in src(2019,'*seabuspassenger*'):
 for y,f,c,s,d,h,years in((2022,'*seabus_hourly*','SheetYear','SheetSeason','DayType','Hour_24',{'2019','2022'}),(2025,'*seabus_capvol*','SeasonYear','Season','day_type','Hourly',{'2023','2024','2025'})):
     for r in src(y,f):
         if r[c] in years and r[s]=='Fall' and r[d]=='MF':sbh(r[c],r[h],r['AvgDailyVolume'])
+for r in older('rail_lines'):   # these reports have no Expo and Millennium totals before 2016
+    if r['Year']!='2016' and r['Name'] in LINE:rail(LINE[r['Name']][0],r['Year']).update(om(r,('yr','wk','sat','sun')))
+for r in older('seabus'):
+    if r['Year'] not in sb['y'] or not sb['y'][r['Year']].get('wk'):sb['y'][r['Year']]=om(r,('yr','wk','sat','sun','bph','load'))
 for e in list(rr.values())+[sb]:e['y']=dict(sorted(e['y'].items()))
 recs+=list(rr.values())+[sb]
 feat({'type':'MultiLineString','coordinates':lines(rl['SeaBus'])},id='seabus')
@@ -334,6 +354,11 @@ for r in src(2019,'*west-coast*'):
 for r in src(2022,'*skytrain_boardings*'):st(r['Station_Name'],'sky',r['Calendar_Year'],'yr',num(r['Annual_Station_Boardings'],0))
 for r in src(2022,'*skytrain_avgdaily*'):st(r['Station_Name'],'sky',r['Calendar_Year'],D[r['Day_Type']],num(r['Average_Daily_Station_Boardings'],0))
 for r in src(2022,'*wce_boardings*'):st(r['Station_Name'],'wce',r['Calendar_Year'],'yr',num(r['Annual_Station_Boardings'],0))
+for r in older('stations_canada_line'):   # Waterfront here is its Canada Line half only
+    for k in('yr','wk','sat','sun'):
+        if r['Name']!='Waterfront Station' or (r['Year'],k)==('2011','wk'):st(r['Name'],'sky',r['Year'],k,num(r[k],0) or None)
+for r in older('stations_expo')+older('stations_millennium'):   # one-day counts, 2011; Commercial-Broadway is in both files
+    if not r['Name'].startswith('Commercial ('):st('Commercial-Broadway Station' if r['Name'].startswith('Broadway (') else r['Name'],'sky',r['Year'],'wk',num(r['wk'],0))
 wd=C.defaultdict(float)
 for r in src(2022,'*wce_avgdaily*'):
     if r['Day_Type']=='MF':wd[r['Station_Name'],r['Calendar_Year']]+=fl(r['Average_Daily_Station_Boardings'])

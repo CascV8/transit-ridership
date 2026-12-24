@@ -1,6 +1,6 @@
 """Write source/route-lines/<year>.json: each bus route's lines as they ran that year, {route: {pattern: [line, ...]}}.
 2018-2024: weekly archive of TransLink's own route patterns, https://github.com/carsonyl/translink-derived-datasets, at the commits
-below (each October). 2017: TransLink's schedule file kept by OpenMobilityData on 21 October 2017. 2025: the one saved by the
+below (each October). 2015-2017: TransLink's schedule files kept by OpenMobilityData on 16 October 2015, 22 October 2016 and 21 October 2017. 2025: the one saved by the
 Internet Archive on 30 August 2025. usage: python -I build/fetch_route_lines.py <download dir>"""
 import tarfile,zipfile,re,json,csv,io,sys,os,math,urllib.request,collections as C
 D=sys.argv[1];SHA={2018:'1ea465ad71',2019:'8cf8ca7009',2020:'f40b924917',2021:'ed6df44f52',2022:'5f4013a031',2023:'f86bce2a15',2024:'b803f374d1'}
@@ -53,6 +53,7 @@ def schedule(y,u):
         for i,(s,k) in enumerate(c.most_common(4)):
             if i==0 or k/sum(c.values())>=.15:o[r][f'D{d}-M{i+1}']=[simp([p[1:] for p in sorted(sh[s])])]
     save(y,o)
+    return {norm(r['route_short_name'].strip()):' '.join(r['route_long_name'].split()) for r in rd('routes.txt') if r['route_type']=='3' and r['route_short_name']}
 if __name__=='__main__':
     from multiprocessing import Pool
     with Pool(4) as p:p.map(year,SHA.items())
@@ -65,5 +66,11 @@ if __name__=='__main__':
             q=f['geometry'];o['/'.join(map(norm,f['properties']['Line'].split('/')))]=[simp(l) for l in(q['coordinates'] if q['type']=='MultiLineString' else [q['coordinates']])]
         off[y]=o
     json.dump(off,open('source/route-lines/official.json','w',newline='\n'),separators=(',',':'));print('official',{y:len(o) for y,o in off.items()})
-    for y,u in((2017,'https://openmobilitydata-data.s3.us-west-1.amazonaws.com/public/feeds/translink-vancouver/29/20171021/gtfs.zip'),
-            (2025,'https://web.archive.org/web/20250830192448id_/https://gtfs-static.translink.ca/gtfs/google_transit.zip')):schedule(y,u)
+    nm={}
+    for y,u in((2015,'https://openmobilitydata-data.s3.us-west-1.amazonaws.com/public/feeds/translink-vancouver/29/20151016/gtfs.zip'),
+            (2016,'https://openmobilitydata-data.s3.us-west-1.amazonaws.com/public/feeds/translink-vancouver/29/20161022/gtfs.zip'),
+            (2017,'https://openmobilitydata-data.s3.us-west-1.amazonaws.com/public/feeds/translink-vancouver/29/20171021/gtfs.zip'),
+            (2025,'https://web.archive.org/web/20250830192448id_/https://gtfs-static.translink.ca/gtfs/google_transit.zip')):
+        n=schedule(y,u)
+        if y<2018:nm.update(n)
+    json.dump(nm,open('source/route-lines/old-names.json','w',newline='\n'),indent=0)   # names of routes that have since gone

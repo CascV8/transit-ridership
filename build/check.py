@@ -18,6 +18,26 @@ for f,yc,lc,cols,years in(('source/2022/*bus_keyindicators_year.csv','Year','lin
             continue
         if r[yc]=='2018' and r['Annual_Boardings']=='NULL':continue   # total filled from the PDF
         for k,c in cols.items():same((r[lc],r[yc],k),y.get(k),r[c],.51 if k in('yr','wk','sat','sun') else .06)
+# 2011 to 2016: against the tables read from the PDF reports
+OLD={'96':'r1','95':'r5','239':'r2','43':'r4'};PAIR={x:p for r in R.values() if '/' in r['label'] and r['mode']=='bus' for p in[r['label']] for x in p.split('/')}
+old=[r for r in rd('source/older/bus_routes.csv') if r['Year']!='2010'];tot={}
+for r in old:
+    l=r['Name']
+    if l in PAIR and r['Year'] not in R[rid(l)]['y'] if rid(l) in R else l in PAIR:
+        for k in('yr','wk','sat','sun'):
+            if r[k]:tot[PAIR[l],r['Year'],k]=tot.get((PAIR[l],r['Year'],k),0)+float(r[k])
+        continue
+    y=R.get('route-'+OLD.get(l,l.lower()),{'y':{}})['y'].get(r['Year'])
+    if y is None:
+        n+=1
+        if any(r[k] not in('','0') for k in('yr','wk','sat','sun')):bad.append(('missing',l,r['Year']))
+        continue
+    for k in('yr','wk','sat','sun','bph','load','kmh'):same((l,r['Year'],k),y.get(k),r[k] if r[k]!='0' else '',.06)
+for (p,y,k),v in tot.items():same((p,y,k),R[rid(p)]['y'][y].get(k),str(v),.5)
+for f,key in(('rail_lines',{'Canada Line':'canada-line','West Coast Express':'west-coast-express'}),):
+    for r in rd(f'source/older/{f}.csv'):
+        if r['Year']<'2016' and r['Name'] in key:
+            for k in('yr','wk','sat','sun'):same((r['Name'],r['Year'],k),R[key[r['Name']]]['y'][r['Year']].get(k),r[k],.5)
 # the SkyTrain lines should add up to their stations in every year
 for y in range(2016,2026):
     for k in('wk','yr'):
