@@ -468,6 +468,7 @@ loops={}
 known={r['label']:r['id'] for r in recs if r['mode'] in('bus','rapid','night')}
 FULL={'UBC':'UBC Exchange','SFU':'SFU Exchange','Marpole':'Marpole Loop','Kootenay':'Kootenay Loop','Dunbar':'Dunbar Loop','NightBus District':'NightBus District (downtown)','Tsawwassen Ferry Terminal':'Tsawwassen Ferry Terminal','Capilano University':'Capilano University','Horseshoe Bay':'Horseshoe Bay','Edgemont Village':'Edgemont Village','Deep Cove':'Deep Cove','Snug Cove':'Snug Cove','Park Royal':'Park Royal','Knight Street-Marine Drive':'Knight Street and Marine Drive','Caulfeild':'Caulfeild','Lynn Valley':'Lynn Valley'}
 stid={re.sub(r' Station$','',e['name']):STID[q] for (q,_),e in stn.items()}
+stid['Lonsdale Quay']='station-lonsdale-quay'
 for r in ex('exchange_point'):
     n,y=same(r['Exchange_Name']),r['TSPR_Year'];rows={l:v for l,v in at.get((n,y),{}).items() if not re.search('Line|Express',l)};sea=rows.pop('SeaBus',None)
     v={}
@@ -518,14 +519,21 @@ for tid,ss in seq.items():
     for _,_,x in ss:plat[key(parent(stops[x])['stop_name']),{v:k for k,v in rl.items()}[want[tid][0]].lower().replace(' ','-')].append((float(stops[x]['stop_lon']),float(stops[x]['stop_lat'])))
 for x in stops.values():
     if x['parent_station'] and x['zone_id'].startswith('WCE'):plat[key(parent(x)['stop_name']),'west-coast-express'].append((float(x['stop_lon']),float(x['stop_lat'])))
-plat['waterfront','seabus']=[(-123.110003,49.286592)]
 moved=[];byid={r['id']:r for r in recs}
+# Lonsdale Quay, the SeaBus terminal in North Vancouver: boardings are the southbound half
+STID['lonsdale-quay']='station-lonsdale-quay'
+recs.append(dict(id='station-lonsdale-quay',label='SeaBus',name='Lonsdale Quay',mode='station',on=['seabus'],map=True,former=False,
+    y={y:{k:round(e[k])-round(e[k]*north(y,k)) for k in('yr','wk','sat','sun') if e.get(k)} for y,e in sb['y'].items() if e.get('wk')}))
+recs[-1]['loop']='loop-lonsdale-quay'
+byid['station-lonsdale-quay']=recs[-1]
+plat['lonsdale-quay','seabus']=[(-123.083309,49.310142)]
+plat['waterfront','seabus']=[(-123.110003,49.286592)]
 for q,i in STID.items():
     spots=[];r=byid[i]
     for l in r['on']:
         ps=plat.get((q,l)) or [stn.get((q,'sky')) or stn[q,'wce']][0:1];ps=[p if isinstance(p,tuple) else tuple(p['xy']) for p in ps]
         mid=[sum(p[0] for p in ps)/len(ps),sum(p[1] for p in ps)/len(ps)];d,xy=snap(mid,l)
-        if d>100:xy=extend(l,xy,mid) or xy
+        if d>90:xy=extend(l,xy,mid) or xy
         moved.append((round(d),r['name'],l))
         near=next((s for s in spots if far(s[0],xy)<15),None)
         if near:near[1].append(l)
