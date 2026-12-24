@@ -13,7 +13,9 @@ by the report each file was published with.
 
 | Year | Buses | SkyTrain, SeaBus, West Coast Express |
 |---|---|---|
-| 2016 | none to download | 2019 report |
+| 2011 | PDF route pages of the 2012, 2013 and 2015 reports | 2015 report: Canada Line, SeaBus, West Coast Express, one-day Expo and Millennium station counts |
+| 2012 to 2015 | PDF route pages of the 2012 to 2016 reports | 2015 and 2016 reports: Canada Line, SeaBus, West Coast Express (not 2013) |
+| 2016 | PDF route pages of the 2016 report | 2019 report |
 | 2017 | yearly totals, from the 2017 report's PDF | 2019 report |
 | 2018 | 2022 report; NightBus and a few others from the 2018 PDF | 2019 and 2022 reports |
 | 2019, 2022 | 2022 report | 2022 and 2023 reports |
@@ -25,13 +27,23 @@ by the report each file was published with.
 - TransLink publishes Expo and Millennium as one total. The split is an estimate from station boardings: one-line stations count
   toward their line, and the three shared stations are divided by the passengers each line carries beside them. For 2017 it gives
   73/13/13% (Expo only, Millennium only, shared); TransLink's 2017 review says 75/13/12%.
+- An interchange is one station with a part per line (`p` in `routes.json`), and its total is the sum of the parts. West Coast Express has its
+  own counts. SkyTrain is counted per station, so where lines meet it is divided: at Waterfront by the passengers leaving on each line
+  (`Outbound` volumes; for 2020 and 2021 the mean of the 2019 and 2022 shares), elsewhere as in the Expo/Millennium split. SeaBus at
+  Waterfront is its northbound half: the fall northbound share from 2017 on, half before that, TransLink's own terminal count in 2021.
+  A part with no figure is left out of the total and the page says so. Each dot is placed at its line's platforms in the schedule.
 - Station boardings and exits by hour are weekday averages: 2016 to 2019 and 2022 to 2025 (West Coast Express from 2018).
 - The 95, 96, 239 and 43 became the R5, R1, R2 and R4. Their 2018 totals under the old and new numbers agree.
 - Bus lines are drawn as they ran each fall (`source/route-lines/`): 2018 to 2024 from a weekly archive of TransLink's route patterns,
-  [translink-derived-datasets](https://github.com/carsonyl/translink-derived-datasets); 2017 and 2025 from TransLink's
-  schedules of 21 October 2017 (kept by [OpenMobilityData](https://transitfeeds.com)) and 30 August 2025. Gaps are filled from TransLink's own route layer, or the nearest year. `python -I build/fetch_route_lines.py <dir>` refetches.
+  [translink-derived-datasets](https://github.com/carsonyl/translink-derived-datasets); 2015 to 2017 and 2025 from
+  TransLink's schedules of 16 October 2015, 22 October 2016, 21 October 2017 (kept by [OpenMobilityData](https://transitfeeds.com)) and 30 August 2025.
+  No older schedule was found, so 2011 to 2014 use the 2015 lines. Gaps are filled from TransLink's own route layer, or the nearest year. `python -I build/fetch_route_lines.py <dir>` refetches.
+- 2011 to 2015, and buses for 2016 (`source/older/`): read from the route and station pages of the 2012 to 2016 review PDFs, which the Internet Archive kept.
+  `python -I build/read_old_reports.py <dir>` downloads and reads them (needs PyMuPDF). Where reports overlap the newest is used; 99% of repeated figures agree.
+  2010 is read too but not shown, as only 86 routes were found. Expo and Millennium have no totals before 2016, only one-day station counts in 2011.
 - Bus loops and exchanges (`source/exchanges/`, `build/fetch_exchanges.py`): TransLink's TSPR open data catalogue, falls of 2019 and 2022 to 2024.
-- Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. The white-to-pink bus scale is ours.
+- Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. Local buses use a grey scale, the colour furthest from all the others:
+  pale to black on the light map, grey to white on the dark one.
 
 ## Rebuilding
 
