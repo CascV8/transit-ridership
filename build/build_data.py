@@ -129,6 +129,7 @@ def mains(pat):
         d,num,k,suf=split(n)
         if d not in best or (num,k,suf)<best[d][0]:best[d]=((num,k,suf),n)
     return [n for _,n in best.values()]
+SCHED={2017,2025}   # from schedule files, which already hold only the common patterns
 PC={}
 def pd(num,y,n):
     """Cached (points, cells) for one pattern."""
@@ -140,12 +141,12 @@ def route_line(num,y):
     if (num,y) in RL:return RL[num,y]
     pat=LINES[y].get(num)
     if not pat:return None
-    use=list(pat) if y==2025 else mains(pat);have=set().union(*(pd(num,y,n)[1] for n in use));ref=None
-    if y!=2025:   # a branch counts when another year's main lines, or the 2025 schedule's common ones, also run there
+    use=list(pat) if y in SCHED else mains(pat);have=set().union(*(pd(num,y,n)[1] for n in use));ref=None
+    if y not in SCHED:   # a branch counts when another year's main lines, or a schedule's common ones, also run there
         for n in sorted(set(pat)-set(use),key=split):
             d,cs=pd(num,y,n);new=missing(d,have)
             if len(new)*STEP<=max(600,.15*STEP*len(d)):continue
-            if ref is None:ref=set().union(*(pd(num,z,q)[1] for z,e in LINES.items() if z!=y and num in e for q in(e[num] if z==2025 else mains(e[num]))))
+            if ref is None:ref=set().union(*(pd(num,z,q)[1] for z,e in LINES.items() if z!=y and num in e for q in(e[num] if z in SCHED else mains(e[num]))))
             if len(missing(new,ref))<.1*len(new):use.append(n);have|=cs
     RL[num,y]=[l for n in use for l in pat[n]];return RL[num,y]
 OLDNUM={v:k for k,v in RENAMED.items()}

@@ -28,8 +28,8 @@ by the report each file was published with.
 - Station boardings and exits by hour are weekday averages: 2016 to 2019 and 2022 to 2025 (West Coast Express from 2018).
 - The 95, 96, 239 and 43 became the R5, R1, R2 and R4. Their 2018 totals under the old and new numbers agree.
 - Bus lines are drawn as they ran each fall (`source/route-lines/`): 2018 to 2024 from a weekly archive of TransLink's route patterns,
-  [translink-derived-datasets](https://github.com/carsonyl/translink-derived-datasets) (its first, May 2018, stands in for 2017); 2025 from TransLink's
-  August 2025 schedule. Gaps are filled from TransLink's own route layer, or the nearest year. `python -I build/fetch_route_lines.py <dir>` refetches.
+  [translink-derived-datasets](https://github.com/carsonyl/translink-derived-datasets); 2017 and 2025 from TransLink's
+  schedules of 21 October 2017 (kept by [OpenMobilityData](https://transitfeeds.com)) and 30 August 2025. Gaps are filled from TransLink's own route layer, or the nearest year. `python -I build/fetch_route_lines.py <dir>` refetches.
 - Bus loops and exchanges (`source/exchanges/`, `build/fetch_exchanges.py`): TransLink's TSPR open data catalogue, falls of 2019 and 2022 to 2024.
 - Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. The white-to-pink bus scale is ours.
 
