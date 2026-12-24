@@ -46,6 +46,13 @@ by the report each file was published with.
   no TransLink service uses: pale to deep red on the light map, dark to bright red on the dark one, never white. On the dark map Expo, West Coast
   Express and SeaBus are lightened so they can be seen without an outline.
 
+## Layers and map views
+
+- The five service buttons switch layers on and off in any mix. Lists, ranks, stations and the map follow them; switching the last one off brings all five back.
+- Satellite tiles come from Esri World Imagery and load only when chosen.
+- Population is people per km² by 2021 census dissemination area, from Statistics Canada (Statistics Canada Open Licence). `python build/fetch_population.py site` writes `site/population.json` (about 4 minutes); it only needs rerunning for a new census.
+- A bus loop's dot sits at the rider-weighted middle of its stops, not TransLink's centre point, which can be over 100 m off.
+
 ## Rebuilding
 
 ```

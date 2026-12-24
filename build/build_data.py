@@ -272,8 +272,8 @@ for k,v in seg.items():
     if k[1] not in cut:miss.append(meta[k]);continue
     a,b=map(clean,meta[k])
     on=['canada-line'] if k[0]=='C' else lines_of(k[1])
-    for i,l in enumerate(on):   # shared track: one line each side, both with the combined passengers
-        feat({'type':'LineString','coordinates':cut[k[1]]},id=l,seg=f'{a} – {b}'+(' (both lines)' if len(on)>1 else ''),**({'side':2*i-1} if len(on)>1 else {}),**({'since':2017 if not any(z.endswith('2016') for z in v) else 2016} if k[1]&EVER or k[1]==frozenset((key('Aberdeen Station'),key('Capstan Station'))) else {}),**{x:round(n) for x,n in v.items()})
+    for i,l in enumerate(on):   # shared track: Expo on the south side, Millennium on the north, as they part at each end; both with the combined passengers
+        feat({'type':'LineString','coordinates':cut[k[1]]},id=l,seg=f'{a} – {b}'+(' (both lines)' if len(on)>1 else ''),**({'side':1-2*i} if len(on)>1 else {}),**({'since':2017 if not any(z.endswith('2016') for z in v) else 2016} if k[1]&EVER or k[1]==frozenset((key('Aberdeen Station'),key('Capstan Station'))) else {}),**{x:round(n) for x,n in v.items()})
 hourly=C.defaultdict(lambda:C.defaultdict(lambda:[0]*24))
 def hrow(yr,m,a,b,d,h,v):
     # both directions share one From/To pair (the inbound order); Direction tells them apart
@@ -458,6 +458,18 @@ for q in dict.fromkeys(q for q,_ in stn):
         if len(l)>1 and pt:v['p']=pt
         if v:ys[y]=v
     recs.append(dict(id=i,label='Interchange' if len(l)>1 else {'millennium-line':'Millennium'}.get(l[0],SHORT[l[0]]),name=n,mode='station',on=l,map=True,former=False,y=ys))
+far=lambda a,b:math.hypot((a[0]-b[0])*KX,(a[1]-b[1])*KY)
+def snap(xy,line):
+    """The nearest point on a line."""
+    best=(9e9,xy)
+    for f in feats:
+        if f['properties']['id']!=line:continue
+        g=f['geometry']
+        for l in(g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]):
+            for a,b in zip(l,l[1:]):
+                dx,dy=(b[0]-a[0])*KX,(b[1]-a[1])*KY;L=dx*dx+dy*dy;t=max(0,min(1,((xy[0]-a[0])*KX*dx+(xy[1]-a[1])*KY*dy)/L)) if L else 0
+                p=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];best=min(best,(far(p,xy),p))
+    return best
 # ---- bus loops and exchanges (fall, buses only): totals from exchange_point, routes at each from bus_stop_exchange_only
 def ex(n):return list(csv.DictReader(open(f'{T}/exchanges/{n}.csv',encoding='utf8')))
 DAYS=(('wk','MF','MF_Avg_Daily_Boardings','MF_Avg_Daily_Alightings'),('sat','Sat','Sat_Avg_Daily_Boardings','Sat_Avg_Daily_Alighting'),('sun','SunHol','SunHol_Avg_Daily_Boardi','SunHol_Avg_Daily_Alight'))
@@ -468,6 +480,24 @@ for r in ex('bus_stop_exchange_only'):
     for n in {same(x.strip()) for x in r['Exchange_Connections'].split(';')}:
         for k,d,_,_ in DAYS:
             o=at[n,r['TSPR_Year']][lab(r['Line_Number'])];o[k]+=fl(r['Line_Avg_Daily_Boardings_'+d]);o[k+'off']+=fl(r[OFF[d]])
+# Where a loop's dot goes: the middle of its bays, weighted by riders. TransLink's own centre point also counts stops blocks away
+# (Park Royal's was 120 m off). Where marked bays carry under half the riders, every stop counts.
+where=C.defaultdict(lambda:C.defaultdict(lambda:[0,None,False]))
+for r in ex('bus_stop_exchange_only'):
+    if 'seabus' in r['Line_Number'].lower():continue   # buses only; one SeaBus row is filed under YVR-Airport by mistake
+    for n in {same(x.strip()) for x in r['Exchange_Connections'].split(';')}:
+        z=where[n,r['TSPR_Year']][r['Stop_Number']];z[0]+=fl(r['Line_Avg_Daily_Boardings_MF'])+fl(r['Line_Avg_Daily_Alightings_MF'])
+        z[1]=(float(r['Stop_Longitude']),float(r['Stop_Latitude']));z[2]=bool(re.search(r'\bbay\b ?\d|unload',r['Stop_Name'],re.I))
+def middle(n):
+    """The point with the least rider-weighted distance to the stops, from the newest year."""
+    ys=[y for m,y in where if m==n]
+    if not ys:return None
+    a=list(where[n,max(ys)].values());b=[z for z in a if z[2]]
+    if sum(z[0] for z in b)<.5*sum(z[0] for z in a):b=a
+    P=[(max(z[0],1),z[1]) for z in b];x=[sum(w*q[i] for w,q in P)/sum(w for w,_ in P) for i in(0,1)]
+    for _ in range(200):
+        W=[w/max(1,math.hypot((x[0]-q[0])*KX,(x[1]-q[1])*KY)) for w,q in P];x=[sum(w*q[i] for w,(_,q) in zip(W,P))/sum(W) for i in(0,1)]
+    return x
 loops={}
 known={r['label']:r['id'] for r in recs if r['mode'] in('bus','rapid','night')}
 FULL={'UBC':'UBC Exchange','SFU':'SFU Exchange','Marpole':'Marpole Loop','Kootenay':'Kootenay Loop','Dunbar':'Dunbar Loop','NightBus District':'NightBus District (downtown)','Tsawwassen Ferry Terminal':'Tsawwassen Ferry Terminal','Capilano University':'Capilano University','Horseshoe Bay':'Horseshoe Bay','Edgemont Village':'Edgemont Village','Deep Cove':'Deep Cove','Snug Cove':'Snug Cove','Park Royal':'Park Royal','Knight Street-Marine Drive':'Knight Street and Marine Drive','Caulfeild':'Caulfeild','Lynn Valley':'Lynn Valley'}
@@ -486,25 +516,20 @@ for r in ex('exchange_point'):
     v['at']=[[l,known.get(RENAMED.get(l,l.replace('68/70','68')),''),round(x['wk']),round(x['wkoff'])] for l,x in sorted(rows.items(),key=lambda z:-z[1]['wk']) if x['wk'] or x['wkoff']]
     e=loops.setdefault(n,dict(id='loop-'+re.sub('[^a-z0-9]+','-',n.lower()).strip('-'),label='Station' if r['Exchange_Primary_Type']=='Station' else 'Loop',name=FULL.get(n) or n+(' Station' if r['Exchange_Primary_Type']=='Station' else ' Loop' if r['Exchange_Primary_Type']=='Loop' else ' Exchange'),mode='loop',map=True,former=False,y={},stn=stid.get(n)))
     e['y'][y]=v;e['xy']=[round(float(r['Exch_Centre_Longitude']),5),round(float(r['Exch_Centre_Latitude']),5)]
+shift=[]
 for e in loops.values():
-    xy=e.pop('xy');e['y']=dict(sorted(e['y'].items()));recs.append(e)
+    old=e.pop('xy');e['y']=dict(sorted(e['y'].items()));recs.append(e)
+    n=next(k for k,v in loops.items() if v is e);xy=middle(n) or old
+    d,on=min((snap(xy,i) for i in {a[1] for a in e['y'][max(e['y'])]['at'] if a[1]}),default=(9e9,xy))
+    if d<40:xy=on
+    xy=[round(c,5) for c in xy];shift.append((round(far(old,xy)),n))
     feats.append({'type':'Feature','properties':{'id':e['id'],'name':e['name'],'loop':1 if e['label']=='Loop' else 2},'geometry':{'type':'Point','coordinates':xy}})
 for r in recs:
     if r['mode']=='station':
         l=next((e['id'] for e in loops.values() if e['stn']==r['id']),None)
         if l:r['loop']=l
+print('loops moved furthest',sorted(shift,reverse=True)[:14])
 print('loops',len(loops),'without a matching station',[n for n,e in loops.items() if e['label']=='Station' and not e['stn']],'routes not in list',sorted({x[0] for e in loops.values() for y in e['y'].values() for x in y['at'] if not x[1]}))
-def snap(xy,line):
-    """The nearest point on a line."""
-    best=(9e9,xy)
-    for f in feats:
-        if f['properties']['id']!=line:continue
-        g=f['geometry']
-        for l in(g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]):
-            for a,b in zip(l,l[1:]):
-                dx,dy=(b[0]-a[0])*KX,(b[1]-a[1])*KY;L=dx*dx+dy*dy;t=max(0,min(1,((xy[0]-a[0])*KX*dx+(xy[1]-a[1])*KY*dy)/L)) if L else 0
-                p=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];best=min(best,(far(p,xy),p))
-    return best
 def extend(line,end,to):
     """Carry a line that stops short of its last platforms on to them."""
     done=None;to=[round(c,5) for c in to]
@@ -516,7 +541,6 @@ def extend(line,end,to):
             elif far(l[-1],end)<3:l.append(to);done=to
     if done:print('line carried on to its platforms',line,to)
     return done
-far=lambda a,b:math.hypot((a[0]-b[0])*KX,(a[1]-b[1])*KY)
 # each part sits where its own platforms are, on its own line; parts within 15 m share a dot, and a link joins the rest
 plat=C.defaultdict(list)
 for tid,ss in seq.items():
