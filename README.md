@@ -16,7 +16,7 @@ by the report each file was published with.
 | 2011 | PDF route pages of the 2012, 2013 and 2015 reports | 2015 report: Canada Line, SeaBus, West Coast Express, one-day Expo and Millennium station counts |
 | 2012 to 2015 | PDF route pages of the 2012 to 2016 reports | 2015 and 2016 reports: Canada Line, SeaBus, West Coast Express (not 2013) |
 | 2016 | PDF route pages of the 2016 report | 2019 report |
-| 2017 | yearly totals, from the 2017 report's PDF | 2019 report |
+| 2017 | yearly totals, and boardings per hour for the 25 highest and 25 lowest routes, from the 2017 report's PDF | 2019 report |
 | 2018 | 2022 report; NightBus and a few others from the 2018 PDF | 2019 and 2022 reports |
 | 2019, 2022 | 2022 report | 2022 and 2023 reports |
 | 2020, 2021 | fall daily boardings only | fall daily boardings only (no SeaBus in 2020) |

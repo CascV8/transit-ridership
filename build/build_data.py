@@ -79,6 +79,10 @@ for y in('2017','2018'):
         m={'yr':num(r['AnnualBoardings'],0)}
         if l in RENAMED:m['was']=l;l=RENAMED[l]
         B[l][y]=m
+# 2017 boardings per hour of service: the report lists the 25 highest and 25 lowest routes only (same method as 2018)
+for r in src(2017,'bus_boardings_per_hour*.csv'):
+    l=lab(r['Route']);l=RENAMED.get(l,l)
+    if '2017' in B.get(l,{}):B[l]['2017']['bph']=num(r['BoardingsPerRevenueHour'],1)
 # 2011 to 2016: read from the PDF reports by read_old_reports.py. 2010 covers only 86 routes, so it is left out.
 OLDER=[str(y) for y in range(2011,2017)]
 def older(n):return [r for r in rd(f'{T}/older/{n}.csv') if r['Year'] in OLDER]
