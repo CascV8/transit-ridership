@@ -27,6 +27,11 @@ by the report each file was published with.
 - TransLink publishes Expo and Millennium as one total. The split is an estimate from station boardings: one-line stations count
   toward their line, and the three shared stations are divided by the passengers each line carries beside them. For 2017 it gives
   73/13/13% (Expo only, Millennium only, shared); TransLink's 2017 review says 75/13/12%.
+- An interchange is one station with a part per line (`p` in `routes.json`), and its total is the sum of the parts. West Coast Express has its
+  own counts. SkyTrain is counted per station, so where lines meet it is divided: at Waterfront by the passengers leaving on each line
+  (`Outbound` volumes; for 2020 and 2021 the mean of the 2019 and 2022 shares), elsewhere as in the Expo/Millennium split. SeaBus at
+  Waterfront is its northbound half: the fall northbound share from 2017 on, half before that, TransLink's own terminal count in 2021.
+  A part with no figure is left out of the total and the page says so. Each dot is placed at its line's platforms in the schedule.
 - Station boardings and exits by hour are weekday averages: 2016 to 2019 and 2022 to 2025 (West Coast Express from 2018).
 - The 95, 96, 239 and 43 became the R5, R1, R2 and R4. Their 2018 totals under the old and new numbers agree.
 - Bus lines are drawn as they ran each fall (`source/route-lines/`): 2018 to 2024 from a weekly archive of TransLink's route patterns,

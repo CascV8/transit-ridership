@@ -243,7 +243,7 @@ if _a[-1]!=_b[0]:
     if _a[0]==_b[0] or math.dist(_a[0],_b[0])<math.dist(_a[-1],_b[0]):_a=_a[::-1]
     if math.dist(_a[-1],_b[-1])<math.dist(_a[-1],_b[0]):_b=_b[::-1]
 cut[frozenset(('aberdeen','bridgeport'))]=_a+_b
-seg=C.defaultdict(lambda:C.defaultdict(float));meta={}
+seg=C.defaultdict(lambda:C.defaultdict(float));meta={};out=C.defaultdict(float)   # out: passengers leaving Waterfront on each line
 # TransLink reports Expo and Millennium together. Only these stations and the track between two of them are shared.
 MILL={key(n+' Station') for n in('VCC-Clark','Renfrew','Rupert','Gilmore','Brentwood Town Centre','Holdom','Sperling-Burnaby Lake','Lake City Way','Burquitlam','Moody Centre','Inlet Centre','Coquitlam Central','Lincoln','Lafarge Lake-Douglas')}
 EVER={key(n+' Station') for n in('Burquitlam','Moody Centre','Inlet Centre','Coquitlam Central','Lincoln','Lafarge Lake-Douglas')}   # opened December 2016
@@ -255,6 +255,7 @@ def segrow(yr,mode,day,a,b,d,v):
     k=(mode,frozenset((key(a),key(b))))
     if len(k[1])<2:return
     seg[k][D[day]+yr]+=float(v)
+    if 'waterfront' in k[1] and d=='Outbound':out[mode,D[day]+yr]+=float(v)
     if d=='Inbound' or k not in meta:meta[k]=(a,b)
 for r in src(2019,'*raildaily-passenger*'):
     if r['Year'] in('2016','2017','2018'):segrow(r['Year'],r['Line'],r['DayType'],r['FromStn_Long'],r['ToStn_Long'],r['SegDir'],r['AvgDailyTravs'])
@@ -320,10 +321,14 @@ for y,f,c,cols in((2022,'*seabus_keyindicators_year.csv','Year',['Annual_APC_Boa
 for r in src(2021,'*seabus*'):e=sb['y'].setdefault('2021',{});k=D[r['DayType']];e[k]=e.get(k,0)+int(r['AvgDailyBoardings'])
 def sbh(y,h,v):
     e=sb['y'][y];e.setdefault('hour',[0]*24);e['hourAt']='both directions, fall';e['hour'][int(h)%24]+=round(float(v))
+nb=C.defaultdict(lambda:[0,0])   # (year, day) -> SeaBus passengers northbound, southbound, fall
+DT={'Mon-Fri':'wk','Saturday':'sat','Sunday/Holidays':'sun',**D}
 for r in src(2019,'*seabuspassenger*'):
+    if r['Year'] in('2017','2018') and r['Sheet']=='Fall':nb[r['Year'],DT[r['Day_Type']]][r['Direction']!='Northbound']+=float(r['Hourly Volume'])
     if r['Year'] in('2017','2018') and r['Sheet']=='Fall' and r['Day_Type']=='Mon-Fri':sbh(r['Year'],r['Start_Hour_24'],r['Hourly Volume'])
 for y,f,c,s,d,h,years in((2022,'*seabus_hourly*','SheetYear','SheetSeason','DayType','Hour_24',{'2019','2022'}),(2025,'*seabus_capvol*','SeasonYear','Season','day_type','Hourly',{'2023','2024','2025'})):
     for r in src(y,f):
+        if r[c] in years and r[s]=='Fall':nb[r[c],D[r[d]]][r['Direction']!='Northbound']+=float(r['AvgDailyVolume'])
         if r[c] in years and r[s]=='Fall' and r[d]=='MF':sbh(r[c],r[h],r['AvgDailyVolume'])
 for r in older('rail_lines'):   # these reports have no Expo and Millennium totals before 2016
     if r['Year']!='2016' and r['Name'] in LINE:rail(LINE[r['Name']][0],r['Year']).update(om(r,('yr','wk','sat','sun')))
@@ -354,8 +359,10 @@ for r in src(2019,'*west-coast*'):
 for r in src(2022,'*skytrain_boardings*'):st(r['Station_Name'],'sky',r['Calendar_Year'],'yr',num(r['Annual_Station_Boardings'],0))
 for r in src(2022,'*skytrain_avgdaily*'):st(r['Station_Name'],'sky',r['Calendar_Year'],D[r['Day_Type']],num(r['Average_Daily_Station_Boardings'],0))
 for r in src(2022,'*wce_boardings*'):st(r['Station_Name'],'wce',r['Calendar_Year'],'yr',num(r['Annual_Station_Boardings'],0))
+WF={('expo',r['Year'],'wk'):int(r['wk']) for r in older('stations_expo') if r['Name']=='Waterfront Station'}
 for r in older('stations_canada_line'):   # Waterfront here is its Canada Line half only
     for k in('yr','wk','sat','sun'):
+        if r['Name']=='Waterfront Station':WF[r['Year'],k]=num(r[k],0)
         if r['Name']!='Waterfront Station' or (r['Year'],k)==('2011','wk'):st(r['Name'],'sky',r['Year'],k,num(r[k],0) or None)
 for r in older('stations_expo')+older('stations_millennium'):   # one-day counts, 2011; Commercial-Broadway is in both files
     if not r['Name'].startswith('Commercial ('):st('Commercial-Broadway Station' if r['Name'].startswith('Broadway (') else r['Name'],'sky',r['Year'],'wk',num(r['wk'],0))
@@ -405,14 +412,48 @@ for y,f,c,years,nm,dc,sysm in((2019,'*skytraindaily-ridership*','Calendar_Year',
         if r[c] in years and r[dc]=='MF':
             on,off=sh[key(r[nm]),sysm,r[c]];h=h12(r['Hour']);on[h]+=round(fl(r['Average_Daily_Station_Boardings']));off[h]+=round(fl(r['Average_Daily_Station_Alightings']))
 SHORT={'canada-line':'Canada','expo-line':'Expo','millennium-line':'Mill','west-coast-express':'WCE'}
-for (q,sysm),e in stn.items():
-    n=re.sub(r' Station$','',e['name']);i='station-'+('wce-' if sysm=='wce' else '')+re.sub('[^a-z0-9]+','-',n.lower()).strip('-');e['id']=i
-    l=e['on'].split();ys={}
+# An interchange is one station made of parts, one per line. TransLink counts SkyTrain passengers per station, not per line, so:
+#   Waterfront: divided by the passengers leaving on each line, which there is everyone boarding; the two add up to the count within 3%
+#   Commercial-Broadway, Lougheed, Production Way: divided as in the Expo/Millennium split above
+#   SeaBus: Waterfront boards its northbound half. West Coast Express has its own counts.
+def mean(f,y,d):return f(y,d) if y not in('2020','2021') else (f('2019',d)+f('2022',d))/2
+def wshare(y,d):c,m=out['C',d+y],out['M',d+y];return c/(c+m) if c and m else None
+def north(y,k):
+    d='wk' if k=='yr' else k;a,b=nb[y,d];return a/(a+b) if a+b else .5
+def parts(q,y):
+    """{line: {measure: passengers}} for one station and year"""
+    sky=stn.get((q,'sky'),{});w=stn.get((q,'wce'),{});o=C.defaultdict(dict);L=sky.get('on','').split()
+    for k in('yr','wk','sat','sun'):
+        d='wk' if k=='yr' else k;v=sky.get(k+y)
+        if len(L)==1 and v is not None:o[L[0]][k]=v
+        elif q=='waterfront' and int(y)<2016:
+            for l,x in(('canada-line',WF.get((y,k))),('expo-line',WF.get(('expo',y,k)))):
+                if x:o[l][k]=x
+        elif len(L)>1 and v is not None and y!='2011':
+            if q=='waterfront':c=mean(wshare,y,d);o['canada-line'][k]=round(v*c);o['expo-line'][k]=v-round(v*c)
+            else:c=mean(lambda y,d:share(y,d)[0 if q==key('Commercial-Broadway Station') else 1],y,d);o['expo-line'][k]=round(v*c);o['millennium-line'][k]=v-round(v*c)
+        if w.get(k+y) is not None:o['west-coast-express'][k]=w[k+y]
+        if q=='waterfront' and (sb['y'].get(y) or {}).get(k):o['seabus'][k]=round(sb['y'][y][k]*north(y,k))
+    return {l:o[l] for l in ORDER if l in o}
+ORDER=['expo-line','millennium-line','canada-line','west-coast-express','seabus']
+for r in src(2021,'*seabus*'):nb['2021',D[r['DayType']]]['Waterfront' not in r['Terminal']]+=int(r['AvgDailyBoardings'])
+STID={}
+for q in dict.fromkeys(q for q,_ in stn):
+    sky,w=stn.get((q,'sky')),stn.get((q,'wce'));e=sky or w
+    n=re.sub(r' Station$','',e['name']);i='station-'+('' if sky else 'wce-')+re.sub('[^a-z0-9]+','-',n.lower()).strip('-');STID[q]=i
+    l=[x for x in ORDER if x in ((sky or {}).get('on','')+' '+(w or {}).get('on','')).split() or x=='seabus' and q=='waterfront'];ys={}
     for y in YEARS:
-        v={k:e[k+y] for k in('yr','wk','sat','sun') if e.get(k+y) is not None}
-        if sum(sh[q,sysm,y][0]):v.update(hour=sh[q,sysm,y][0],off=sh[q,sysm,y][1])
+        pt=parts(q,y);v={}
+        for k in('yr','wk','sat','sun'):
+            whole=(sky or w).get(k+y)            # no total unless SkyTrain is counted in full
+            if whole is not None:v[k]=whole+sum(e[k] for x,e in pt.items() if k in e and x in(['west-coast-express'] if sky else [])+['seabus'])
+        s1,s2=sh[q,'sky',y],sh[q,'wce',y]
+        if sum(s1[0]) or not sky and sum(s2[0]):
+            v['hour']=[a+b for a,b in zip(s1[0],s2[0])];v['off']=[a+b for a,b in zip(s1[1],s2[1])]
+            if sky and w or q=='waterfront':v['of']='SkyTrain and West Coast Express' if sum(s2[0]) else 'SkyTrain'
+        if len(l)>1 and pt:v['p']=pt
         if v:ys[y]=v
-    recs.append(dict(id=i,label='/'.join(SHORT[x].replace('Canada','Can') for x in l) if len(l)>1 else {'millennium-line':'Millennium'}.get(l[0],SHORT[l[0]]),name=n,mode='station',on=l,map=True,former=False,y=ys))
+    recs.append(dict(id=i,label='Interchange' if len(l)>1 else {'millennium-line':'Millennium'}.get(l[0],SHORT[l[0]]),name=n,mode='station',on=l,map=True,former=False,y=ys))
 # ---- bus loops and exchanges (fall, buses only): totals from exchange_point, routes at each from bus_stop_exchange_only
 def ex(n):return list(csv.DictReader(open(f'{T}/exchanges/{n}.csv',encoding='utf8')))
 DAYS=(('wk','MF','MF_Avg_Daily_Boardings','MF_Avg_Daily_Alightings'),('sat','Sat','Sat_Avg_Daily_Boardings','Sat_Avg_Daily_Alighting'),('sun','SunHol','SunHol_Avg_Daily_Boardi','SunHol_Avg_Daily_Alight'))
@@ -426,7 +467,7 @@ for r in ex('bus_stop_exchange_only'):
 loops={}
 known={r['label']:r['id'] for r in recs if r['mode'] in('bus','rapid','night')}
 FULL={'UBC':'UBC Exchange','SFU':'SFU Exchange','Marpole':'Marpole Loop','Kootenay':'Kootenay Loop','Dunbar':'Dunbar Loop','NightBus District':'NightBus District (downtown)','Tsawwassen Ferry Terminal':'Tsawwassen Ferry Terminal','Capilano University':'Capilano University','Horseshoe Bay':'Horseshoe Bay','Edgemont Village':'Edgemont Village','Deep Cove':'Deep Cove','Snug Cove':'Snug Cove','Park Royal':'Park Royal','Knight Street-Marine Drive':'Knight Street and Marine Drive','Caulfeild':'Caulfeild','Lynn Valley':'Lynn Valley'}
-stid={re.sub(r' Station$','',e['name']):e['id'] for e in sorted(stn.values(),key=lambda e:e['sys']=='sky')}
+stid={re.sub(r' Station$','',e['name']):STID[q] for (q,_),e in stn.items()}
 for r in ex('exchange_point'):
     n,y=same(r['Exchange_Name']),r['TSPR_Year'];rows={l:v for l,v in at.get((n,y),{}).items() if not re.search('Line|Express',l)};sea=rows.pop('SeaBus',None)
     v={}
@@ -448,11 +489,57 @@ for r in recs:
         l=next((e['id'] for e in loops.values() if e['stn']==r['id']),None)
         if l:r['loop']=l
 print('loops',len(loops),'without a matching station',[n for n,e in loops.items() if e['label']=='Station' and not e['stn']],'routes not in list',sorted({x[0] for e in loops.values() for y in e['y'].values() for x in y['at'] if not x[1]}))
-for e in stn.values():
-    xy=e.pop('xy');feats.append({'type':'Feature','properties':{**e,'station':1},'geometry':{'type':'Point','coordinates':xy}})
+def snap(xy,line):
+    """The nearest point on a line."""
+    best=(9e9,xy)
+    for f in feats:
+        if f['properties']['id']!=line:continue
+        g=f['geometry']
+        for l in(g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]):
+            for a,b in zip(l,l[1:]):
+                dx,dy=(b[0]-a[0])*KX,(b[1]-a[1])*KY;L=dx*dx+dy*dy;t=max(0,min(1,((xy[0]-a[0])*KX*dx+(xy[1]-a[1])*KY*dy)/L)) if L else 0
+                p=[a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1])];best=min(best,(far(p,xy),p))
+    return best
+def extend(line,end,to):
+    """Carry a line that stops short of its last platforms on to them."""
+    done=None;to=[round(c,5) for c in to]
+    for f in feats:
+        if f['properties']['id']!=line:continue
+        g=f['geometry']
+        for l in(g['coordinates'] if g['type']=='MultiLineString' else [g['coordinates']]):
+            if far(l[0],end)<3:l.insert(0,to);done=to
+            elif far(l[-1],end)<3:l.append(to);done=to
+    if done:print('line carried on to its platforms',line,to)
+    return done
+far=lambda a,b:math.hypot((a[0]-b[0])*KX,(a[1]-b[1])*KY)
+# each part sits where its own platforms are, on its own line; parts within 15 m share a dot, and a link joins the rest
+plat=C.defaultdict(list)
+for tid,ss in seq.items():
+    for _,_,x in ss:plat[key(parent(stops[x])['stop_name']),{v:k for k,v in rl.items()}[want[tid][0]].lower().replace(' ','-')].append((float(stops[x]['stop_lon']),float(stops[x]['stop_lat'])))
+for x in stops.values():
+    if x['parent_station'] and x['zone_id'].startswith('WCE'):plat[key(parent(x)['stop_name']),'west-coast-express'].append((float(x['stop_lon']),float(x['stop_lat'])))
+plat['waterfront','seabus']=[(-123.110003,49.286592)]
+moved=[];byid={r['id']:r for r in recs}
+for q,i in STID.items():
+    spots=[];r=byid[i]
+    for l in r['on']:
+        ps=plat.get((q,l)) or [stn.get((q,'sky')) or stn[q,'wce']][0:1];ps=[p if isinstance(p,tuple) else tuple(p['xy']) for p in ps]
+        mid=[sum(p[0] for p in ps)/len(ps),sum(p[1] for p in ps)/len(ps)];d,xy=snap(mid,l)
+        if d>100:xy=extend(l,xy,mid) or xy
+        moved.append((round(d),r['name'],l))
+        near=next((s for s in spots if far(s[0],xy)<15),None)
+        if near:near[1].append(l)
+        else:spots.append((xy,[l]))
+    if len(spots)>1:   # shortest chain through the parts
+        import itertools
+        best=min(itertools.permutations(spots),key=lambda o:sum(far(a[0],b[0]) for a,b in zip(o,o[1:])))
+        feats.append({'type':'Feature','properties':{'id':i,'name':r['name']+' Station','link':1},'geometry':{'type':'LineString','coordinates':[[round(c,5) for c in s[0]] for s in best]}})
+        print('interchange',r['name'],[(s[1],round(far(s[0],best[0][0]))) for s in best])
+    for xy,ls in spots:feats.append({'type':'Feature','properties':{'id':i,'name':r['name']+' Station','on':' '.join(ls),'station':1},'geometry':{'type':'Point','coordinates':[round(c,5) for c in xy]}})
 dump=lambda rows:'[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in rows)+'\n]\n'
 open(OUT+'/routes.json','w',encoding='utf8').write(dump(recs));open(OUT+'/network.json','w',encoding='utf8').write(dump(feats))
-print('records',len(recs),'features',len(feats),'segments',sum('seg' in f['properties'] for f in feats),'stations',len(stn))
+print('records',len(recs),'features',len(feats),'segments',sum('seg' in f['properties'] for f in feats),'stations',len(STID))
+print('stations moved furthest',sorted(moved,reverse=True)[:8])
 print('official line used',len(fromofficial),fromofficial)
 print('no map',len(nomap),nomap,'\ndrawn from another year',len(nearest),nearest[:60],'\nper year',{y:(sum(y in r['y'] for r in recs),sum((r['y'].get(y) or {}).get('wk') is not None for r in recs),sum((r['y'].get(y) or {}).get('yr') is not None for r in recs)) for y in YEARS},'\nmissing',miss)
 ids=[r['id'] for r in recs];print('unique ids',len(ids)==len(set(ids)))
