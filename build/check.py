@@ -37,7 +37,11 @@ for (p,y,k),v in tot.items():same((p,y,k),R[rid(p)]['y'][y].get(k),str(v),.5)
 for f,key in(('rail_lines',{'Canada Line':'canada-line','West Coast Express':'west-coast-express'}),):
     for r in rd(f'source/older/{f}.csv'):
         if r['Year']<'2016' and r['Name'] in key:
-            for k in('yr','wk','sat','sun'):same((r['Name'],r['Year'],k),R[key[r['Name']]]['y'][r['Year']].get(k),r[k],.5)
+            for k in('yr','wk','sat','sun'):
+                if not(k=='yr' and r['Name'][:4]=='West'):same((r['Name'],r['Year'],k),R[key[r['Name']]]['y'][r['Year']].get(k),r[k],.5)
+for r in rd('source/older/rail_yearly_annual_report.csv'):
+    g=lambda i:R[i]['y'][r['Year']]['yr']/1000
+    same(('West Coast Express',r['Year'],'yr'),g('west-coast-express'),r['West Coast Express (thousands)'],.5);same(('Expo and Millennium',r['Year'],'yr'),g('expo-line')+g('millennium-line'),r['Expo and Millennium (thousands)'],1.1)
 # the SkyTrain lines should add up to their stations in every year
 for y in range(2016,2026):
     for k in('wk','yr'):

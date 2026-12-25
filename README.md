@@ -52,8 +52,9 @@ by the report each file was published with.
 - Satellite tiles come from Esri World Imagery and load only when chosen.
 - Population, Jobs and Zoning are separate layers that can be combined. `python build/fetch_land.py CACHE_DIR site` writes all three; its header explains the method.
   - Population follows the year: 2016 and 2021 census areas scaled to Statistics Canada's July estimate for each municipality. Years between censuses are estimates, not counts, and 2011 to 2015 use the 2016 pattern.
-  - Jobs are the 2021 census only, by census tract of usual workplace.
-  - Zoning is the UBC Sociology and MountainMath harmonised map, 2020.
+  - Jobs are the 2021 census by census tract of usual workplace. Other years keep that spread and move the regional total with Statistics Canada's yearly employment and the 2016 census total.
+  - Zoning is the UBC Sociology and MountainMath harmonised map, 2020. Vancouver has its own maps from 2011, 2015, 2017 and 2018 (Internet Archive), and Vancouver, Burnaby, Surrey and Coquitlam use today's maps from 2024.
+- Figures marked ~ are estimates (`est` in `routes.json`): 2017 weekday, Saturday and Sunday bus riders from each route's yearly total, and the Expo and Millennium lines for 2011 to 2015 from their combined yearly total (`source/older/rail_yearly_annual_report.csv`), split as in 2016.
 - A bus loop's dot sits at the rider-weighted middle of its stops, not TransLink's centre point, which can be over 100 m off. In years without loop counts, a loop's buses are the routes that reached it that year.
 
 ## Rebuilding

@@ -572,6 +572,30 @@ for q,i in STID.items():
         feats.append({'type':'Feature','properties':{'id':i,'name':r['name']+' Station','link':1},'geometry':{'type':'LineString','coordinates':[[round(c,5) for c in s[0]] for s in best]}})
         print('interchange',r['name'],[(s[1],round(far(s[0],best[0][0]))) for s in best])
     for xy,ls in spots:feats.append({'type':'Feature','properties':{'id':i,'name':r['name']+' Station','on':' '.join(ls),'station':1},'geometry':{'type':'Point','coordinates':[round(c,5) for c in xy]}})
+# ---- estimates for years TransLink left out; each year lists its estimated measures in 'est'
+byid={r['id']:r for r in recs}
+def ratio(r,k,years):
+    """Riders on one such day per yearly rider, from years with both; none if the route changed too much between them."""
+    q=[r['y'][y][k]/r['y'][y]['yr'] for y in years if r['y'].get(y,{}).get(k) and r['y'][y].get('yr')]
+    return sum(q)/len(q) if q and max(q)/min(q)<1.35 else None
+def fill(r,y,years):
+    e=r['y'][y]
+    for k in('wk','sat','sun'):
+        q=ratio(r,k,years)
+        if e.get(k) is None and e.get('yr') and q:e[k]=round(e['yr']*q);e.setdefault('est',[]).append(k)
+# 2017 buses have yearly totals only. The same sum for 2018 lands within 3% for nine routes in ten.
+for r in recs:
+    if r['mode'] in('bus','rapid','night') and '2017' in r['y']:fill(r,'2017',('2016','2018'))
+# Yearly boardings from TransLink's 2015 Statutory Annual Report, p. 94, thousands. Expo and Millennium are one figure there: split as in 2016.
+ANN={r['Year']:r for r in csv.DictReader(open(f'{T}/older/rail_yearly_annual_report.csv',encoding='utf8'))};EM,WCE=({y:int(r[c]) for y,r in ANN.items()} for c in('Expo and Millennium (thousands)','West Coast Express (thousands)'))
+ex,mi=byid['expo-line'],byid['millennium-line'];share=ex['y']['2016']['yr']/(ex['y']['2016']['yr']+mi['y']['2016']['yr'])
+for y,n in EM.items():
+    for r,q in((ex,share),(mi,1-share)):
+        r['y'][y]={**r['y'].get(y,{}),'yr':round(n*q)*1000,'est':['yr']};fill(r,y,('2017','2018'))
+for y,n in WCE.items():
+    r=byid['west-coast-express'];r['y'].setdefault(y,{})['yr']=n*1000;fill(r,y,('2012','2014'))
+for r in(ex,mi,byid['west-coast-express']):r['y']=dict(sorted(r['y'].items()))
+print('estimated',{y:sum('wk' in r['y'].get(y,{}).get('est',[]) for r in recs) for y in('2011','2013','2017')},'2017 buses still without a weekday',[r['label'] for r in recs if r['mode'] in('bus','rapid','night') and '2017' in r['y'] and r['y']['2017'].get('wk') is None])
 dump=lambda rows:'[\n'+',\n'.join(json.dumps(r,ensure_ascii=False,separators=(',',':')) for r in rows)+'\n]\n'
 open(OUT+'/routes.json','w',encoding='utf8').write(dump(recs));open(OUT+'/network.json','w',encoding='utf8').write(dump(feats))
 print('records',len(recs),'features',len(feats),'segments',sum('seg' in f['properties'] for f in feats),'stations',len(STID))

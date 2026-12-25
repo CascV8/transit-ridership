@@ -5,8 +5,11 @@ Population: Statistics Canada, 2016 and 2021 censuses by dissemination area, and
   Each area holds a share of its municipality: the 2016 share up to 2016, the 2021 share from 2021, a straight line between.
   Share times that year's municipal estimate gives the people in the area, so every year adds up to the official estimate.
 Jobs: Statistics Canada, 2021 census, people by census tract of work, usual workplace only (home workers are left out).
-Zoning: 21 municipal bylaws harmonised by the UBC Sociology zoning project and MountainMath, 2020."""
-import collections as C,csv,gzip,io,json,math,os,sys,urllib.parse,urllib.request,zipfile
+  Other years keep the 2021 spread and move the regional total: 1,007,000 jobs in 2016 (Metro Vancouver, 2016 census) and
+  Statistics Canada's yearly employment for the metropolitan area. 2017 to 2019 follow 2016; 2020 and 2022 on follow 2021.
+Zoning: 21 municipal bylaws harmonised by the UBC Sociology zoning project and MountainMath, 2020. The City of Vancouver also has
+  its own maps from 2011, 2015, 2017 and 2018 (Internet Archive); it, Burnaby, Surrey and Coquitlam have today's, used from 2024."""
+import collections as C,csv,gzip,io,json,math,os,re,sys,urllib.parse,urllib.request,zipfile
 from concurrent.futures import ThreadPoolExecutor
 cache,site=sys.argv[1:3];os.makedirs(cache,exist_ok=True)
 GEO='https://geo.statcan.gc.ca/geo_wa/rest/services/2021/Cartographic_boundary_files/MapServer/%d/query'
@@ -114,8 +117,10 @@ for w in('Vancouver','Surrey','Burnaby','Coquitlam'):
 J={}
 for r in table('jobs.zip','98100496'):
     if r['DGUID'][:9]=='2021S0507' and r['Place of work status (3)']=='Usual place of work':J[r['DGUID']]=float(r['Total income groups (18):Total - Total income[1]'] or 0)
-o=[{'type':'Feature','properties':{'j':round(J[c['properties']['DGUID']]/c['properties']['LANDAREA'])},'geometry':c['geometry']} for c in tracts if c['properties']['DGUID'] in J and c['properties']['LANDAREA']]
-save('jobs.json',o);q=sorted(f['properties']['j'] for f in o);print('jobs in Vancouver tracts',round(sum(v for k,v in J.items() if k[9:12]=='933')),'density',[q[int(len(q)*z)] for z in(.1,.25,.5,.75,.9,.97,.995)])
+EMP={int(r['REF_DATE']):float(r['VALUE']) for r in table('lfs.zip','14100468') if r['GEO'].startswith('Vancouver') and r['Employment characteristics']=='Total employed'}
+CMA=sum(v for k,v in J.items() if k[9:12]=='933');lift={y:1007000/CMA*EMP[y]/EMP[2016] if y<2020 else EMP[y]/EMP[2021] for y in YEARS};print('jobs against 2021',{y:round(v,2) for y,v in lift.items()})
+o=[{'type':'Feature','properties':{f'j{y%100}':round(J[c['properties']['DGUID']]*lift[y]/c['properties']['LANDAREA']) for y in YEARS},'geometry':c['geometry']} for c in tracts if c['properties']['DGUID'] in J and c['properties']['LANDAREA']]
+save('jobs.json',o);q=sorted(f['properties']['j21'] for f in o);print('jobs in Vancouver tracts',round(sum(v for k,v in J.items() if k[9:12]=='933')),'density',[q[int(len(q)*z)] for z in(.1,.25,.5,.75,.9,.97,.995)])
 # ---- zoning
 GROUP={'Single/Duplex':0,'Townhouse':1,'Low-Rise':2,'High-Rise':2,'Mixed Low-Rise':3,'Mixed High-Rise':3,'Commercial':4,'Industrial':5,'Recreational/Civic':6,'Agricultural':7,'Comprehensive Development':8}
 def thin(r,tol=6e-5):
@@ -129,11 +134,53 @@ def thin(r,tol=6e-5):
         if m>tol:on.add(k);st+=[(i,k),(k,j)]
     return [r[i] for i in sorted(on)]
 area=lambda r:abs(sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(r,r[1:])))/2*.65*111320**2
-Z=C.defaultdict(list)
+Z=C.defaultdict(list);seen=C.defaultdict(C.Counter);CODE=C.defaultdict(lambda:C.defaultdict(C.Counter));VAN='City of Vancouver'
+def put(g,zone,geo,a,b):
+    """Add a zone shown from year a to year b."""
+    for q in polys(geo):
+        rs=[[[round(c[0],5),round(c[1],5)] for c in thin(r)] for r in q if area(r)>150]
+        if rs:Z[g,'CD' if g==8 else zone or '',a,b].append([rs[0] if turn(rs[0])>0 else rs[0][::-1]]+[h if turn(h)<0 else h[::-1] for h in rs[1:]])
+turn=lambda r:sum(a[0]*b[1]-b[0]*a[1] for a,b in zip(r,r[1:]))      # outlines anticlockwise, holes clockwise: the page draws a band outside each
+NOW={VAN,'City of Burnaby','City of Surrey','City of Coquitlam'}
 for f in json.loads(gzip.decompress(keep('zoning.geojson.gz',lambda:get('https://s3.ca-central-1.amazonaws.com/mountainmath/cmhc/metro_van_zoning_aggregate.geojson.gz'))))['features']:
     p=f['properties']
     if p['zc'] not in GROUP or not f['geometry']:continue
-    for q in polys(f['geometry']):
-        rs=[[[round(c[0],5),round(c[1],5)] for c in thin(r)] for r in q if area(r)>150]
-        if rs:Z[p['zc'],p['z'] if p['zc']!='Comprehensive Development' else 'CD'].append(rs)
-save('zoning.json',[{'type':'Feature','properties':{'c':GROUP[c],'k':c,'z':z or ''},'geometry':{'type':'MultiPolygon','coordinates':v}} for (c,z),v in sorted(Z.items(),key=lambda x:(GROUP[x[0][0]],x[0][1] or ''))])
+    CODE[p['m']][(p['z'] or '').upper()][GROUP[p['zc']]]+=1;put(GROUP[p['zc']],p['z'],f['geometry'],2020 if p['m']==VAN else 2011,2023 if p['m'] in NOW else 2025)
+def group(city,z,rules):
+    """The project's own group for this zone where it had one, else the first rule that fits."""
+    z=z.strip()
+    if CODE[city].get(z.upper()):return CODE[city][z.upper()].most_common(1)[0][0]
+    g=next((g for p,g in rules if re.match(p,z,re.I)),None);seen[city][z if g is None else 'by rule']+=1;return g
+RV=[('CD',8),('R1-',1),('RS|RT|RA|FSHCA',0),('RM|RR|R[345]-',2),('C-|DD|FSD|FM|FC|HA|IC|MC|BCPED|DEOD',3),('M|I',5),('CWD',6)]
+def kml(b):
+    z=zipfile.ZipFile(io.BytesIO(b));t=z.read(next(n for n in z.namelist() if n.endswith('.kml'))).decode('utf8','replace')
+    ring=lambda x:[[float(v) for v in c.split(',')[:2]] for c in re.search(r'<coordinates>(.*?)</coordinates>',x,re.S)[1].split()]
+    for m in t.split('<Placemark')[1:]:
+        n=re.search(r'<SimpleData name="(?:ZONE|zone_name)">([^<]*)',m)
+        if n:yield n[1],{'type':'MultiPolygon','coordinates':[[ring(o) for o in re.findall(r'<outerBoundaryIs>.*?</outerBoundaryIs>',p,re.S)+re.findall(r'<innerBoundaryIs>.*?</innerBoundaryIs>',p,re.S)] for p in re.findall(r'<Polygon>.*?</Polygon>',m,re.S)]}
+for stamp,a,b in(('20111227155243',2011,2014),('20151224161912',2015,2016),('20170703200951',2017,2017),('20180505065408',2018,2019)):
+    for n,g in kml(keep(f'van{a}.kmz',lambda:get(f'http://web.archive.org/web/{stamp}id_/http://data.vancouver.ca/download/kml/zoning_districts.kmz'))):
+        k=group(VAN,n,RV)
+        if k is not None:put(k,n,g,a,b)
+def arc(url,fields):
+    def run():
+        o=[];n=0
+        while True:
+            f=json.loads(get(url+'/query?'+urllib.parse.urlencode(dict(where='1=1',outFields=fields,outSR=4326,geometryPrecision=6,maxAllowableOffset=.00002,f='geojson',resultOffset=n,resultRecordCount=1000)))).get('features',[]);o+=f;n+=len(f)
+            if not f:return json.dumps({'features':o}).encode()
+    return run
+RB=[('CD',8),('R[12]',1),('R',2),('C',4),('[EIM]',5),('P',6),('A',7)]           # Burnaby's new bylaw reuses old names, so rules only
+RC=[('CD',8),('R-',1),('RS|RMH',0),('RT',1),('R[AM]',2),('MU',3),('C|SS',4),('[BM]',5),('P',6),('A',7)]
+RS=[('Compre',8),('Acreage|Manufact|Oceanf',0),('.*(Townhouse|Row House|Quarter Acre|Small Lot|Urban Res|Suburban|Compact|Semi-Det|Duplex)',1),('.*(Apartment|Multiple Res|Special Care)',2),('.*(Industr|Business Park)',5),('.*(Agricult|Agro)',7),('.*(Assembly|Cemetery|Golf|Recreation|Child|Institution|Marina|School|Hospital)',6),('.*(Commercial|Gasoline|Tourist|Parking)',4),('.*Resid',1)]
+for f in feats('van_now.geojson',lambda:get('https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/zoning-districts-and-labels/exports/geojson')):
+    z=f['properties']['zoning_district'] or '';k=group(VAN,z,RV)
+    if k is not None:put(k,z,f['geometry'],2024,2025)
+for city,name,url,key,rules in(('City of Burnaby','burnaby','https://gis.burnaby.ca/arcgis/rest/services/OpenData/OpenData1/MapServer/8','ZONECODE',RB),
+  ('City of Surrey','surrey','https://services5.arcgis.com/YRpe0VKTJytZSSIB/arcgis/rest/services/Zoning%20%20Boundaries/FeatureServer/0','ZONING',RS),
+  ('City of Coquitlam','coquitlam','https://services2.arcgis.com/Q6Lq3evZUGfPrN7o/arcgis/rest/services/Planning_and_Development/FeatureServer/10','ZONING_CODE',RC)):
+    if name!='coquitlam':CODE[city].clear()
+    for f in feats(name+'.json',arc(url,key)):
+        z=(f['properties'][key] or '').strip();k=group(city,z,rules) if z else None
+        if k is not None:put(k,re.sub(' Zone$','',z),f['geometry'],2024,2025)
+print('zones matched by rule or not at all',{k:dict(v) for k,v in seen.items()})
+save('zoning.json',[{'type':'Feature','properties':{'c':c,'z':z,'a':a,'b':b},'geometry':{'type':'MultiPolygon','coordinates':v}} for (c,z,a,b),v in sorted(Z.items())])
