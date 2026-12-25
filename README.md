@@ -50,8 +50,11 @@ by the report each file was published with.
 
 - The five service buttons switch layers on and off in any mix. Lists, ranks, stations and the map follow them; switching the last one off brings all five back.
 - Satellite tiles come from Esri World Imagery and load only when chosen.
-- Population is people per km² by 2021 census dissemination area, from Statistics Canada (Statistics Canada Open Licence). `python build/fetch_population.py site` writes `site/population.json` (about 4 minutes); it only needs rerunning for a new census.
-- A bus loop's dot sits at the rider-weighted middle of its stops, not TransLink's centre point, which can be over 100 m off.
+- Population, Jobs and Zoning are separate layers that can be combined. `python build/fetch_land.py CACHE_DIR site` writes all three; its header explains the method.
+  - Population follows the year: 2016 and 2021 census areas scaled to Statistics Canada's July estimate for each municipality. Years between censuses are estimates, not counts, and 2011 to 2015 use the 2016 pattern.
+  - Jobs are the 2021 census only, by census tract of usual workplace.
+  - Zoning is the UBC Sociology and MountainMath harmonised map, 2020.
+- A bus loop's dot sits at the rider-weighted middle of its stops, not TransLink's centre point, which can be over 100 m off. In years without loop counts, a loop's buses are the routes that reached it that year.
 
 ## Rebuilding
 
