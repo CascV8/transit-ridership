@@ -145,13 +145,15 @@ NOW={VAN,'City of Burnaby','City of Surrey','City of Coquitlam'}
 for f in json.loads(gzip.decompress(keep('zoning.geojson.gz',lambda:get('https://s3.ca-central-1.amazonaws.com/mountainmath/cmhc/metro_van_zoning_aggregate.geojson.gz'))))['features']:
     p=f['properties']
     if p['zc'] not in GROUP or not f['geometry']:continue
-    CODE[p['m']][(p['z'] or '').upper()][GROUP[p['zc']]]+=1;put(GROUP[p['zc']],p['z'],f['geometry'],2020 if p['m']==VAN else 2011,2023 if p['m'] in NOW else 2025)
+    k=GROUP[p['zc']]
+    if p['m']=='City of Surrey':k={'RM-10':1,'RM-15':1,'RM-23':1,'RM-30':1,'RM-D':0}.get(p['z'],k)   # townhouses and duplexes, filed as apartments
+    CODE[p['m']][(p['z'] or '').upper()][k]+=1;put(k,p['z'],f['geometry'],2020 if p['m']==VAN else 2011,2023 if p['m'] in NOW else 2025)
 def group(city,z,rules):
     """The project's own group for this zone where it had one, else the first rule that fits."""
     z=z.strip()
     if CODE[city].get(z.upper()):return CODE[city][z.upper()].most_common(1)[0][0]
     g=next((g for p,g in rules if re.match(p,z,re.I)),None);seen[city][z if g is None else 'by rule']+=1;return g
-RV=[('CD',8),('R1-',1),('RS|RT|RA|FSHCA',0),('RM|RR|R[345]-',2),('C-|DD|FSD|FM|FC|HA|IC|MC|BCPED|DEOD',3),('M|I',5),('CWD',6)]
+RV=[('CD',8),('FSD',0),('R1-',1),('RS|RT|RA|FSHCA',0),('RM|RR|R[345]-',2),('C-|DD|FM|FC|HA|IC|MC|BCPED|DEOD',3),('M|I',5),('CWD',6)]
 def kml(b):
     z=zipfile.ZipFile(io.BytesIO(b));t=z.read(next(n for n in z.namelist() if n.endswith('.kml'))).decode('utf8','replace')
     ring=lambda x:[[float(v) for v in c.split(',')[:2]] for c in re.search(r'<coordinates>(.*?)</coordinates>',x,re.S)[1].split()]
@@ -173,7 +175,7 @@ RB=[('CD',8),('R[12]',1),('R',2),('C',4),('[EIM]',5),('P',6),('A',7)]           
 RC=[('CD',8),('R-',1),('RS|RMH',0),('RT',1),('R[AM]',2),('MU',3),('C|SS',4),('[BM]',5),('P',6),('A',7)]
 RS=[('Compre',8),('Acreage|Manufact|Oceanf',0),('.*(Townhouse|Row House|Quarter Acre|Small Lot|Urban Res|Suburban|Compact|Semi-Det|Duplex)',1),('.*(Apartment|Multiple Res|Special Care)',2),('.*(Industr|Business Park)',5),('.*(Agricult|Agro)',7),('.*(Assembly|Cemetery|Golf|Recreation|Child|Institution|Marina|School|Hospital)',6),('.*(Commercial|Gasoline|Tourist|Parking)',4),('.*Resid',1)]
 for f in feats('van_now.geojson',lambda:get('https://opendata.vancouver.ca/api/explore/v2.1/catalog/datasets/zoning-districts-and-labels/exports/geojson')):
-    z=f['properties']['zoning_district'] or '';k=group(VAN,z,RV)
+    z=f['properties']['zoning_district'] or '';k=1 if re.match('FSD|RT-|RM-1N?$',z) else group(VAN,z,RV)   # by 2024 only RT-7, RT-9 and FSD were still limited to two homes a lot, and that ended in June
     if k is not None:put(k,z,f['geometry'],2024,2025)
 for city,name,url,key,rules in(('City of Burnaby','burnaby','https://gis.burnaby.ca/arcgis/rest/services/OpenData/OpenData1/MapServer/8','ZONECODE',RB),
   ('City of Surrey','surrey','https://services5.arcgis.com/YRpe0VKTJytZSSIB/arcgis/rest/services/Zoning%20%20Boundaries/FeatureServer/0','ZONING',RS),
