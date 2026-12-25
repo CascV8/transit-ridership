@@ -186,9 +186,9 @@ function hereOf(r){
 function features(){
  const sm=S.mode=='station',lm=S.mode=='loop',ok=new Set(drawn().map(r=>r.id)),at=by[S.id]?.mode=='loop'?hereOf(by[S.id]):null,dots=new Set(shown.map(r=>r.id)),ls=[],st=[],lk=[],many={};
  for(const f of F){const p=f.properties;
-  if(p.loop){const q=by[p.id],Y=lyear(q),v=q.y[Y][isDay()?S.metric:'wk'];if(p.id==S.id||(lm?dots.has(p.id):p.loop==1&&S.mode=='route'&&S.on.has('bus')&&!S.q))st.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,name:p.name,lp:1,v,y:Y,r:Math.sqrt(v)}});continue}
+  if(p.loop){const q=by[p.id];if(!q)continue;const Y=lyear(q),v=q.y[Y][isDay()?S.metric:'wk'];if(p.id==S.id||(lm?dots.has(p.id):p.loop==1&&S.mode=='route'&&S.on.has('bus')&&!S.q))st.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,name:p.name,lp:1,v,y:Y,r:Math.sqrt(v)}});continue}
   if(p.link){lk.push(f);continue}
-  if(p.station){const q=by[p.id],on=p.on.split(' '),multi=q.on.length>1,e=q.y[S.year],vs=on.map(l=>e?.p?.[l]?.[S.metric]).filter(x=>x!=null),v=multi&&on.length<q.on.length?(vs.length?vs.reduce((a,b)=>a+b):null):val(q);
+  if(p.station){const q=by[p.id];if(!q)continue;const on=p.on.split(' '),multi=q.on.length>1,e=q.y[S.year],vs=on.map(l=>e?.p?.[l]?.[S.metric]).filter(x=>x!=null),v=multi&&on.length<q.on.length?(vs.length?vs.reduce((a,b)=>a+b):null):val(q);
    if(by[p.id].y[S.year]&&(lm?p.id==S.id:p.id==S.id||(sm?dots.has(p.id)&&on.some(l=>S.on.has(svc(RAIL[l]))):on.some(i=>ok.has(i)))))many[p.id]=(many[p.id]||0)+1,st.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,name:p.name,...(multi&&on.length<q.on.length?{part:on.map(lname).join(' and '),c:css(RAIL[on[0]])}:{}),v:v??-1,r:Math.sqrt((v??600)/(v!=null&&S.metric=='yr'?330:1))}});continue}
   if(at&&isBus(by[p.id])?!at.has(p.id):!ok.has(p.id))continue;if(p.ys&&!p.ys.includes(S.year))continue;let v=val(by[p.id]);
   const vol=p.seg&&p['wk'+S.year]!=null;if(p.seg){if(segs()?!vol:p.wk2019==null||S.year<p.since)continue;if(isDay()&&vol)v=p[S.metric+S.year]}
