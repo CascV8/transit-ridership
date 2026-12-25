@@ -1,15 +1,18 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <link rel="icon" href="data:,"><title>Metro Vancouver ridership map</title>
-<meta name="claude:search" content="Interactive map of how heavily each Metro Vancouver bus, SkyTrain, SeaBus and West Coast Express route is used, 2011 to 2025. Colour shows the service, with local buses shaded in greys that grow stronger with ridership; thicker lines carry more riders. A year timeline plays the changes back, and a ranked, searchable list of all routes sits beside the map; pick a route in either place to see its ridership, crowding and reliability. Transit ridership dashboard, TransLink route ranking, heat map.">
+<meta name="claude:search" content="Interactive map of how heavily each Metro Vancouver bus, SkyTrain, SeaBus and West Coast Express route is used, 2011 to 2025. Colour shows the service, with local buses shaded in reds that grow stronger with ridership; thicker lines carry more riders. A year timeline plays the changes back, and a ranked, searchable list of all routes sits beside the map; pick a route in either place to see its ridership, crowding and reliability. Transit ridership dashboard, TransLink route ranking, heat map.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.0/dist/maplibre-gl.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#1d2023);--ink:light-dark(#191a1c,#f1efeb);--dim:light-dark(#5c5f63,#a9adb1);--line:light-dark(#dcdad4,#383c40);--soft:light-dark(#f3f2ee,#282c30);
---land:light-dark(#f3f2ee,#17191b);--water:light-dark(#d3dadd,#262d32);--park:light-dark(#e8e9df,#1c211e);--road:light-dark(#d3cfc5,#33383d);--road2:light-dark(#dfdcd3,#282d31);
---expo:#0033a0;--mill:#fed206;--can:#009ac8;--wce:#77278b;--sea:#87746a;--rapid:#009f49;--bline:#f47920;--edge:light-dark(#0005,#fff8);--buscase:light-dark(#77736b,#17191b);
---b0:light-dark(#fff,#6d747a);--b1:light-dark(#dcdcda,#878e94);--b2:light-dark(#b1b1af,#a1a7ac);--b3:light-dark(#7f7f7e,#bcc1c5);--b4:light-dark(#484848,#dcdfe2);--b5:light-dark(#0d0d0d,#ffffff);--bus:linear-gradient(90deg,var(--b0),var(--b2),var(--b3),var(--b5));--c0:light-dark(#e79070,#84351e);--c1:light-dark(#dd6b43,#a94423);--c2:light-dark(#c94219,#d2552c);--c3:light-dark(#a02f11,#ee7c50);--c4:light-dark(#701e09,#f7a987);--c5:light-dark(#3f0e03,#fdd9c8);--none:light-dark(#b9b8b3,#4b5055);--pick:light-dark(#0057d9,#62b0ff);--case:light-dark(#fff,#17191b)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e2124);--ink:light-dark(#1c1b19,#eceef0);--dim:light-dark(#625f59,#a8adb2);--line:light-dark(#1c1b191f,#ffffff21);--soft:light-dark(#f3f2ee,#292d31);
+--land:light-dark(#f3f2ee,#16181a);--water:light-dark(#d3dadd,#252b30);--park:light-dark(#e8e9df,#1b201d);--road:light-dark(#d3cfc5,#33383d);--road2:light-dark(#dfdcd3,#282d31);
+--expo:light-dark(#0033a0,#4478e8);--mill:#fed206;--can:#009ac8;--wce:light-dark(#77278b,#b05cc6);--sea:light-dark(#87746a,#a8948a);--rapid:#009f49;--bline:#f47920;
+--buscase:light-dark(#a9695c,#16181a);--b0:light-dark(#dd8f7c,#a64844);--b1:light-dark(#d5796a,#ba4e48);--b2:light-dark(#c9594f,#cf574f);--b3:light-dark(#b63637,#e4655b);--b4:light-dark(#951825,#f67d6f);--b5:light-dark(#6a0919,#ff9d8d);--bus:linear-gradient(90deg,var(--b0),var(--b2),var(--b3),var(--b5));--c0:light-dark(#e79070,#84351e);--c1:light-dark(#dd6b43,#a94423);--c2:light-dark(#c94219,#d2552c);--c3:light-dark(#a02f11,#ee7c50);--c4:light-dark(#701e09,#f7a987);--c5:light-dark(#3f0e03,#fdd9c8);--none:light-dark(#bab8b2,#4b5055);--pick:light-dark(#0057d9,#62b0ff);--case:light-dark(#fff,#16181a);
+--p0:light-dark(#efebf5,#201d29);--p1:light-dark(#ddd3ec,#2e2740);--p2:light-dark(#c5b5df,#40355c);--p3:light-dark(#a994cf,#55467b);--p4:light-dark(#8c72bc,#6d5b9b);--p5:light-dark(#6d50a3,#8a77ba);
+--j0:light-dark(#e6f1ee,#18262a);--j1:light-dark(#c5e1db,#1d3a3b);--j2:light-dark(#98cbc1,#235150);--j3:light-dark(#62afa3,#2c6d69);--j4:light-dark(#2f8c81,#3b8f88);--j5:light-dark(#0f655d,#5db9af);--z0:light-dark(#f6ebbd,#4c4629);--z1:light-dark(#f0cf8b,#6b5528);--z2:light-dark(#dfa36a,#8a5c30);--z3:light-dark(#c9a5d6,#6b4a7a);--z4:light-dark(#eab0c4,#8b4a64);--z5:light-dark(#b3bfd1,#46546a);--z6:light-dark(#b0d3a3,#3c5c36);--z7:light-dark(#dbe3b4,#45502e);--z8:light-dark(#cfc9be,#55524c);
+--lift:0 0 0 1px var(--line),0 1px 2px #0000001f,0 6px 18px #00000024}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html,body{height:100%}@supports(height:100svh){html{height:100svh}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
@@ -18,86 +21,86 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 #app{display:grid;grid-template:minmax(0,1fr)/minmax(330px,410px) minmax(0,1fr);height:100%}
 #side{display:flex;flex-direction:column;border-right:1px solid var(--line);height:100%;overflow:hidden}
 header{padding:18px 18px 12px}h1{font-size:24px;line-height:1.1;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
-header p{margin:0;color:var(--dim);font-size:15px}
-#ctl{padding:0 18px 12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
-#years{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
-#years button{height:44px;padding:3px 0 0;border:0;border-bottom:4px solid var(--line);background:none;font-size:15px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-#years button:hover{background:var(--soft)}#years [aria-pressed=true]{border-color:var(--pick);background:var(--soft);font-weight:800}#years #play{border:1px solid var(--line);border-radius:6px;padding:0;display:grid;place-items:center}
+h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}header p{margin:0;color:var(--dim);font-size:16px}
+#ctl{padding:0 18px 12px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+#years{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:0 0 -4px}
+#years button{height:44px;padding:3px 0 0;border:0;border-radius:6px;background:none;font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+#years button:not([aria-pressed=true]):hover{background:var(--soft)}#years [aria-pressed=true]{background:var(--ink);color:var(--bg)}#years #play{border:1px solid var(--line);border-radius:6px;padding:0;display:grid;place-items:center}
 #years svg{width:16px;height:16px;fill:currentColor}
 #yn{font-size:14px;line-height:1.35;color:var(--dim);margin:0}#yn button{border:0;background:none;padding:0;color:var(--pick);text-decoration:underline;font-weight:600;white-space:nowrap}
-#back{display:inline-block;height:40px;line-height:40px;padding:1px 14px 0;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-size:15px;font-weight:600;margin-bottom:8px}#back:hover{background:var(--soft)}#back[hidden]{display:none}
-label span{display:block;font-size:14px;color:var(--dim);margin-bottom:2px}
+#back{display:inline-block;height:44px;line-height:44px;padding:1px 14px 0;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:8px}#back:hover{background:var(--soft)}#back[hidden]{display:none}
+label span{display:block;font-size:14px;color:var(--dim);margin-bottom:4px}
 select,input[type=search]{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:2px 10px 0;font-size:16px}
-#modes,#hue{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-#modes button,#hue button{flex:auto;height:44px;padding:3px 5px 0;border:0;border-left:1px solid var(--line);background:none;font-size:14px;white-space:nowrap}#modes button:nth-child(3n+1),#modes button:nth-child(n+4){border-left:0}#modes{display:grid;grid-template-columns:repeat(3,auto)}#modes button:nth-child(n+4){border-top:1px solid var(--line)}#modes button:nth-child(5),#modes button:nth-child(6){border-left:1px solid var(--line)}#modes button{height:40px}#hue button:first-child{border-left:0}#modes button[aria-pressed=false]:hover,#hue button[aria-pressed=false]:hover{background:var(--soft)}
-#hue{margin-top:8px}#hue button{height:36px}
-#modes [aria-pressed=true],#hue [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#mapbox{position:relative;height:100%;color:var(--ink)}
+#modes,#hue,#view>div{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#modes button,#hue button,#view button{flex:1 1 0;height:44px;padding:3px 8px 0;border:0;border-left:1px solid var(--line);background:none;font-size:14px;white-space:nowrap}#modes button:first-child,#hue button:first-child,#view button:first-child{border-left:0}
+#modes [aria-pressed=true],#hue [aria-pressed=true],#view [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#modes button[aria-pressed=false]:hover,#hue button[aria-pressed=false]:hover,#view button[aria-pressed=false]:hover{background:var(--soft)}
+#hue{margin-top:10px}#view{position:absolute;left:68px;right:12px;top:10px;display:flex;flex-wrap:wrap;gap:8px;pointer-events:none}#view>div{background:var(--bg);box-shadow:var(--lift);border:0;pointer-events:auto}#view button{flex:auto;padding-inline:12px}
+#key .zn{display:grid;grid-template-columns:auto auto;gap:4px;margin-top:8px}#key .zn button{display:flex;align-items:center;min-height:36px;padding:3px 10px 0 8px;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}#key .zn i{flex:none;width:12px;min-width:0;height:12px;border-radius:50%;margin:-3px 8px 0 0;background:var(--k)}#key .zn [aria-pressed=false]{background:none;color:var(--dim);font-weight:400;text-decoration:line-through}#key .zn [aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 1.5px var(--none)}#key p.keep{display:block;max-width:300px;margin:2px 0 0}[data-view=sat] .zn i{color-scheme:light}#view [aria-pressed=true]+[aria-pressed=true]{border-left-color:var(--bg)}#credit{max-width:calc(100% - 350px)}
+#lay{display:flex;flex-wrap:wrap;gap:6px}#lay button{flex:auto;height:44px;padding:3px 10px 0;border:1px solid var(--line);border-radius:8px;background:var(--soft);font-size:14px;font-weight:600;white-space:nowrap}
+#lay i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px;background:var(--k)}#lay i:last-of-type{margin-right:7px}#lay .g{width:26px;border-radius:5px}
+#lay [aria-pressed=false]{background:none;color:var(--dim);font-weight:400;text-decoration:line-through}#lay [aria-pressed=false] i{background:none;box-shadow:inset 0 0 0 1.5px var(--none)}
 #count{padding:0 18px 6px;font-size:14px;color:var(--dim);display:flex;justify-content:space-between}
 #list{list-style:none;margin:0;padding:0;overflow-y:auto;flex:1;border-top:1px solid var(--line)}
-#list button{width:100%;display:grid;grid-template-columns:30px 80px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 18px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;min-height:52px}
+#list button{width:100%;display:grid;grid-template-columns:26px 92px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:8px 18px;border:0;background:none;text-align:left;min-height:52px}
 #list button:hover,#list .hot{background:var(--soft)}
-#list [aria-current=true]{background:var(--soft);box-shadow:inset 5px 0 var(--pick)}
-.rk{font-size:15px;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
-.tag{position:relative;display:block;font-weight:700;font-size:15px;line-height:1;padding:7px 3px 4px;border-radius:4px;letter-spacing:-.01em;background:var(--soft);padding-left:10px;text-align:center;white-space:nowrap}.tag::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;border-radius:3px 0 0 3px;background:var(--k,var(--none));box-shadow:inset 0 0 0 1px var(--edge)}
-.sm{font-size:13px}.nm{font-size:15px;line-height:1.2;overflow-wrap:anywhere}.nm small{display:block;color:var(--dim);font-size:13px}
-.bar{height:5px;margin-top:4px;background:var(--k);border-radius:0 3px 3px 0;min-width:2px;box-shadow:0 0 0 1px var(--edge)}
+#list [aria-current=true]{background:var(--soft);outline:2px solid var(--pick);outline-offset:-2px}
+.rk{font-size:16px;color:var(--dim);font-variant-numeric:tabular-nums;text-align:right}
+.tag{display:block;font-weight:700;font-size:16px;line-height:1;padding:8px 4px 5px;border-radius:5px;background:var(--k);color:var(--t);text-align:center;white-space:nowrap}
+.sm{font-size:14px;padding-inline:2px}.nm{font-size:16px;line-height:1.2;overflow-wrap:anywhere}.nm small{display:block;color:var(--dim);font-size:14px}
+.bar{height:5px;margin-top:4px;background:var(--k);border-radius:0 3px 3px 0;min-width:2px}
 .val{font-weight:700;font-variant-numeric:tabular-nums;text-align:right}
 #list p{padding:18px;margin:0;color:var(--dim)}
-footer{font-size:13px;color:var(--dim);padding:8px 18px;border-top:1px solid var(--line)}
+footer{font-size:14px;color:var(--dim);padding:8px 18px;border-top:1px solid var(--line)}
 footer summary{cursor:pointer;padding:6px 0}footer p{margin:0 0 8px}footer a{color:inherit}footer details[open]{max-height:38vh;overflow:auto}
 #stage{position:relative;background:var(--land)}#map{position:absolute;inset:0}
-#key{position:absolute;left:12px;bottom:12px;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:13px;max-width:310px;box-shadow:0 1px 5px #0003}
-#key b{display:block;font-size:14px;margin-bottom:6px}#key .sz{display:flex}#key i{flex:1;font-style:normal;min-width:44px;white-space:nowrap}#key i::before{content:"";box-shadow:0 0 0 1px var(--edge);display:block;height:var(--h);background:var(--k);margin:calc((9px - var(--h))/2) 1px calc((9px - var(--h))/2 + 4px)}
-#key p{margin:6px 0 0;color:var(--dim)}#key ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:3px 12px}#key li{white-space:nowrap}#key li::before{content:"";display:inline-block;width:14px;height:6px;margin-right:5px;vertical-align:2px;background:var(--k);box-shadow:0 0 0 1px var(--edge)}#key .lg::before{width:44px}
-#card{position:absolute;right:12px;top:12px;width:336px;max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:10px;padding:16px;box-shadow:0 2px 12px #0004}
+#key{position:absolute;left:12px;bottom:12px;background:var(--bg);border-radius:8px;padding:10px 12px;font-size:14px;max-width:330px;box-shadow:var(--lift)}
+#key b{display:block;font-size:14px;margin-bottom:6px}#key .sz{display:flex}#key i{flex:1;font-style:normal;min-width:44px;white-space:nowrap}#key i::before{content:"";display:block;height:var(--h);background:var(--k);margin:calc((9px - var(--h))/2) 1px calc((9px - var(--h))/2 + 4px)}
+#key .pt2{margin-top:12px}#key p{margin:6px 0 0;color:var(--dim)}#key ul{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:3px 12px}#key li{white-space:nowrap}#key li::before{content:"";display:inline-block;width:14px;height:6px;margin-right:5px;vertical-align:2px;background:var(--k)}#key .lg::before{width:44px}
+#card{position:absolute;right:12px;top:12px;width:336px;max-height:calc(100% - 24px);overflow:auto;background:var(--bg);border-radius:10px;padding:16px;box-shadow:var(--lift)}
 #card[hidden]{display:none}#card h2{font-size:20px;line-height:1.15;margin:0;font-weight:800}
 .top{display:flex;gap:8px;align-items:flex-start}.top h2{flex:1;padding-top:5px}
 .ib{width:44px;height:44px;margin:-6px 0 0;border:1px solid var(--line);border-radius:6px;background:none;font-size:20px;line-height:1;flex:none}.ib:disabled{opacity:.35;cursor:default}
-.big{font-size:42px;font-weight:800;line-height:1;margin:14px 0 0}.sub{color:var(--dim);font-size:15px;margin:0 0 12px}
-#card h3{font-size:15px;margin:14px 0 6px}
-.yr{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px;line-height:1.2;padding:3px 0 1px;width:100%;border:0;background:none;text-align:left}.yr:hover{background:var(--soft)}.yr.on{font-weight:700}.brk{border-top:1px dashed var(--dim);font-size:13px;color:var(--dim);margin:3px 0 1px;padding-top:2px}.yr div{height:9px;background:var(--none);border-radius:0 4px 4px 0}.yr.on div{background:var(--pick)}.yr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
-dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:14px 0 0;font-size:15px}dt{color:var(--dim)}dd{margin:0;font-weight:600;text-align:right}
+.big{font-size:40px;font-weight:800;line-height:1;margin:14px 0 0}.sub{color:var(--dim);font-size:16px;margin:0}.rank{display:block;min-height:44px;margin:-4px 0 4px;padding:3px 0 0;border:0;background:none;color:var(--pick);font-weight:600;text-decoration:underline;text-underline-offset:3px}.sub:last-of-type{margin-bottom:12px}
+#card h3{font-size:16px;margin:22px 0 8px}
+.yr{display:grid;grid-template-columns:40px minmax(0,1fr) 64px;gap:8px;align-items:center;font-size:14px;line-height:1.2;padding:3px 0 1px;min-height:28px;width:100%;border:0;background:none;text-align:left}.yr:hover{background:var(--soft)}.yr.on{font-weight:700}.brk{border-top:1px dashed var(--dim);font-size:14px;color:var(--dim);margin:3px 0 1px;padding-top:2px}.yr div{height:9px;background:var(--none);border-radius:0 4px 4px 0}.yr.on div{background:var(--pick)}.yr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:14px 0 0;font-size:16px}dt{color:var(--dim)}dd{margin:0;font-weight:600;text-align:right}
 .cols{display:flex;align-items:flex-end;gap:2px;height:84px;border-bottom:1px solid var(--line)}.cols div{flex:1;background:var(--pick);border-radius:3px 3px 0 0;min-height:1px;position:relative}
-.cols.few{gap:6px}.cols.few div::before{content:attr(data-v);position:absolute;bottom:100%;left:-6px;right:-6px;text-align:center;font-size:13px}
-.ax{display:flex;font-size:13px;color:var(--dim);justify-content:space-between;margin-top:3px}.ax.few{gap:6px}.ax.few span{flex:1;text-align:center}
-.note{font-size:13px;color:var(--dim);margin:8px 0 0}.lns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lns button{height:44px;padding:3px 12px 0;border:1px solid var(--line);border-left:8px solid var(--k,var(--b4));border-radius:6px;background:none;font-size:15px;white-space:nowrap}.lns button:hover{background:var(--soft)}.at button{width:100%;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:14px;line-height:1.2;padding:3px 0 0}.at button:enabled:hover{background:var(--soft)}.at i{display:block;height:4px;margin-top:3px;background:var(--pick);border-radius:0 2px 2px 0}.est{margin:-4px 0 12px}.pt{margin:0 0 12px}.pt button{grid-template-columns:8px minmax(0,1fr) auto;gap:10px}.pt button::before{content:"";align-self:stretch;margin:7px 0;border-radius:2px;background:var(--k);box-shadow:inset 0 0 0 1px var(--edge)}.pt i{background:var(--k);box-shadow:0 0 0 1px var(--edge)}
-.maplibregl-popup{max-width:290px!important;z-index:3}.maplibregl-popup-content{background:var(--bg);color:var(--ink);font:15px/1.3 Overpass,sans-serif;padding:10px 12px;border-radius:8px}
+.cols.few{gap:6px}.cols.few div::before{content:attr(data-v);position:absolute;bottom:100%;left:-6px;right:-6px;text-align:center;font-size:14px}
+.ax{display:flex;font-size:14px;color:var(--dim);justify-content:space-between;margin-top:3px}.ax.few{gap:6px}.ax.few span{flex:1;text-align:center}
+.note{font-size:14px;color:var(--dim);margin:8px 0 0}.lns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.lns button{height:44px;padding:3px 12px 0;border:1px solid var(--line);border-radius:6px;background:none;font-size:16px;white-space:nowrap}.lns button::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--k,var(--b4))}.lns button:hover{background:var(--soft)}.at button{width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:8px;align-items:center;min-height:44px;border:0;border-top:1px solid var(--line);background:none;text-align:left;font-size:14px;line-height:1.2;padding:3px 0 0}.at button:enabled:hover{background:var(--soft)}.at i{display:block;height:4px;margin-top:3px;background:var(--pick);border-radius:0 2px 2px 0}.est{margin:0 0 12px}.pt{margin:0 0 12px}.pt button{grid-template-columns:12px minmax(0,1fr) auto;gap:10px}.pt button::before{content:"";height:12px;border-radius:50%;background:var(--k)}.pt i{background:var(--k)}
+.maplibregl-popup{max-width:290px!important;z-index:3}.maplibregl-popup-content{background:var(--bg);color:var(--ink);font:16px/1.3 Overpass,sans-serif;padding:10px 12px;border-radius:8px}
 .maplibregl-popup-tip{display:none}.maplibregl-popup-close-button{width:36px;height:36px;font-size:20px;color:var(--ink)}
 .tip b{font-weight:700}.tip .t{display:flex;gap:12px;justify-content:space-between}.tip .l b,.tip .t>b:last-child{flex:none}.tip .l button{display:flex;gap:12px;justify-content:space-between;width:100%;border:0;border-top:1px solid var(--line);background:none;min-height:44px;align-items:center;text-align:left;padding:2px 0}
 .tip .l{max-height:230px;overflow:auto;margin-top:4px;padding-right:4px}.tip p{margin:0 28px 0 0;font-weight:700}
 .city{font-size:14px;font-weight:600;color:var(--dim);text-shadow:0 0 3px var(--case),0 0 3px var(--case),0 0 3px var(--case);pointer-events:none;white-space:nowrap}
-.maplibregl-ctrl-group{background:var(--bg)!important}.maplibregl-ctrl-group button{width:40px!important;height:40px!important}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .maplibregl-ctrl-icon{filter:invert(1)}}:root[data-theme=dark] .maplibregl-ctrl-icon{filter:invert(1)}
-#credit{position:absolute;right:0;bottom:0;background:var(--bg);color:var(--dim);font-size:13px;padding:4px 8px 1px;border-radius:6px 0 0}#credit a{color:inherit}
+.maplibregl-ctrl-group{background:var(--bg)!important}.maplibregl-ctrl-group{box-shadow:var(--lift)!important}.maplibregl-ctrl-group button{width:44px!important;height:44px!important}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .maplibregl-ctrl-icon{filter:invert(1)}}:root[data-theme=dark] .maplibregl-ctrl-icon,#mapbox[data-view=sat] .maplibregl-ctrl-icon{filter:invert(1)}
+#credit{position:absolute;right:0;bottom:0;background:var(--bg);color:var(--dim);font-size:14px;padding:4px 8px 1px;border-radius:6px 0 0}#credit a{color:inherit}
 #wait{position:absolute;left:12px;top:12px;background:var(--bg);padding:8px 12px;border-radius:6px;font-size:14px}#wait:empty{display:none}
-@media(max-width:820px){html,body{height:auto}#app{display:flex;flex-direction:column;height:auto}#side{display:contents}header{order:0}#stage{order:1;display:contents}#mapbox{order:1;height:56vh;min-height:330px}#card{order:2;position:static;width:auto;max-height:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line)}#ctl{order:3;padding-top:14px}#count{order:4}#list{order:5;overflow:visible;flex:none}footer{order:6}#key{padding:7px 9px;left:8px;bottom:8px;max-width:calc(100% - 16px)}#key p,#key ul{display:none}#credit{bottom:auto;top:0;border-radius:0 0 0 6px}#key i{min-width:40px}}
-#mapbox{position:relative;height:100%}
+@media(max-width:820px){html,body{height:auto}#app{display:flex;flex-direction:column;height:auto}#side{display:contents}header{order:0}#stage{order:1;display:contents}#mapbox{order:1;height:auto}#map{position:relative;inset:auto;height:56vh;min-height:330px}#card{order:2;position:static;width:auto;max-height:none;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line)}#ctl{order:3;padding-top:14px}#count{order:4}#list{order:5;overflow:visible;flex:none}footer{order:6}#key{position:static;max-width:none;padding:12px 18px;box-shadow:none;border-radius:0}#key p{display:none}#credit{position:static;max-width:none;padding-inline:18px;border-radius:0}#view button{padding-inline:9px}#key i{min-width:40px}}
 </style></head><body>
 <main id="app">
 <section id="side" aria-label="Routes">
-<header><a id="back" href="../" hidden>← Back</a><h1>Metro Vancouver ridership map</h1><p>Thicker lines are busier. Pick a route, station or bus loop on the map or in the list.</p></header>
+<header><a id="back" href="../" hidden>← Back</a><h1>Metro Vancouver ridership map</h1><p>Thicker lines carry more riders.</p></header>
 <div id="ctl">
-<label><span>Rank and size by</span><select id="metric"></select></label>
+<label><span>Show</span><select id="metric"></select></label>
 <div id="years" role="group" aria-label="Year"></div><p id="yn" aria-live="polite"></p>
-<div id="modes" class="w" role="group" aria-label="Type of service"></div>
-<label class="w"><span>Find a route</span><input id="q" type="search" placeholder="Number or name, such as 99 or Hastings" autocomplete="off"></label>
+<div id="lay" class="w" role="group" aria-label="Services on the map"></div>
+<div id="modes" class="w" role="group" aria-label="List"></div>
+<label class="w"><span>Search</span><input id="q" type="search" placeholder="99, 0-99 or Hastings" autocomplete="off"></label>
 </div>
 <div id="count" aria-live="polite"><span></span><span></span></div>
 <ol id="list"></ol>
-<footer><details><summary>Sources and how to read this</summary>
-<p>Ridership is from TransLink's yearly <a href="https://www.translink.ca/tspr">Transit Service Performance Reviews</a>. The latest is also on Tableau, as <a href="https://public.tableau.com/app/profile/translink/viz/2025TSPR-BusSeaBusSummaries/TheWorkbook">bus and SeaBus</a> and <a href="https://public.tableau.com/app/profile/translink/viz/2025TSPR-RailSummaries/TableofContents">rail</a> workbooks. A boarding is one person getting on one vehicle.</p>
-<p>Before 2022, bus boardings came from automatic counters on the buses. From 2022 they come from Compass Card data, so part of any change between 2019 and 2022 is the new method. The 2020 and 2021 figures cover fall only.</p>
-<p>Figures for 2011 to 2015, and bus figures for 2016, are read from the route pages of TransLink's 2012 to 2016 reviews, which the Internet Archive kept. They are rounded, and count buses' passengers by sensor. Boardings per hour of service was worked out differently before 2018. TransLink had no yearly totals for the Expo and Millennium Lines before 2016, and Waterfront's Canada Line half is left out for 2012 to 2015.</p>
-<p>Bus figures for 2017 come from the ranked table in that year's report, matched to today's route numbers: the 95, 96, 239 and 43 became the R5, R1, R2 and R4. The combined Expo and Millennium figures for 2016 and 2017 are the SkyTrain total less the Canada Line.</p>
-<p>A bus line has one thickness along its whole length, because TransLink publishes bus ridership per route, not per street. SkyTrain thickness shows the passengers carried between each pair of stations, in both directions together. Line colours are from TransLink's brand guide, except Expo, which uses the dark blue in its schedule data. Local buses are grey, standing out more as ridership rises; that scale is ours.</p>
-<p>TransLink publishes one ridership total for the Expo and Millennium Lines together. The separate figures here are estimates. Each boarding counts toward the line its station is on. Commercial–Broadway, Lougheed and Production Way are on both lines and have about an eighth of the boardings; those are divided by how many passengers each line carries beside the station. For 2017 this gives 73% at Expo-only stations, 13% at Millennium-only stations and 13% at shared ones, close to the 75%, 13% and 12% TransLink reported by line that year. Today's stations are used for every year, though trains ran on a different pattern until late 2016.</p>
-<p>A few bus pairs, such as 5/6, are reported together. The 99 B-Line is ranked with the RapidBus routes, as an express with few stops. NightBus routes have figures for 2011 to 2018 only. Crowding measures cover fall only.</p>
-<p>Bus loop and exchange figures are from TransLink's <a href="https://experience.arcgis.com/experience/bedca58037104e468cbcf97aa38ca602">open data catalogue</a>: fall averages for 2019 and 2022 to 2024, buses only. SeaBus passengers are taken out of the 2024 figures for Waterfront and Lonsdale Quay. Bus stop counts still come from counters on the buses.</p>
-<p>Station boardings and exits by hour are averages for weekdays. TransLink has none for 2020 and 2021, or for West Coast Express stations before 2018. An interchange, such as Waterfront, is one station with a dot for each line at its own platforms, and its total adds them up. TransLink counts SkyTrain per station, so where lines meet the split is an estimate: at Waterfront by the passengers leaving on each line, elsewhere by the passengers each line carries beside the station. SeaBus counts northbound passengers.</p>
-<p>Streets and water come from OpenStreetMap through OpenFreeMap. Bus lines are drawn as they ran each fall. 2018 to 2024 come from a <a href="https://github.com/carsonyl/translink-derived-datasets">weekly archive</a> of TransLink's route patterns; 2015 to 2017 and 2025 from its schedules of each fall. No older schedule was found, so 2011 to 2014 are drawn as in 2015. A change under 300 metres is not drawn. Where a year's archive lacks a route, the nearest year's line is used. Routes with no archived line, such as most of the old community shuttles, appear in the list only.</p>
+<footer><details><summary>About the data</summary>
+<p>From TransLink's yearly <a href="https://www.translink.ca/tspr">Transit Service Performance Reviews</a> and <a href="https://experience.arcgis.com/experience/bedca58037104e468cbcf97aa38ca602">open data</a>. 2011 to 2016 is read from old reports kept by the Internet Archive. A rider is one person getting on one vehicle, so a trip with a transfer counts twice.</p>
+<p><b>Comparing years.</b> Counting methods changed for SkyTrain in 2016 and buses in 2022. 2020 and 2021 cover fall only. Loops are counted in fall.</p>
+<p><b>Estimates.</b> TransLink counts Expo and Millennium together, and SkyTrain by station, not by line. Splits between lines are estimated from station counts and train loads.</p>
+<p><b>Map.</b> Buses have one thickness for the whole route. SkyTrain shows riders between stations, both directions together. Bus lines are drawn as they ran each fall, from <a href="https://github.com/carsonyl/translink-derived-datasets">archived routes</a> and schedules; 2011 to 2014 use 2015's. A few old routes have no line. The 99 is grouped with RapidBus. Population blends the 2016 and 2021 censuses with Statistics Canada’s yearly town estimates. Jobs are counted at the usual workplace in the 2021 census, taken during the pandemic; people working from home are left out. Other years move the regional total but keep the 2021 spread. Zoning is as of 2020, with Vancouver’s own maps for 2011 to 2019 and today’s maps from 2024 for Vancouver, Burnaby, Surrey and Coquitlam. Figures marked ~ are estimates: 2017 weekday bus riders come from yearly totals, and the Expo and Millennium lines before 2016 from their combined yearly total.</p>
 <p>Contains information licensed under the Open Government Licence – TransLink. Route data used in this product is provided by permission of TransLink. TransLink assumes no responsibility for the accuracy or currency of the Data used in this product or service. This is not a TransLink product.</p></details></footer>
 </section>
 <section id="stage" aria-label="Map">
-<div id="mapbox"><div id="map"></div><div id="wait" role="status">Loading routes…</div><div id="key"></div><div id="credit">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://www.openmaptiles.org/">OpenMapTiles</a></div></div>
+<div id="mapbox"><div id="map"></div><div id="wait" role="status">Loading routes…</div><div id="view" role="group" aria-label="Map view"></div><div id="key"></div><div id="credit"><span id="cx"></span>Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, <a href="https://www.openmaptiles.org/">OpenMapTiles</a></div></div>
 <aside id="card" hidden aria-label="Selected route"></aside>
 </section>
 </main>
@@ -107,45 +110,59 @@ const $=s=>document.querySelector(s),esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'
 const near=(v,n)=>(Math.round(v/n)*n).toLocaleString('en-CA');
 const day=v=>near(v,v<1000?1:10),pct=v=>Math.round(v)+'%',big=v=>v>=1e6?(v/1e6).toFixed(v<1e7?2:1)+'M':near(v,1000);
 const M={
- wk:{n:'Weekday boardings',u:'boardings on an average weekday',b:[1e3,2500,5e3,1e4,2e4],f:day,k:['<1k','1k','2.5k','5k','10k','20k+']},
- sat:{n:'Saturday boardings',u:'boardings on an average Saturday',b:[1e3,2500,5e3,1e4,2e4],f:day,k:['<1k','1k','2.5k','5k','10k','20k+']},
- sun:{n:'Sunday and holiday boardings',u:'boardings on an average Sunday or holiday',b:[1e3,2500,5e3,1e4,2e4],f:day,k:['<1k','1k','2.5k','5k','10k','20k+']},
- yr:{n:'Boardings in the year',u:'boardings in the year',b:[3e5,1e6,2e6,4e6,8e6],f:big,k:['<0.3M','0.3M','1M','2M','4M','8M+']},
- load:{n:'Fullness at the busiest point',u:'of capacity filled at the busiest point, on average',b:[20,30,40,50,60],f:pct,k:['<20%','20%','30%','40%','50%','60%+']},
- crowd:{n:'Overcrowded trips',u:'of trips overcrowded',b:[1,3,5,10,15],f:v=>v.toFixed(1)+'%',k:['<1%','1%','3%','5%','10%','15%+']},
- bph:{n:'Boardings per hour of service',u:'boardings per hour of service',b:[15,25,40,60,80],f:v=>Math.round(v)+'',k:['<15','15','25','40','60','80+']},
+ wk:{n:'Weekday riders',u:'Riders per average weekday',b:[1e3,2500,5e3,1e4,2e4],f:day,k:['<1k','1k','2.5k','5k','10k','20k+']},
+ sat:{n:'Saturday riders',u:'Riders per average Saturday',b:[1e3,2500,5e3,1e4,2e4],f:day,k:['<1k','1k','2.5k','5k','10k','20k+']},
+ sun:{n:'Sunday riders',u:'Riders per average Sunday or holiday',b:[1e3,2500,5e3,1e4,2e4],f:day,k:['<1k','1k','2.5k','5k','10k','20k+']},
+ yr:{n:'Yearly riders',u:'Riders per year',b:[3e5,1e6,2e6,4e6,8e6],f:big,k:['<0.3M','0.3M','1M','2M','4M','8M+']},
+ load:{n:'How full',u:'Full at the busiest point',b:[20,30,40,50,60],f:pct,k:['<20%','20%','30%','40%','50%','60%+']},
+ crowd:{n:'Overcrowded trips',u:'Of trips overcrowded',b:[1,3,5,10,15],f:v=>v.toFixed(1)+'%',k:['<1%','1%','3%','5%','10%','15%+']},
+ bph:{n:'Riders per service hour',u:'Riders per service hour',b:[15,25,40,60,80],f:v=>Math.round(v)+'',k:['<15','15','25','40','60','80+']},
 };
-const MODES=[['all','All'],['bus','Local bus'],['rapid','RapidBus'],['rail','Rail and SeaBus'],['station','Stations'],['loop','Bus loops']],W=[1.1,1.9,2.9,4.2,6,8.4];
+const MODES=[['route','Routes'],['station','Stations'],['loop','Bus loops']],LAY=[['bus','Local bus',['bus']],['rapid','RapidBus',['rapid','bline']],['sky','SkyTrain',['expo','mill','can']],['wce','West Coast Express',['wce']],['sea','SeaBus',['sea']]],VIEW=[['map','Map'],['sat','Satellite']],AREA=[['pop','Population'],['jobs','Jobs'],['zone','Zoning']],
+ ZONES=['Houses, duplexes','Multiplexes','Apartments','Mixed use','Commercial','Industrial','Parks and civic','Farmland','Custom zoning'],W=[1.1,1.9,2.9,4.2,6,8.4];
 const YEARS=['2011','2012','2013','2014','2015','2016','2017','2018','2019','2020','2021','2022','2023','2024','2025'];
-const NOEXPO='No figures for the Expo and Millennium Lines, drawn thin.',AS15=' Bus routes are drawn as they ran in fall 2015.',NOTE={2011:'Expo and Millennium stations were counted on one day only, and the lines have no totals.'+AS15,2012:NOEXPO+AS15,2013:NOEXPO+AS15,2014:NOEXPO+AS15,2015:NOEXPO,2016:'SkyTrain is counted at the fare gates from this year on.',2017:'Bus routes have yearly totals only.',2018:'NightBus and a few other routes have yearly totals only.',2019:'The last full year before the pandemic.',2020:'Early fall only, in the pandemic. Some routes are left out for poor data.',2021:'Fall only, in the pandemic. Some routes are left out for poor data.',2022:'TransLink changed how it counts bus boardings this year, so compare with 2019 with care.'};
+const RAILEST='Expo and Millennium lines are estimated. No data for most of their stations.',AS15=' Buses follow 2015 routes.',NOTE={2011:'Expo and Millennium lines are estimated. Their stations were counted on one day only.'+AS15,2012:RAILEST+AS15,2013:RAILEST+AS15,2014:RAILEST+AS15,2015:RAILEST,2020:'Fall only, during the pandemic.',2021:'Fall only, during the pandemic.',2022:'New bus counting method from this year.'};
 const when=()=>S.year=='2020'||S.year=='2021'?'fall '+S.year:S.year;
 const G={expo:'Expo',mill:'Millennium',can:'Canada',wce:'West Coast Express',sea:'SeaBus',bline:'B-Line',rapid:'RapidBus',bus:'Local bus'};
 const RAIL={'expo-line':'expo','millennium-line':'mill','canada-line':'can','west-coast-express':'wce',seabus:'sea'};
 const lname=l=>l=='seabus'?'SeaBus':by[l].name;
+// before RapidBus these ran under another number: show the number and name of the year
+const OLDNAME={95:'Hastings B-Line',96:'King George B-Line',43:'Joyce Station/UBC',239:'Capilano University/Park Royal'},lab=r=>r.y?.[S.year]?.was||r.label,nam=r=>OLDNAME[r.y?.[S.year]?.was]||r.name;
 const grp=r=>r.y?.[S.year]?.was?(/^9[56]$/.test(r.y[S.year].was)?'bline':'bus'):r.on?RAIL[r.on[0]]:RAIL[r.id]||(r.id=='route-99'||r.id=='route-97'?'bline':r.mode=='rapid'?'rapid':'bus');
-const S={metric:'wk',year:'2025',mode:'all',q:'',id:null,hue:'type'};
-let R=[],F=[],by={},map,ready=false,tip,pin,base;
-const val=r=>r.y[S.year]?.[S.metric]??null,bin=v=>M[S.metric].b.filter(x=>v>=x).length;
+const S={metric:'wk',year:'2025',mode:'route',q:'',id:null,hue:'type',view:'map',area:new Set,zones:new Set([0,1,2,3,4,5,6,7,8]),on:new Set(LAY.map(l=>l[0]))};
+let theme=()=>{},R=[],F=[],by={},map,ready=false,tip,pin,base;
+const est=r=>!!r.y[S.year]?.est?.includes(S.metric),val=r=>r.y[S.year]?.[S.metric]??null,bin=v=>M[S.metric].b.filter(x=>v>=x).length;
 const tone=(r,v)=>S.hue=='heat'?'c'+bin(v):grp(r)=='bus'?'b'+bin(v):grp(r);
-const css=n=>{const e=document.createElement('i');e.style.color=`var(--${n})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+// a badge takes white or black text, whichever reads better on it
+const inkOn={},paintOf=t=>{const k=t+matchMedia('(prefers-color-scheme:dark)').matches+(document.documentElement.dataset.theme||'');if(!inkOn[k]){const l=css(t,1).match(/[\d.]+/g).slice(0,3).map(v=>(v/=255)<=.04045?v/12.92:((v+.055)/1.055)**2.4),y=.2126*l[0]+.7152*l[1]+.0722*l[2];inkOn[k]=1.05/(y+.05)>=4.5?'#fff':'#141414'}return`--k:var(--${t});--t:${inkOn[k]}`};
+const css=(n,side)=>{const e=document.createElement('i');e.style.color=`var(--${n})`;if(S.view=='sat'&&!side)e.style.colorScheme='dark';if(side=='light')e.style.colorScheme='light';document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 $('#metric').innerHTML=Object.entries(M).map(([k,m])=>`<option value="${k}">${m.n}`).join('');
+$('#view').innerHTML=`<div role="group" aria-label="Map background">${VIEW.map(([k,n])=>`<button type="button" data-v="${k}">${n}</button>`).join('')}</div><div role="group" aria-label="Area layers">${AREA.map(([k,n])=>`<button type="button" data-a="${k}">${n}</button>`).join('')}</div>`;
 $('#modes').innerHTML=MODES.map(([k,n])=>`<button type="button" data-m="${k}">${n}</button>`).join('');
-const isBus=r=>['bus','rapid','night'].includes(r.mode),inMode=r=>r.mode=='station'||r.mode=='loop'?S.mode==r.mode:S.mode=='all'||S.mode==(r.mode=='rail'?'rail':grp(r)=='bus'?'bus':'rapid');
+const isBus=r=>['bus','rapid','night'].includes(r.mode),kind=r=>r.mode=='station'||r.mode=='loop'?r.mode:'route',svc=g=>LAY.find(l=>l[2].includes(g))[0],
+ layer=r=>r.mode=='loop'||(r.on?r.on.some(l=>S.on.has(svc(RAIL[l]))):S.on.has(svc(grp(r)))),inMode=r=>kind(r)==S.mode&&layer(r);
 const sorted=f=>R.filter(r=>f(r)&&val(r)!=null).sort((a,b)=>val(b)-val(a)),ranked=()=>sorted(inMode);
-const nn=()=>({station:'stations',loop:'loops and exchanges'})[S.mode]||'routes';
-const hit=r=>{const q=S.q.trim().toLowerCase();return !q||(/^\w?\d+$/.test(q)?r.label.toLowerCase().split('/').some(p=>p.startsWith(q)):(r.label+' '+r.name).toLowerCase().includes(q))};
+// lines on the map: every service switched on, or only the matches while searching routes
+const drawn=()=>S.mode=='route'&&S.q?shown:[...sorted(r=>kind(r)=='route'&&layer(r)),...(S.year<2016?R.filter(r=>/^(expo|millennium)-line$/.test(r.id)&&layer(r)):[])];
+const nn=()=>({station:'stations',loop:'loops'})[S.mode]||'routes';
+// "0-99", "C1-C30", "300-" and lists such as "0-99, R1-R6"
+const PART=/^([a-z]?)0*(\d+)(?:\s*(?:[-–—]|to)\s*(?:([a-z]?)0*(\d+))?)?$/,inPart=(l,q)=>{
+ const[,a,x,b,y]=q.match(PART),ranged=/[-–—]|to/.test(q);if(!ranged)return l.startsWith(q);
+ const m=l.match(/^([a-z]?)(\d+)$/);return !!m&&m[1]==a&&(!b||b==a)&&+m[2]>=+x&&(y==null||+m[2]<=+y)};
+const hit=r=>{const q=S.q.trim().toLowerCase(),ps=q.split(',').map(x=>x.trim()).filter(Boolean),l=lab(r).toLowerCase();return !q||(ps.length&&ps.every(x=>PART.test(x))?ps.some(x=>[...l.split('/'),r.label.toLowerCase()].some(p=>inPart(p,x))):(l+' '+nam(r)+' '+r.label+' '+r.name).toLowerCase().includes(q))};
 let order=[],shown=[];
 function list(){
  order=ranked();const m=M[S.metric],top=order.length?val(order[0]):1;order.forEach((r,i)=>r.rank=i+1);
  shown=order.filter(hit);
  const here=R.filter(r=>inMode(r)&&r.y[S.year]),none=here.length-order.length;
- $('#count').children[0].textContent=shown.length==order.length?`${order.length} ${nn()} ranked`:`${shown.length} of ${order.length} ${nn()}`;
- $('#count').children[1].textContent=none?`${none} without this figure`:'';
- $('#list').innerHTML=shown.map(r=>{const v=val(r);return `<li><button type="button" data-id="${esc(r.id)}" aria-current="${r.id==S.id}" style="--k:var(--${tone(r,v)})"><span class="rk">${r.rank}</span><span class="tag${r.label.length>9?' sm':''}">${esc(r.label)}</span><span class="nm">${esc(r.name)}${r.mode=='station'&&r.on.length>1?`<small>${r.on.map(l=>G[RAIL[l]]).join(', ')}</small>`:''}${r.y[S.year].was?`<small>Then the ${esc(r.y[S.year].was)}</small>`:r.map&&!r.y[S.year].nomap?r.former?'<small>No longer runs</small>':'':'<small>Not on the map</small>'}<div class="bar" style="width:${v/top*100}%"></div></span><span class="val">${m.f(v)}</span></button></li>`}).join('')||(order.length?`<p>No ${S.mode=='station'||S.mode=='loop'?'match. Try part of the name':'route matches. Try a number'}, or clear the search.</p>`:`<p>${S.mode=='loop'?'TransLink has loop figures for 2019 and 2022 to 2024, for weekdays, Saturdays and Sundays only.':`TransLink published nothing on this measure for ${S.mode=='station'?'stations':'this year'}. Pick another ${S.mode=='station'?'':'year or '}measure.`}</p>`);
+ $('#count').children[0].textContent=shown.length==order.length?`${order.length} ${nn()}`:`${shown.length} of ${order.length} ${nn()}`;
+ $('#count').children[1].textContent=none?`${none} without data`:'';
+ $('#list').innerHTML=shown.map(r=>{const v=val(r);return `<li><button type="button" data-id="${esc(r.id)}" aria-current="${r.id==S.id}" style="${paintOf(tone(r,v))}"><span class="rk">${r.rank}</span><span class="tag${r.label.length>9?' sm':''}">${esc(lab(r))}</span><span class="nm">${esc(nam(r))}${r.mode=='station'&&r.on.length>1?`<small>${r.on.map(l=>G[RAIL[l]]).join(', ')}</small>`:''}${r.y[S.year].was?`<small>Now the ${esc(r.label)}</small>`:r.map&&!r.y[S.year].nomap?r.former?'<small>No longer runs</small>':'':'<small>Not on the map</small>'}<div class="bar" style="width:${v/top*100}%"></div></span><span class="val">${est(r)?'~':''}${m.f(v)}</span></button></li>`}).join('')||(order.length?'<p>No match.</p>':`<p>${S.mode=='loop'?'Loops have data for 2019 and 2022 to 2024 only.':'No data. Try another year or measure.'}</p>`);
  years();
- for(const b of $('#modes').children)b.setAttribute('aria-pressed',b.dataset.m==S.mode);
- $('#q').placeholder=S.mode=='loop'?'Loop name, such as Newton or UBC':S.mode=='station'?'Station name, such as Metrotown':'Number or name, such as 99 or Hastings';$('#q').previousElementSibling.textContent=S.mode=='loop'?'Find a loop or exchange':S.mode=='station'?'Find a station':'Find a route';
- $('#key').innerHTML=`<b>${m.n}, ${when()}</b><div class="sz">${m.k.map((t,i)=>`<i style="--k:var(--${S.hue=='heat'?'c'+i:order.some(r=>r.mode!='loop'&&grp(r)=='bus')||S.mode=='loop'?'b'+i:'ink'});--h:${Math.max(2,W[i])}px">${t}</i>`).join('')}</div><ul>${S.hue=='heat'?'':Object.entries(G).filter(([g])=>(S.mode=='loop'?sorted(isBus):order).some(r=>r.map&&grp(r)==g)).map(([g,n])=>`<li${g=='bus'?' class="lg"':''} style="--k:var(--${g})">${n}</li>`).join('')}</ul>${isDay()&&segs()&&order.some(r=>/^(expo|mill|can)$/.test(grp(r)))?'<p>SkyTrain shows passengers between stations.</p>':''}<div id="hue" role="group" aria-label="Colour lines by">${[['type','Colour by service'],['heat','Colour by ridership']].map(([k,n])=>`<button type="button" data-h="${k}" aria-pressed="${S.hue==k}">${n}</button>`).join('')}</div>`;
+ for(const b of $('#modes').children)b.setAttribute('aria-pressed',b.dataset.m==S.mode);for(const b of $('#view').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.a?S.area.has(b.dataset.a):b.dataset.v==S.view);
+ $('#lay').innerHTML=LAY.map(([k,n,g])=>`<button type="button" data-y1="${k}" aria-pressed="${S.on.has(k)}">${S.hue=='heat'?'':g.map(x=>`<i${x=='bus'?' class="g"':''} style="--k:var(--${x})"></i>`).join('')}${n}</button>`).join('');
+ $('#q').placeholder=S.mode=='loop'?'Newton or UBC':S.mode=='station'?'Metrotown':'99, 0-99 or Hastings';
+ const on=drawn();$('#key').innerHTML=`<b>${m.n}, ${when()}</b><div class="sz">${m.k.map((t,i)=>`<i style="--k:var(--${S.hue=='heat'?'c'+i:S.mode=='loop'||on.some(r=>grp(r)=='bus')?'b'+i:'ink'});--h:${Math.max(2,W[i])}px">${t}</i>`).join('')}</div>${[['pop','p','People',S.year],['jobs','j','Jobs',S.year=='2021'?2021:S.year+', estimated']].filter(a=>S.area.has(a[0])).map(([,c,n,y])=>`<b class="pt2">${n} per km², ${y}</b><div class="sz">${['<1k','1k','2.5k','5k','10k','20k+'].map((t,i)=>`<i style="--k:var(--${c}${i});--h:9px">${t}</i>`).join('')}</div>`).join('')}${S.area.has('zone')?`<b class="pt2">Zoning, ${S.year}</b><p class="keep">${S.year<2020?'Outside Vancouver, as of 2020.':S.year<2024?'As of 2020.':'Most house lots now allow multiplexes. Vancouver, Burnaby, Surrey and Coquitlam as of today, the rest as of 2020.'}</p><div class="zn" role="group" aria-label="Zone types">${ZONES.map((n,i)=>`<button type="button" data-z="${i}" aria-pressed="${S.zones.has(i)}"><i style="--k:var(--z${i})"></i>${n}</button>`).join('')}</div>`:''}${isDay()&&segs()&&on.some(r=>/^(expo|mill|can)$/.test(grp(r)))?'<p>SkyTrain thickness is riders between stations.</p>':''}<div id="hue" role="group" aria-label="Colour lines by">${[['type','By service'],['heat','By ridership']].map(([k,n])=>`<button type="button" data-h="${k}" aria-pressed="${S.hue==k}">${n}</button>`).join('')}</div>`;
 }
 const LOOPY=['2019','2022','2023','2024'];
 const isDay=()=>['wk','sat','sun'].includes(S.metric),segs=()=>F.some(f=>f.properties.seg&&f.properties['wk'+S.year]!=null);
@@ -153,20 +170,27 @@ let timer=0;
 function years(){
  $('#years').innerHTML=`<button type="button" id="play" aria-label="${timer?'Pause':'Play through the years'}"><svg viewBox="0 0 16 16"><path d="${timer?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1.5v13L14 8z'}"/></svg></button>`+YEARS.map(y=>`<button type="button" data-y="${y}" aria-label="${y}" aria-pressed="${y==S.year}">’${y.slice(2)}</button>`).join('');
  const n=k=>R.filter(r=>inMode(r)&&r.y[S.year]?.[k]!=null).length,best=n('yr')>n('wk')?'yr':'wk',alt=best!=S.metric&&n(best)>2*n(S.metric);
- $('#yn').innerHTML=(S.mode=='loop'?'Buses only, counted in fall. TransLink’s latest loop figures are for 2024.':NOTE[S.year]||'')+(alt?` <button type="button" data-k="${best}">Show ${best=='yr'?'yearly':'weekday'} boardings</button>`:'');$('#yn').hidden=!$('#yn').textContent;
+ $('#yn').innerHTML=(S.mode=='loop'?'Bus riders only, counted in fall.':S.year=='2017'&&isDay()?'Buses are estimated from their yearly totals.':NOTE[S.year]||'')+(alt?` <button type="button" data-k="${best}">Show ${best=='yr'?'yearly':'weekday'} riders</button>`:'');$('#yn').hidden=!$('#yn').textContent;
 }
 function go(y){S.year=y;const f=document.activeElement?.dataset?.y;all();if(f)$(`[data-y="${y}"]`)?.focus()}
 function stop(){clearInterval(timer);timer=0}
 function play(){if(timer){stop();years()}else{if(S.year==YEARS.at(-1))S.year=YEARS[0];timer=setInterval(()=>{const i=YEARS.indexOf(S.year)+1;if(i>=YEARS.length-1)stop();go(YEARS[Math.min(i,YEARS.length-1)])},1500);all()}$('#play').focus()}
 const lyear=r=>r.y[S.year]?S.year:Object.keys(r.y).reduce((a,b)=>Math.abs(b-S.year)<=Math.abs(a-S.year)?b:a);
+const gap=(p,a,b)=>{const X=72700,Y=111320,dx=(b[0]-a[0])*X,dy=(b[1]-a[1])*Y,px=(p[0]-a[0])*X,py=(p[1]-a[1])*Y,L=dx*dx+dy*dy,t=L?Math.max(0,Math.min(1,(px*dx+py*dy)/L)):0;return Math.hypot(px-t*dx,py-t*dy)};
+// loops are counted from 2019; for other years, the buses are those whose route that year reaches the loop
+function hereOf(r){
+ const Y=lyear(r),L=new Set(r.y[Y].at.map(a=>a[1]).filter(Boolean));if(Y==S.year)return L;
+ const at=F.find(f=>f.properties.id==r.id&&f.properties.loop).geometry.coordinates,out=new Set;
+ for(const f of F){const p=f.properties,q=by[p.id];if(!q||!isBus(q)||out.has(p.id)||p.ys&&!p.ys.includes(S.year))continue;const g=f.geometry,d=L.has(p.id)?400:120;if((g.type=='MultiLineString'?g.coordinates:[g.coordinates]).some(l=>l.some((b,i)=>i&&gap(at,l[i-1],b)<d)))out.add(p.id)}
+ return out}
 function features(){
- const sm=S.mode=='station',lm=S.mode=='loop',ok=new Set((lm?sorted(isBus):sm?R.filter(r=>r.mode=='rail'&&(val(r)!=null||S.year<2016&&/^(expo|mill)/.test(r.id))):S.year<2016&&!S.q&&(S.mode=='all'||S.mode=='rail')?[...shown,...R.filter(r=>r.id=='expo-line'||r.id=='millennium-line')]:shown).map(r=>r.id)),dots=new Set(shown.map(r=>r.id)),ls=[],st=[],lk=[],many={};
+ const sm=S.mode=='station',lm=S.mode=='loop',ok=new Set(drawn().map(r=>r.id)),at=by[S.id]?.mode=='loop'?hereOf(by[S.id]):null,dots=new Set(shown.map(r=>r.id)),ls=[],st=[],lk=[],many={};
  for(const f of F){const p=f.properties;
-  if(p.loop){const q=by[p.id],Y=lyear(q),v=q.y[Y][isDay()?S.metric:'wk'];if(p.id==S.id||(lm?dots.has(p.id):p.loop==1&&(S.mode=='all'||S.mode=='bus')&&!S.q))st.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,name:p.name,lp:1,v,y:Y,r:Math.sqrt(v)}});continue}
+  if(p.loop){const q=by[p.id],Y=lyear(q),v=q.y[Y][isDay()?S.metric:'wk'];if(p.id==S.id||(lm?dots.has(p.id):p.loop==1&&S.mode=='route'&&S.on.has('bus')&&!S.q))st.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,name:p.name,lp:1,v,y:Y,r:Math.sqrt(v)}});continue}
   if(p.link){lk.push(f);continue}
   if(p.station){const q=by[p.id],on=p.on.split(' '),multi=q.on.length>1,e=q.y[S.year],vs=on.map(l=>e?.p?.[l]?.[S.metric]).filter(x=>x!=null),v=multi&&on.length<q.on.length?(vs.length?vs.reduce((a,b)=>a+b):null):val(q);
-   if(by[p.id].y[S.year]&&(lm?p.id==S.id:sm?dots.has(p.id):p.id==S.id||p.on.split(' ').some(i=>ok.has(i))))many[p.id]=(many[p.id]||0)+1,st.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,name:p.name,...(multi&&on.length<q.on.length?{part:on.map(lname).join(' and '),c:css(RAIL[on[0]])}:{}),v:v??-1,r:Math.sqrt((v??600)/(v!=null&&S.metric=='yr'?330:1))}});continue}
-  if(!ok.has(p.id)||p.ys&&!p.ys.includes(S.year))continue;let v=val(by[p.id]);
+   if(by[p.id].y[S.year]&&(lm?p.id==S.id:p.id==S.id||(sm?dots.has(p.id)&&on.some(l=>S.on.has(svc(RAIL[l]))):on.some(i=>ok.has(i)))))many[p.id]=(many[p.id]||0)+1,st.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,name:p.name,...(multi&&on.length<q.on.length?{part:on.map(lname).join(' and '),c:css(RAIL[on[0]])}:{}),v:v??-1,r:Math.sqrt((v??600)/(v!=null&&S.metric=='yr'?330:1))}});continue}
+  if(at&&isBus(by[p.id])?!at.has(p.id):!ok.has(p.id))continue;if(p.ys&&!p.ys.includes(S.year))continue;let v=val(by[p.id]);
   const vol=p.seg&&p['wk'+S.year]!=null;if(p.seg){if(segs()?!vol:p.wk2019==null||S.year<p.since)continue;if(isDay()&&vol)v=p[S.metric+S.year]}
   const w=W[bin(v)]*(p.side?.5:1),g=grp(by[p.id]);ls.push({type:'Feature',geometry:f.geometry,properties:{id:p.id,b:bin(v),seg:vol&&isDay()?p.seg:'',v,w,g,o:p.side?p.side*w/2:0,rail:by[p.id].mode=='rail',s:(v||0)+(g=='bus'?0:1e9)}});
  }
@@ -185,9 +209,8 @@ function layers(){
  map.addSource('s',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  map.addSource('k',{type:'geojson',data:{type:'FeatureCollection',features:[]}});
  const lay={...rnd,'line-sort-key':['get','s']};
- add({id:'bc',type:'line',source:'r',layout:lay,filter:['!',['get','rail']],paint:{'line-color':css('buscase'),'line-width':wid(1,1.4)}});
+ add({id:'bc',type:'line',source:'r',layout:lay,filter:['==',['get','g'],'bus'],paint:{'line-color':css('buscase'),'line-width':wid(1,1.4)}});
  add({id:'r',type:'line',source:'r',layout:lay,filter:['!',['get','rail']],paint:{'line-color':hue(),'line-width':wid(1)}});
- add({id:'rc',type:'line',source:'r',layout:lay,filter:['get','rail'],paint:{'line-color':css('ink'),'line-width':wid(1,1.8),'line-offset':off}});
  add({id:'rl',type:'line',source:'r',layout:lay,filter:['get','rail'],paint:{'line-color':hue(),'line-width':wid(1),'line-offset':off}});
  add({id:'hotc',type:'line',source:'r',layout:rnd,filter:['==',['get','id'],''],paint:{'line-color':css('ink'),'line-width':wid(1,4),'line-offset':off}});
  add({id:'hot',type:'line',source:'r',layout:rnd,filter:['==',['get','id'],''],paint:{'line-color':hue(),'line-width':wid(1,1),'line-offset':off}});
@@ -213,77 +236,107 @@ function place(){
  map.getSource('s').setData({...b,features:b.features.map(f=>{const c=mv(f.properties.id,f.geometry.coordinates);return c?{...f,geometry:{type:'Point',coordinates:c}}:f})});
  map.getSource('k').setData({...k,features:k.features.map(f=>({...f,geometry:{type:'LineString',coordinates:f.geometry.coordinates.map(c=>mv(f.properties.id,c)).filter(Boolean)}}))});
 }
-function paint(){if(!ready)return;const[a,...sk]=features();raw=sk;map.getSource('r').setData(a);place();pick()}
-function pick(){if(!ready)return;for(const l of['pick','pickc'])map.setFilter(l,['==',['get','id'],S.id||'']);map.setFilter('sp',['==',['get','id'],S.id||'']);const x=by[S.id],dim=x&&x.mode!='station',here=x?.mode=='loop'?x.y[lyear(x)].at.map(a=>a[1]).filter(Boolean):[];for(const[l,o]of[['r',1],['bc',S.hue=='heat'?0:1],['rl',1],['rc',S.hue=='heat'?0:1]])map.setPaintProperty(l,'line-opacity',!dim||!o?o:here.length?['case',['in',['get','id'],['literal',here]],o,.13]:.22)}
+function paint(){if(!ready)return;shade();const[a,...sk]=features();raw=sk;map.getSource('r').setData(a);place();pick()}
+function pick(){if(!ready)return;for(const l of['pick','pickc'])map.setFilter(l,['==',['get','id'],S.id||'']);map.setFilter('sp',['==',['get','id'],S.id||'']);const x=by[S.id],dim=x&&x.mode!='station',loop=x?.mode=='loop';for(const[l,o]of[['r',1],['bc',S.hue=='heat'?0:1],['rl',1]])map.setPaintProperty(l,'line-opacity',!dim||!o||loop&&l!='rl'?o:.22)}
 let hotId='';function hot(id){if(!ready||id==hotId)return;hotId=id;for(const l of['hot','hotc'])map.setFilter(l,['==',['get','id'],id==S.id?'':id]);for(const b of document.querySelectorAll('#list .hot'))b.classList.remove('hot');if(id)row(id)?.classList.add('hot')}
 const row=id=>document.querySelector(`#list [data-id="${CSS.escape(id)}"]`);
 function bounds(id){const b=new maplibregl.LngLatBounds();let n=0;const go=c=>typeof c[0]=='number'?(b.extend(c),n++):c.forEach(go);const now=F.some(f=>f.properties.id==id&&f.properties.ys?.includes(S.year));for(const f of F)if(f.properties.id==id&&(!now||f.properties.ys.includes(S.year)))go(f.geometry.coordinates);return n?b:null}
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),wide=matchMedia('(min-width:821px)');
 function fit(b){const w=$('#map').clientWidth,side=wide.matches&&S.id&&w>640;map.fitBounds(b,{padding:{top:40,bottom:wide.matches?90:70,left:36,right:side?372:36},maxZoom:13,duration:calm.matches?0:700})}
 function select(id,opt={}){
- S.id=id&&by[id]?id:null;pin?.remove();
+ const was=by[S.id]?.mode=='loop';S.id=id&&by[id]?id:null;pin?.remove();
  for(const b of document.querySelectorAll('#list [aria-current=true]'))b.setAttribute('aria-current','false');
- card();pick();
+ card();was||by[S.id]?.mode=='loop'?paint():pick();
  if(S.id){const b=row(S.id);b?.setAttribute('aria-current','true');if(opt.scroll&&wide.matches)b?.scrollIntoView({block:'center'});if(ready&&!opt.still){const x=bounds(S.id);x&&fit(x)}if(opt.fromList&&!wide.matches)$('#mapbox').scrollIntoView({behavior:calm.matches?'auto':'smooth'})}
  try{history.replaceState(null,'',S.id?'#'+S.id:'#all')}catch{}
 }
 const BANDS=[['4','4–6a'],['6','6–9a'],['9','9a–3p'],['15','3–6p'],['18','6–9p'],['21','9p–12'],['24','12–4a']];
+const nth=n=>n+(n%100>10&&n%100<14?'th':['th','st','nd','rd'][n%10]||'th');
+const rankIn=(n,of,mode)=>n?`<button type="button" class="rank" data-rank="${mode}">${nth(n)} of ${of} ${({route:'routes',station:'stations',loop:'loops'})[mode]}</button>`:'';
+// open the ranking an item belongs to, at its row
+function toRank(mode){
+ stop();const r=by[S.id];S.mode=mode;if(!layer(r))S.on=new Set(LAY.map(l=>l[0]));S.q='';$('#q').value='';if(mode=='loop'){S.year=lyear(r);if(!isDay()){S.metric='wk';$('#metric').value='wk'}}
+ all();const b=row(S.id);b?.scrollIntoView({block:'center',behavior:calm.matches?'auto':'smooth'});b?.focus({preventScroll:true});
+}
 function loopCard(r){
  const c=$('#card'),Y=lyear(r),k=isDay()?S.metric:'wk',m=M[k],y=r.y[Y],full=R.filter(x=>x.mode=='loop'&&x.y[Y]).sort((a,b)=>b.y[Y][k]-a.y[Y][k]),L=S.mode=='loop'?shown:full,i=L.indexOf(r),ys=Object.keys(r.y),mx=Math.max(...ys.map(q=>r.y[q][k]))||1,top=Math.max(1,...y.at.map(a=>a[2]));
  const kw={wk:'weekday',sat:'Saturday',sun:'Sunday or holiday'}[k];c.hidden=false;
- c.innerHTML=`<div class="top"><h2>${esc(r.name)}${r.label=='Station'?' buses':''}</h2><button class="ib" id="up" aria-label="Previous in ranking" ${i>0?'':'disabled'}>↑</button><button class="ib" id="dn" aria-label="Next in ranking" ${i>=0&&i<L.length-1?'':'disabled'}>↓</button><button class="ib" id="x" aria-label="Close">×</button></div>${r.stn?`<div class="lns"><button type="button" data-l="${r.stn}" style="--k:var(--${grp(by[r.stn])})">Trains at this station</button></div>`:''}
- <p class="big">${day(y[k])}</p><p class="sub">people getting on buses here on an average ${kw}, fall ${Y}. Ranked ${full.indexOf(r)+1} of ${full.length} loops and exchanges</p>
+ c.innerHTML=`<div class="top"><h2>${esc(r.name)}${r.label=='Station'?' buses':''}</h2><button class="ib" id="up" aria-label="Previous in ranking" ${i>0?'':'disabled'}>↑</button><button class="ib" id="dn" aria-label="Next in ranking" ${i>=0&&i<L.length-1?'':'disabled'}>↓</button><button class="ib" id="x" aria-label="Close">×</button></div>${r.stn?`<div class="lns"><button type="button" data-l="${r.stn}" style="--k:var(--${grp(by[r.stn])})">${r.stn=='station-lonsdale-quay'?'SeaBus here':'Trains here'}</button></div>`:''}
+ <p class="big">${day(y[k])}</p><p class="sub">${m.u}${Y==S.year?'':`, ${Y}`}</p>${rankIn(full.indexOf(r)+1,full.length,'loop')}
  ${ys.map(q=>`<button type="button" class="yr ${q==Y?'on':''}" data-y="${q}" aria-label="${q}: ${day(r.y[q][k])}"><span>${q}</span><div style="width:${r.y[q][k]/mx*100}%"></div><span>${day(r.y[q][k])}</span></button>`).join('')}
- <dl><dt>Getting off, ${kw=='weekday'?kw:kw+'s'}</dt><dd>${day(y[k+'off'])}</dd>${['wk','sat','sun'].filter(q=>q!=k).map(q=>`<dt>${M[q].n}</dt><dd>${day(y[q])}</dd>`).join('')}</dl>
- <h3>Routes here, weekday boardings</h3><div class="at">${y.at.map(a=>`<button type="button" ${a[1]?`data-l="${a[1]}"`:'disabled'}><b>${esc(a[0])}</b><span>${esc(by[a[1]]?.name||'')}<i style="width:${a[2]/top*100}%"></i></span><b>${a[2]?day(a[2]):'<5'}</b></button>`).join('')}</div>
- <p class="note">Routes at every stop TransLink counts as part of this place. Figures under 5 a day are withheld, so routes may not add up to the total. TransLink does not publish loops by hour.</p>`;
- for(const b of c.querySelectorAll('[data-l]'))b.onclick=()=>select(b.dataset.l,{scroll:1});
+ <dl><dt>Getting off</dt><dd>${day(y[k+'off'])}</dd>${['wk','sat','sun'].filter(q=>q!=k).map(q=>`<dt>${M[q].n}</dt><dd>${day(y[q])}</dd>`).join('')}</dl>
+ <h3>Weekday riders by route${Y==S.year?'':`, ${Y}`}</h3><div class="at">${y.at.map(a=>`<button type="button" ${a[1]?`data-l="${a[1]}"`:'disabled'}><b>${esc(a[0])}</b><span>${esc(OLDNAME[a[0]]||by[a[1]]?.name||'')}<i style="width:${a[2]/top*100}%"></i></span><b>${a[2]?day(a[2]):'<5'}</b></button>`).join('')}</div>
+ <p class="note">Counts under 5 are hidden by TransLink.</p>`;
+ const go2=c.querySelector('.rank');if(go2)go2.onclick=()=>toRank(go2.dataset.rank);for(const b of c.querySelectorAll('[data-l]'))b.onclick=()=>select(b.dataset.l,{scroll:1});
  $('#x').onclick=()=>select(null);$('#up').onclick=()=>{select(L[i-1].id,{scroll:1});$('#up').focus()};$('#dn').onclick=()=>{select(L[i+1].id,{scroll:1});$('#dn').focus()};
 }
 function linesHere(r,parts,v){
  const top=Math.max(1,...parts.map(p=>p[1]||0)),gone=parts.filter(p=>p[1]==null).map(p=>lname(p[0])),got=parts.filter(p=>p[1]!=null).map(p=>p[0]),both=a=>a.every(l=>got.includes(l)),f=M[S.metric].f;
- const why=[];
- if(gone.length&&v!=null&&got.length)why.push(`TransLink gives no figure here for the ${gone.join(' or ')}, so the total leaves it out.`);
- if(gone.length&&v!=null&&!got.length)why.push('TransLink did not divide this count by line.');
- if(+S.year>=2016){
-  if(r.id=='station-waterfront'&&both(['expo-line','canada-line']))why.push('TransLink counts SkyTrain at the fare gates, for both lines together. They are divided here by the passengers leaving on each.');
-  else if(both(['expo-line','millennium-line']))why.push('TransLink counts both lines together. They are divided here by the passengers each carries beside the station.');}
- if(got.includes('seabus'))why.push('SeaBus counts northbound passengers only'+(S.year=='2021'?'.':+S.year<2017?', taken as half of all SeaBus passengers.':', worked out from the share going each way in fall.'));
- return `<h3>${M[S.metric].n} by line</h3><div class="at pt">${parts.map(([l,x])=>`<button type="button" data-l="${l}" style="--k:var(--${RAIL[l]})"><span>${esc(lname(l))}${x==null?'':`<i style="width:${x/top*100}%"></i>`}</span><b>${x==null?'No figure':f(x)}</b></button>`).join('')}</div>${why.map(t=>`<p class="note">${t}</p>`).join('')}<h3>By year</h3>`}
+ const why=[],split=+S.year>=2016&&(both(['expo-line','canada-line'])||both(['expo-line','millennium-line']));
+ if(gone.length&&v!=null)why.push(got.length?`Total leaves out ${gone.join(' and ')}.`:'Not counted by line this year.');
+ if(split)why.push('SkyTrain split between lines is estimated.');
+ if(got.includes('seabus'))why.push('SeaBus is northbound only'+(+S.year<2017?', estimated.':'.'));
+ return `<h3>${M[S.metric].n} by line</h3><div class="at pt">${parts.map(([l,x])=>`<button type="button" data-l="${l}" style="--k:var(--${RAIL[l]})"><span>${esc(lname(l))}${x==null?'':`<i style="width:${x/top*100}%"></i>`}</span><b>${x==null?'No data':f(x)}</b></button>`).join('')}</div>${why.length?`<p class="note">${why.join(' ')}</p>`:''}<h3>By year</h3>`}
 function card(){
  if(by[S.id]?.mode=='loop')return loopCard(by[S.id]);
  const c=$('#card'),r=by[S.id];c.hidden=!r;if(!r)return;
- const m=M[S.metric],v=val(r),y=r.y[S.year],st=r.mode=='station',L=st&&S.mode!='station'?sorted(x=>x.mode=='station'):shown,i=L.indexOf(r),full=st?sorted(x=>x.mode=='station'):order,ys=YEARS.filter(k=>r.y[k]),mx=Math.max(...ys.map(k=>r.y[k]?.[S.metric]||0))||1;
+ const m=M[S.metric],v=val(r),y=r.y[S.year],st=r.mode=='station',kd=kind(r),lit=layer(r),same=S.mode==kd&&lit,full=same?order:sorted(x=>kind(x)==kd&&(!lit||layer(x))),L=same?shown:full,i=L.indexOf(r),ys=YEARS.filter(k=>r.y[k]),mx=Math.max(...ys.map(k=>r.y[k]?.[S.metric]||0))||1;
  const many=st&&r.on.length>1;
  const row=(n,x,f)=>x==null?'':`<dt>${n}</dt><dd>${f(x)}</dd>`;
  const parts=many?r.on.map(l=>[l,r.y[S.year]?.p?.[l]?.[S.metric]??null]):[];
  let time='';
- if(st&&y?.hour){const t=Math.max(...y.hour,...y.off),hr=n=>(n%12||12)+(n<12?' am':' pm');time=[['Getting on, by hour',y.hour,'boardings'],['Getting off, by hour',y.off,'exits']].map(([h,a,u])=>`<h3>${h}</h3><div class="cols">${a.map((n,j)=>`<div style="height:${n/t*100}%" title="${hr(j)}: ${n.toLocaleString('en-CA')} ${u}"></div>`).join('')}</div><div class="ax"><span>12 am</span><span>6 am</span><span>noon</span><span>6 pm</span><span>11 pm</span></div><p class="note">Busiest hour starts at ${hr(a.indexOf(Math.max(...a)))}: about ${near(Math.max(...a),10)} ${u}.</p>`).join('')+`<p class="note">Average weekday${y.of?`, ${y.of} only`:''}. Both charts use the same scale.</p>`}
+ if(st&&y?.hour){const t=Math.max(...y.hour,...y.off),hr=n=>(n%12||12)+(n<12?' am':' pm');time=[['Getting on by hour',y.hour,'riders'],['Getting off by hour',y.off,'riders']].map(([h,a,u])=>`<h3>${h}</h3><div class="cols">${a.map((n,j)=>`<div style="height:${n/t*100}%" title="${hr(j)}: ${n.toLocaleString('en-CA')} ${u}"></div>`).join('')}</div><div class="ax"><span>12 am</span><span>6 am</span><span>noon</span><span>6 pm</span><span>11 pm</span></div><p class="note">Busiest at ${hr(a.indexOf(Math.max(...a)))}: ${near(Math.max(...a),10)}</p>`).join('')+`<p class="note">Weekdays${y.of?`, ${y.of} only`:''}</p>`}
  else if(y?.hour){const t=Math.max(...y.hour),h=y.hour.indexOf(t),hr=n=>(n%12||12)+(n<12?' am':' pm');
-  const what=r.id=='seabus'?'Passengers by hour, both directions':r.id=='west-coast-express'?'Weekday boardings by hour, all stations':'Passengers by hour, '+y.hourAt;
-  time=`<h3>${esc(what)}</h3><div class="cols">${y.hour.map((n,j)=>`<div style="height:${n/t*100}%" title="${hr(j)}: ${n.toLocaleString('en-CA')}"></div>`).join('')}</div><div class="ax"><span>12 am</span><span>6 am</span><span>noon</span><span>6 pm</span><span>11 pm</span></div><p class="note">Weekdays. Busiest clock hour starts at ${hr(h)}: about ${near(t,10)} people${/^(canada|expo|millennium)-line$/.test(r.id)?' in that direction, on the line’s busiest stretch':''}.</p>`}
- else if(y?.prof&&Object.keys(y.prof).length)time=`<h3>How full at the busiest point, fall weekdays</h3><div class="cols few" style="margin-top:22px">${BANDS.map(([k])=>`<div data-v="${y.prof[k]==null?'–':y.prof[k]+'%'}" style="height:${Math.min(100,(y.prof[k]||0)/Math.max(100,...Object.values(y.prof))*100)}%"></div>`).join('')}</div><div class="ax few">${BANDS.map(b=>`<span>${b[1]}</span>`).join('')}</div><p class="note">Share of capacity in the busier direction, by time of day.</p>`;
- c.innerHTML=`<div class="top"><h2>${esc(st?r.name+' Station':r.mode=='rail'?r.name:r.label+' '+r.name)}</h2><button class="ib" id="up" aria-label="Previous in ranking" ${i>0?'':'disabled'}>↑</button><button class="ib" id="dn" aria-label="Next in ranking" ${i>=0&&i<L.length-1?'':'disabled'}>↓</button><button class="ib" id="x" aria-label="Close">×</button></div>${st&&(r.on.length<2||r.loop)?`<div class="lns">${(r.on.length>1?[]:r.on).map(l=>`<button type="button" data-l="${l}" style="--k:var(--${RAIL[l]})">${esc(by[l].name)}</button>`).join('')}${r.loop?`<button type="button" data-l="${r.loop}">Buses here</button>`:''}</div>`:''}
- <p class="big">${v==null?'No data':m.f(v)}</p><p class="sub">${v==null?`TransLink gives no ${many&&parts.some(p=>p[1]!=null)?'total for this station':'figure'} for ${when()}`:`${m.u}, ${when()}${y.was?` (then the ${esc(y.was)})`:''}${st||inMode(r)?`. Ranked ${full.indexOf(r)+1} of ${full.length}${st?' stations':''}`:''}`}</p>
- ${many?linesHere(r,parts,v):''}${st&&S.year=='2011'&&r.on.some(l=>/^(expo|mill)/.test(l))&&v!=null?`<p class="note est">${r.on.includes('canada-line')?'Expo Line boardings are from':'From'} a count on a single weekday.</p>`:''}${/^201[45]$/.test(S.year)&&(r.id=='canada-line'||st&&r.on.includes('canada-line'))?'<p class="note est">TransLink says faulty sensors at some stations made this year’s Canada Line figures too low.</p>':''}${y?.all?.[S.metric]?`<p class="note est">Estimate. TransLink publishes Expo and Millennium as one total, ${m.f(y.all[S.metric])}. Of those, ${m.f(y.sh[S.metric])} board at the three stations on both lines and are divided between them.</p>`:''}${ys.map(k=>{const n=r.y[k]?.[S.metric];return `${(k=='2016'&&r.y[2015]&&(r.id=='canada-line'||st)||k=='2018'&&S.metric=='bph'&&r.mode!='rail'&&r.y[2016])?'<p class="brk">Counted a new way from here</p>':''}${k=='2022'&&r.mode!='rail'&&!st&&r.y[2019]&&['wk','sat','sun','yr','bph'].includes(S.metric)?'<p class="brk">Counted a new way from here</p>':''}<button type="button" class="yr ${k==S.year?'on':''}" data-y="${k}" aria-label="${k}: ${n==null?'no figure':m.f(n)}"><span>${k}</span><div style="width:${(n||0)/mx*100}%"></div><span>${n==null?'–':m.f(n)}</span></button>`}).join('')}
- ${time}<dl>${y?[S.metric!='wk'&&row('Weekday boardings',y.wk,day),S.metric!='sat'&&row('Saturday boardings',y.sat,day),S.metric!='sun'&&row('Sunday boardings',y.sun,day),S.metric!='yr'&&row('Boardings in the year',y.yr,big),S.metric!='bph'&&row('Boardings per hour of service',y.bph,M.bph.f),S.metric!='crowd'&&row('Overcrowded trips',y.crowd,M.crowd.f),row('On-time departures',y.otp,pct),row('Bunched buses',y.bunch,M.crowd.f),row('Average speed',y.kmh,x=>Math.round(x)+' km/h')].filter(Boolean).join(''):''}</dl>
- ${!r.map||y?.nomap?'<p class="note">No archived line was found for this route, so it is not on the map.</p>':r.chg?`<p class="note">The line drawn for it changed in ${r.chg.slice(0,-1).join(', ')}${r.chg.length>1?' and ':''}${r.chg.at(-1)}. Pick a year to see it.</p>`:''}`;
- for(const b of c.querySelectorAll('[data-l]'))b.onclick=()=>select(b.dataset.l,{scroll:1});$('#x').onclick=()=>select(null);$('#up').onclick=()=>{select(L[i-1].id,{scroll:1});$('#up').focus()};$('#dn').onclick=()=>{select(L[i+1].id,{scroll:1});$('#dn').focus()};
+  const what=r.id=='seabus'?'Riders by hour':r.id=='west-coast-express'?'Riders by hour':'Riders by hour, '+y.hourAt;
+  time=`<h3>${esc(what)}</h3><div class="cols">${y.hour.map((n,j)=>`<div style="height:${n/t*100}%" title="${hr(j)}: ${n.toLocaleString('en-CA')}"></div>`).join('')}</div><div class="ax"><span>12 am</span><span>6 am</span><span>noon</span><span>6 pm</span><span>11 pm</span></div><p class="note">Weekdays. Busiest at ${hr(h)}: ${near(t,10)}</p>`}
+ else if(y?.prof&&Object.keys(y.prof).length)time=`<h3>How full, weekdays</h3><div class="cols few" style="margin-top:22px">${BANDS.map(([k])=>`<div data-v="${y.prof[k]==null?'–':y.prof[k]+'%'}" style="height:${Math.min(100,(y.prof[k]||0)/Math.max(100,...Object.values(y.prof))*100)}%"></div>`).join('')}</div><div class="ax few">${BANDS.map(b=>`<span>${b[1]}</span>`).join('')}</div><p class="note">Busier direction, at the busiest point.</p>`;
+ c.innerHTML=`<div class="top"><h2>${esc(st?r.name+' Station':r.mode=='rail'?r.name:lab(r)+' '+nam(r))}</h2><button class="ib" id="up" aria-label="Previous in ranking" ${i>0?'':'disabled'}>↑</button><button class="ib" id="dn" aria-label="Next in ranking" ${i>=0&&i<L.length-1?'':'disabled'}>↓</button><button class="ib" id="x" aria-label="Close">×</button></div>${st&&(r.on.length<2||r.loop)?`<div class="lns">${(r.on.length>1?[]:r.on).map(l=>`<button type="button" data-l="${l}" style="--k:var(--${RAIL[l]})">${esc(lname(l))}</button>`).join('')}${r.loop?`<button type="button" data-l="${r.loop}">Buses here</button>`:''}</div>`:''}
+ <p class="big">${v==null?'No data':m.f(v)}</p><p class="sub">${v==null?`${when()}`:m.u+(est(r)?', estimated':'')}${y?.was?`. Now the ${esc(r.label)}`:''}</p>${v==null?'':rankIn(full.indexOf(r)+1,full.length,kd)}
+ ${many?linesHere(r,parts,v):''}${r.id=='station-lonsdale-quay'?`<p class="note est">Southbound SeaBus only${+S.year<2017?', estimated':''}.</p>`:''}${st&&S.year=='2011'&&r.on.some(l=>/^(expo|mill)/.test(l))&&v!=null?`<p class="note est">${r.on.includes('canada-line')?'Expo Line counted':'Counted'} on one day only.</p>`:''}${/^201[45]$/.test(S.year)&&(r.id=='canada-line'||st&&r.on.includes('canada-line'))?'<p class="note est">Canada Line is undercounted this year (faulty sensors).</p>':''}${y?.all?.[S.metric]?`<p class="note est">Estimated. TransLink counts Expo and Millennium together: ${m.f(y.all[S.metric])}.</p>`:''}${ys.map(k=>{const n=r.y[k]?.[S.metric];return `${(k=='2016'&&r.y[2015]&&(r.id=='canada-line'||st&&r.on[0]!='seabus')||k==(r.y[2017]?'2017':'2018')&&S.metric=='bph'&&r.mode!='rail'&&r.y[2016])?'<p class="brk">New counting method</p>':''}${k=='2022'&&r.mode!='rail'&&!st&&r.y[2019]&&['wk','sat','sun','yr','bph'].includes(S.metric)?'<p class="brk">New counting method</p>':''}<button type="button" class="yr ${k==S.year?'on':''}" data-y="${k}" aria-label="${k}: ${n==null?'no data':m.f(n)}"><span>${k}</span><div style="width:${(n||0)/mx*100}%"></div><span>${n==null?'–':m.f(n)}</span></button>`}).join('')}
+ ${time}<dl>${y?[S.metric!='wk'&&row('Weekday riders',y.wk,day),S.metric!='sat'&&row('Saturday riders',y.sat,day),S.metric!='sun'&&row('Sunday riders',y.sun,day),S.metric!='yr'&&row('Yearly riders',y.yr,big),S.metric!='bph'&&row('Riders per service hour',y.bph,M.bph.f),S.metric!='crowd'&&row('Overcrowded trips',y.crowd,M.crowd.f),row('On time',y.otp,pct),row('Bunched buses',y.bunch,M.crowd.f),row('Average speed',y.kmh,x=>Math.round(x)+' km/h')].filter(Boolean).join(''):''}</dl>
+ ${!r.map||y?.nomap?'<p class="note">Not on the map.</p>':r.chg?`<p class="note">Route changed in ${r.chg.slice(0,-1).join(', ')}${r.chg.length>1?' and ':''}${r.chg.at(-1)}.</p>`:''}`;
+ const go2=c.querySelector('.rank');if(go2)go2.onclick=()=>toRank(go2.dataset.rank);for(const b of c.querySelectorAll('[data-l]'))b.onclick=()=>select(b.dataset.l,{scroll:1});$('#x').onclick=()=>select(null);$('#up').onclick=()=>{select(L[i-1].id,{scroll:1});$('#up').focus()};$('#dn').onclick=()=>{select(L[i+1].id,{scroll:1});$('#dn').focus()};
 }
 function all(){list();card();paint()}
 $('#metric').onchange=e=>{S.metric=e.target.value;all()};$('#years').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='play')return play();stop();go(b.dataset.y);$(`#years [data-y="${S.year}"]`).focus()};
 $('#yn').onclick=e=>{const k=e.target.dataset.k;if(k){stop();S.metric=k;$('#metric').value=k;all()}};
 $('#card').addEventListener('click',e=>{const b=e.target.closest('.yr');if(b){stop();go(b.dataset.y);$(`#card [data-y="${S.year}"]`)?.focus()}});
 if(/\/transit(\/|$)/.test(location.pathname))$('#back').hidden=false;
-$('#key').onclick=e=>{const k=e.target.dataset.h;if(!k)return;S.hue=k;list();paint();if(ready)for(const l of['r','rl','hot','pick'])map.setPaintProperty(l,'line-color',hue());$(`#hue [data-h="${k}"]`).focus()};
+$('#key').onclick=e=>{const z=e.target.closest('[data-z]')?.dataset.z;if(z!=null){const n=+z;S.zones.has(n)?S.zones.delete(n):S.zones.add(n);if(!S.zones.size)S.zones=new Set(ZONES.map((_,i)=>i));list();if(ready)shade();$(`#key [data-z="${n}"]`).focus();return}const k=e.target.dataset.h;if(!k)return;S.hue=k;list();paint();if(ready)for(const l of['r','rl','hot','pick'])map.setPaintProperty(l,'line-color',hue());$(`#hue [data-h="${k}"]`).focus()};
+$('#lay').onclick=e=>{const k=e.target.closest('button')?.dataset.y1;if(!k)return;stop();S.on.has(k)?S.on.delete(k):S.on.add(k);if(!S.on.size)S.on=new Set(LAY.map(l=>l[0]));all();$(`#lay [data-y1="${k}"]`).focus()};
+const CREDIT={map:'',sat:'Imagery © <a href="https://www.esri.com/">Esri</a>, Maxar, Earthstar Geographics. ',pop:'Population: <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=1710015501">Statistics Canada</a>. ',jobs:'Jobs: <a href="https://www150.statcan.gc.ca/t1/tbl1/en/tv.action?pid=9810049601">Statistics Canada</a>. ',zone:'Zoning: <a href="https://zoning.sociology.ubc.ca/">UBC Sociology</a>, <a href="https://www.mountainmath.ca/mountain_math/metro_vancouver_zoning">MountainMath</a>, <a href="https://opendata.vancouver.ca/explore/dataset/zoning-districts-and-labels/">Vancouver</a>, Burnaby, Surrey and Coquitlam open data. '};
+$('#view').onclick=async e=>{const{v,a}=e.target.dataset;if(!v&&!a||v==S.view)return;if(v)S.view=v;else S.area.has(a)?S.area.delete(a):S.area.add(a);
+ const b=$('#mapbox');b.style.colorScheme=S.view=='sat'?'dark':'';b.dataset.view=S.view;b.toggleAttribute('data-areas',S.area.size>0);$('#cx').innerHTML=[S.view,...S.area].map(k=>CREDIT[k]).join('');list();if(ready)await view()};
+// stacked or over satellite, the emptiest areas are left clear
+const steps=(f,c)=>['step',['get',f],S.view=='sat'||S.area.size>1?'transparent':css(c+0),1e3,css(c+1),2500,css(c+2),5e3,css(c+3),1e4,css(c+4),2e4,css(c+5)];
+const fills={pop:()=>steps('d'+S.year.slice(2),'p'),jobs:()=>steps('j'+S.year.slice(2),'j'),zone:()=>['match',['get','c'],...ZONES.flatMap((_,i)=>[i,css('z'+i,S.view=='sat'?'light':0)]),'transparent']},FILE={pop:'population.json',jobs:'jobs.json',zone:'zoning.json'};
+// one area layer is solid; two or more, or any over satellite, let what is below show through
+function shade(){
+ for(const[k]of AREA)if(map.getLayer(k)){const o=S.view=='sat'?.5:S.area.size>1&&k!='zone'?.65:1;map.setPaintProperty(k,'fill-color',fills[k]());map.setPaintProperty(k,'fill-opacity',o);
+  if(k=='zone'){const f=['all',['<=',['get','a'],+S.year],['>=',['get','b'],+S.year],['in',['get','c'],['literal',[...S.zones]]]];map.setPaintProperty('zoneb','line-color',fills.zone());map.setPaintProperty('zoneb','line-opacity',o<1?0:1);for(const l of['zone','zoneb'])map.setFilter(l,f)}}
+}
+async function view(){
+ if(S.view=='sat'&&!map.getSource('sat')){map.addSource('sat',{type:'raster',tiles:['https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}'],tileSize:256,maxzoom:19});map.addLayer({id:'sat',type:'raster',source:'sat',paint:{'raster-brightness-max':.6,'raster-saturation':-.35}},'park')}
+ const show=(l,on)=>map.getLayer(l)&&map.setLayoutProperty(l,'visibility',on?'visible':'none');
+ show('sat',S.view=='sat');for(const l of['park','water','minor','major'])show(l,S.view!='sat');if(S.view!='sat'&&/^Satellite/.test($('#wait').textContent))$('#wait').textContent='';
+ for(const[k,n]of AREA){if(S.area.has(k)&&!map.getSource(k)){
+   map.addSource(k,{type:'geojson',data:{type:'FeatureCollection',features:[]},tolerance:.4});map.addLayer({id:k,type:'fill',source:k,paint:{'fill-color':fills[k](),'fill-antialias':false}},'water');
+   // zones stop at lot lines: a band about 24 m wide outside each closes the gaps the streets leave
+   if(k=='zone'){const m=q=>['interpolate',['exponential',2],['zoom'],8,q*24/200,18,q*24/.196];map.addLayer({id:'zoneb',type:'line',source:k,layout:{'line-join':'round'},paint:{'line-color':fills.zone(),'line-width':m(1),'line-offset':m(-.5)}},'zone')}
+   for(const l of['pop','jobs'])if(map.getLayer(l))map.moveLayer(l,'water');   // zoning stays underneath
+   get(FILE[k],'Loading '+n.toLowerCase()).then(d=>{map.getSource(k).setData(d);$('#wait').textContent=''},()=>{$('#wait').textContent=n+' did not load.';map.removeLayer(k);if(k=='zone')map.removeLayer('zoneb');map.removeSource(k)})}
+  show(k,S.area.has(k));if(k=='zone')show('zoneb',S.area.has(k))}
+ for(const l of['minor','major'])show(l,S.view!='sat'&&!S.area.has('zone'));
+ theme();paint();
+}
 $('#modes').onclick=e=>{const m=e.target.dataset.m;if(!m)return;stop();S.mode=m;if(m=='loop'){if(!LOOPY.includes(S.year))S.year=S.year<2021?'2019':S.year=='2021'?'2022':'2024';if(!isDay()){S.metric='wk';$('#metric').value='wk'}}all()};$('#q').oninput=e=>{S.q=e.target.value;all()};
 $('#list').onclick=e=>{const b=e.target.closest('button');if(b)select(b.dataset.id==S.id?null:b.dataset.id,{fromList:1})};
 $('#list').onmouseover=e=>{const b=e.target.closest('button');hot(b?b.dataset.id:'')};$('#list').onmouseleave=()=>hot('');
 addEventListener('keydown',e=>{if(e.key=='Escape'&&S.id)select(null)});
 addEventListener('hashchange',()=>{const h=location.hash.slice(1);if((by[h]?h:null)!=S.id)select(h,{scroll:1})});
-addEventListener('claude:export',e=>e.detail.setRows('#list',order.map(r=>({Rank:r.rank,Route:r.label,Name:r.name,[M[S.metric].n+' '+when()]:M[S.metric].f(val(r))}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',order.map(r=>({Rank:r.rank,Route:lab(r),Name:nam(r),[M[S.metric].n+' '+when()]:M[S.metric].f(val(r))}))));
 function at(p,d){const q=map.queryRenderedFeatures([[p.x-d,p.y-d],[p.x+d,p.y+d]],{layers:['lp','s','r','rl']}),o=new Map;let s=null;for(const f of q){const x=f.properties;if(f.layer.id=='s'||f.layer.id=='lp'){s??=x;continue}const k=x.id;if(!o.has(k)||x.v>o.get(k).v)o.set(k,x)}return{s,l:[...o.values()].sort((a,b)=>b.v-a.v)}}
-const line=x=>{const r=by[x.id];return `<span>${esc(r.mode=='rail'?r.name:r.label+' '+r.name)}${x.seg?`<br><small>${esc(x.seg)}</small>`:''}</span><b>${x.v==null?'No figure':M[S.metric].f(x.v)}</b>`};
+const line=x=>{const r=by[x.id];return `<span>${esc(r.mode=='rail'?r.name:lab(r)+' '+nam(r))}${x.seg?`<br><small>${esc(x.seg)}</small>`:''}</span><b>${x.v==null?'No data':M[S.metric].f(x.v)}</b>`};
 const CITY=[['Vancouver',-123.114,49.245],['Burnaby',-122.973,49.243],['Richmond',-123.137,49.155],['Surrey',-122.80,49.15],['Coquitlam',-122.793,49.292],['North Vancouver',-123.06,49.335],['West Vancouver',-123.18,49.342],['Delta',-123.04,49.095],['Langley',-122.63,49.09],['Maple Ridge',-122.585,49.228],['White Rock',-122.80,49.022],['New Westminster',-122.915,49.215],['Port Moody',-122.86,49.297],['UBC',-123.25,49.262],['YVR Airport',-123.182,49.192],['Tsawwassen',-123.09,49.012],['Mission',-122.30,49.142]];
 async function get(u,label){const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);const rd=r.body.getReader(),a=[];let n=0;for(;;){const{done,value}=await rd.read();if(done)break;a.push(value);n+=value.length;if(label)$('#wait').textContent=`${label} ${(n/1e6).toFixed(1)} MB`}return JSON.parse(await new Blob(a).text())}
 async function start(d){
@@ -300,13 +353,15 @@ async function start(d){
   const small=()=>{const z=map.getZoom();document.querySelectorAll('.city').forEach((e,i)=>e.style.display=z<9.6&&i>8||z>13.5?'none':'')};small();map.on('zoom',()=>{small();if(Math.abs(map.getZoom()-atZ)>.12)place()});map.on('zoomend',place);
   try{for(const g of await base)map.getSource(g.k).setData({type:'Feature',properties:{},geometry:{type:g.type,coordinates:g.coordinates}});$('#wait').textContent=''}catch(e){$('#wait').textContent='Streets did not load. Routes still work.'}
  });
- map.on('mousemove',e=>{if(!ready||pin.isOpen())return;const{s,l}=at(e.point,4);map.getCanvas().style.cursor=l.length||s?'pointer':'';hot(l.length==1?l[0].id:'');if(!l.length&&!s)return tip.remove();
-  tip.setLngLat(e.lngLat).setHTML((s?`<div class="t"><b>${esc(s.name)}${s.part?`<br><small>${esc(s.part)}</small>`:''}</b>${s.v<0?'':`<b>${(s.lp?day:M[S.metric].f)(s.v)}</b>`}</div><small>${s.v<0?'':s.lp?`bus boardings, fall ${s.y}. `:'boardings here. '}Click for details</small>`:'')+(s&&l.length?'<hr>':'')+l.slice(0,s?3:5).map(x=>`<div class="t">${line(x)}</div>`).join('')+(l.length>(s?3:5)?`<small>and ${l.length-(s?3:5)} more routes${s?'':'. Click to list them'}</small>`:'')).addTo(map)});
+ map.on('mousemove',e=>{if(!ready||pin.isOpen())return;const{s,l}=at(e.point,4);map.getCanvas().style.cursor=l.length||s?'pointer':'';hot(l.length==1?l[0].id:'');if(!l.length&&!s){const a={},ls=[...S.area].filter(k=>map.getLayer(k));if(ls.length)for(const f of map.queryRenderedFeatures(e.point,{layers:ls}))a[f.layer.id]??=f.properties;
+   const t=[a.pop&&`<b>${near(a.pop['d'+S.year.slice(2)],10)}</b> people per km²`,a.jobs&&`<b>${near(a.jobs['j'+S.year.slice(2)],10)}</b> jobs per km²`,a.zone&&`<b>${ZONES[a.zone.c]}</b>${a.zone.z&&a.zone.z!='CD'?` (${esc(a.zone.z)})`:''}`].filter(Boolean);return t.length?tip.setLngLat(e.lngLat).setHTML(t.join('<br>')).addTo(map):tip.remove()}
+  tip.setLngLat(e.lngLat).setHTML((s?`<div class="t"><b>${esc(s.name)}${s.part?`<br><small>${esc(s.part)}</small>`:''}</b>${s.v<0?'':`<b>${(s.lp?day:M[S.metric].f)(s.v)}</b>`}</div><small>${s.v<0?'':s.lp?'Bus riders here':'Riders here'}</small>`:'')+(s&&l.length?'<hr>':'')+l.slice(0,s?3:5).map(x=>`<div class="t">${line(x)}</div>`).join('')+(l.length>(s?3:5)?`<small>${l.length-(s?3:5)} more</small>`:'')).addTo(map)});
+ map.on('error',e=>{if(e.sourceId=='sat')$('#wait').textContent=/claude/.test(location.hostname+document.referrer)?'Satellite is blocked in this preview. It works on the live site.':'Satellite did not load.'});
  map.on('mouseout',()=>{tip.remove();hot('')});
  map.on('click',e=>{if(!ready)return;tip.remove();const{s,l}=at(e.point,wide.matches?4:12);if(s)return select(s.id,{scroll:1});if(!l.length)return;if(l.length==1)return select(l[0].id,{scroll:1});
-  pin.setLngLat(e.lngLat).setHTML(`<p>${l.length} routes here</p><div class="l">${l.map(x=>`<button type="button" data-id="${esc(x.id)}">${line(x)}</button>`).join('')}</div>`).addTo(map);
+  pin.setLngLat(e.lngLat).setHTML(`<p>${l.length} routes</p><div class="l">${l.map(x=>`<button type="button" data-id="${esc(x.id)}">${line(x)}</button>`).join('')}</div>`).addTo(map);
   const p=pin.getElement();p.onclick=v=>{const b=v.target.closest('[data-id]');if(b)select(b.dataset.id,{scroll:1})};p.onmouseover=v=>{const b=v.target.closest('[data-id]');hot(b?b.dataset.id:'')}});
- const theme=()=>{if(!ready)return;for(const[l,p,c]of[['bg','background-color','land'],['water','fill-color','water'],['park','fill-color','park'],['major','line-color','road'],['minor','line-color','road2'],['pickc','line-color','ink'],['rc','line-color','ink'],['bc','line-color','buscase'],['lp','circle-color','ink'],['lp','circle-stroke-color','bg'],['hotc','line-color','ink'],['kc','line-color','ink'],['k','line-color','bg'],['sp','circle-color','pick'],['sp','circle-stroke-color','bg'],['s','circle-stroke-color','ink']])map.setPaintProperty(l,p,css(c));map.setPaintProperty('s','circle-color',dotc());for(const l of['r','rl','hot','pick'])map.setPaintProperty(l,'line-color',hue())};
+ theme=()=>{if(!ready)return;shade();for(const[l,p,c]of[['bg','background-color','land'],['water','fill-color','water'],['park','fill-color','park'],['major','line-color','road'],['minor','line-color','road2'],['pickc','line-color','ink'],['bc','line-color','buscase'],['lp','circle-color','ink'],['lp','circle-stroke-color','bg'],['hotc','line-color','ink'],['kc','line-color','ink'],['k','line-color','bg'],['sp','circle-color','pick'],['sp','circle-stroke-color','bg'],['s','circle-stroke-color','ink']])map.setPaintProperty(l,p,css(c));map.setPaintProperty('s','circle-color',dotc());for(const l of['r','rl','hot','pick'])map.setPaintProperty(l,'line-color',hue())};
  const themeObs=new MutationObserver(theme);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
  window.__t={S,map,at,get order(){return order},get shown(){return shown}};
 }

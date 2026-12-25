@@ -16,7 +16,7 @@ by the report each file was published with.
 | 2011 | PDF route pages of the 2012, 2013 and 2015 reports | 2015 report: Canada Line, SeaBus, West Coast Express, one-day Expo and Millennium station counts |
 | 2012 to 2015 | PDF route pages of the 2012 to 2016 reports | 2015 and 2016 reports: Canada Line, SeaBus, West Coast Express (not 2013) |
 | 2016 | PDF route pages of the 2016 report | 2019 report |
-| 2017 | yearly totals, from the 2017 report's PDF | 2019 report |
+| 2017 | yearly totals, and boardings per hour for the 25 highest and 25 lowest routes, from the 2017 report's PDF | 2019 report |
 | 2018 | 2022 report; NightBus and a few others from the 2018 PDF | 2019 and 2022 reports |
 | 2019, 2022 | 2022 report | 2022 and 2023 reports |
 | 2020, 2021 | fall daily boardings only | fall daily boardings only (no SeaBus in 2020) |
@@ -42,8 +42,20 @@ by the report each file was published with.
   `python -I build/read_old_reports.py <dir>` downloads and reads them (needs PyMuPDF). Where reports overlap the newest is used; 99% of repeated figures agree.
   2010 is read too but not shown, as only 86 routes were found. Expo and Millennium have no totals before 2016, only one-day station counts in 2011.
 - Bus loops and exchanges (`source/exchanges/`, `build/fetch_exchanges.py`): TransLink's TSPR open data catalogue, falls of 2019 and 2022 to 2024.
-- Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. Local buses use a grey scale, the colour furthest from all the others:
-  pale to black on the light map, grey to white on the dark one.
+- Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. Local buses use a red scale, a hue
+  no TransLink service uses: pale to deep red on the light map, dark to bright red on the dark one, never white. On the dark map Expo, West Coast
+  Express and SeaBus are lightened so they can be seen without an outline.
+
+## Layers and map views
+
+- The five service buttons switch layers on and off in any mix. Lists, ranks, stations and the map follow them; switching the last one off brings all five back.
+- Satellite tiles come from Esri World Imagery and load only when chosen.
+- Population, Jobs and Zoning are separate layers that can be combined. `python build/fetch_land.py CACHE_DIR site` writes all three; its header explains the method.
+  - Population follows the year: 2016 and 2021 census areas scaled to Statistics Canada's July estimate for each municipality. Years between censuses are estimates, not counts, and 2011 to 2015 use the 2016 pattern.
+  - Jobs are the 2021 census by census tract of usual workplace. Other years keep that spread and move the regional total with Statistics Canada's yearly employment and the 2016 census total.
+  - Zoning is the UBC Sociology and MountainMath harmonised map, 2020. Vancouver has its own maps from 2011, 2015, 2017 and 2018 (Internet Archive), and Vancouver, Burnaby, Surrey and Coquitlam use today's maps from 2024.
+- Figures marked ~ are estimates (`est` in `routes.json`): 2017 weekday, Saturday and Sunday bus riders from each route's yearly total, and the Expo and Millennium lines for 2011 to 2015 from their combined yearly total (`source/older/rail_yearly_annual_report.csv`), split as in 2016.
+- A bus loop's dot sits at the rider-weighted middle of its stops, not TransLink's centre point, which can be over 100 m off. In years without loop counts, a loop's buses are the routes that reached it that year.
 
 ## Rebuilding
 
