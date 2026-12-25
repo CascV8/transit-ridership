@@ -88,7 +88,7 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:14px 0 0;font
 <div id="years" role="group" aria-label="Year"></div><p id="yn" aria-live="polite"></p>
 <div id="lay" class="w" role="group" aria-label="Services on the map"></div>
 <div id="modes" class="w" role="group" aria-label="List"></div>
-<label class="w"><span>Search</span><input id="q" type="search" placeholder="99 or Hastings" autocomplete="off"></label>
+<label class="w"><span>Search</span><input id="q" type="search" placeholder="99, 0-99 or Hastings" autocomplete="off"></label>
 </div>
 <div id="count" aria-live="polite"><span></span><span></span></div>
 <ol id="list"></ol>
@@ -143,7 +143,11 @@ const sorted=f=>R.filter(r=>f(r)&&val(r)!=null).sort((a,b)=>val(b)-val(a)),ranke
 // lines on the map: every service switched on, or only the matches while searching routes
 const drawn=()=>S.mode=='route'&&S.q?shown:[...sorted(r=>kind(r)=='route'&&layer(r)),...(S.year<2016?R.filter(r=>/^(expo|millennium)-line$/.test(r.id)&&layer(r)):[])];
 const nn=()=>({station:'stations',loop:'loops'})[S.mode]||'routes';
-const hit=r=>{const q=S.q.trim().toLowerCase();return !q||(/^\w?\d+$/.test(q)?r.label.toLowerCase().split('/').some(p=>p.startsWith(q)):(r.label+' '+r.name).toLowerCase().includes(q))};
+// "0-99", "C1-C30", "300-" and lists such as "0-99, R1-R6"
+const PART=/^([a-z]?)0*(\d+)(?:\s*(?:[-–—]|to)\s*(?:([a-z]?)0*(\d+))?)?$/,inPart=(l,q)=>{
+ const[,a,x,b,y]=q.match(PART),ranged=/[-–—]|to/.test(q);if(!ranged)return l.startsWith(q);
+ const m=l.match(/^([a-z]?)(\d+)$/);return !!m&&m[1]==a&&(!b||b==a)&&+m[2]>=+x&&(y==null||+m[2]<=+y)};
+const hit=r=>{const q=S.q.trim().toLowerCase(),ps=q.split(',').map(x=>x.trim()).filter(Boolean),l=r.label.toLowerCase();return !q||(ps.length&&ps.every(x=>PART.test(x))?ps.some(x=>l.split('/').some(p=>inPart(p,x))):(l+' '+r.name.toLowerCase()).includes(q))};
 let order=[],shown=[];
 function list(){
  order=ranked();const m=M[S.metric],top=order.length?val(order[0]):1;order.forEach((r,i)=>r.rank=i+1);
@@ -155,7 +159,7 @@ function list(){
  years();
  for(const b of $('#modes').children)b.setAttribute('aria-pressed',b.dataset.m==S.mode);for(const b of $('#view').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.a?S.area.has(b.dataset.a):b.dataset.v==S.view);
  $('#lay').innerHTML=LAY.map(([k,n,g])=>`<button type="button" data-y1="${k}" aria-pressed="${S.on.has(k)}">${S.hue=='heat'?'':g.map(x=>`<i${x=='bus'?' class="g"':''} style="--k:var(--${x})"></i>`).join('')}${n}</button>`).join('');
- $('#q').placeholder=S.mode=='loop'?'Newton or UBC':S.mode=='station'?'Metrotown':'99 or Hastings';
+ $('#q').placeholder=S.mode=='loop'?'Newton or UBC':S.mode=='station'?'Metrotown':'99, 0-99 or Hastings';
  const on=drawn();$('#key').innerHTML=`<b>${m.n}, ${when()}</b><div class="sz">${m.k.map((t,i)=>`<i style="--k:var(--${S.hue=='heat'?'c'+i:S.mode=='loop'||on.some(r=>grp(r)=='bus')?'b'+i:'ink'});--h:${Math.max(2,W[i])}px">${t}</i>`).join('')}</div>${[['pop','p','People',S.year],['jobs','j','Jobs',S.year=='2021'?2021:S.year+', estimated']].filter(a=>S.area.has(a[0])).map(([,c,n,y])=>`<b class="pt2">${n} per km², ${y}</b><div class="sz">${['<1k','1k','2.5k','5k','10k','20k+'].map((t,i)=>`<i style="--k:var(--${c}${i});--h:9px">${t}</i>`).join('')}</div>`).join('')}${S.area.has('zone')?`<b class="pt2">Zoning, ${S.year}</b><p class="keep">${S.year<2020?'Outside Vancouver, as of 2020.':S.year<2024?'As of 2020.':'Vancouver, Burnaby, Surrey and Coquitlam as of today, the rest as of 2020.'}</p><div class="zn" role="group" aria-label="Zone types">${ZONES.map((n,i)=>`<button type="button" data-z="${i}" aria-pressed="${S.zones.has(i)}"><i style="--k:var(--z${i})"></i>${n}</button>`).join('')}</div>`:''}${isDay()&&segs()&&on.some(r=>/^(expo|mill|can)$/.test(grp(r)))?'<p>SkyTrain thickness is riders between stations.</p>':''}<div id="hue" role="group" aria-label="Colour lines by">${[['type','By service'],['heat','By ridership']].map(([k,n])=>`<button type="button" data-h="${k}" aria-pressed="${S.hue==k}">${n}</button>`).join('')}</div>`;
 }
 const LOOPY=['2019','2022','2023','2024'];
