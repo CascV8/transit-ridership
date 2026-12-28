@@ -516,6 +516,40 @@ for r in ex('exchange_point'):
     v['at']=[[l,known.get(RENAMED.get(l,l.replace('68/70','68')),''),round(x['wk']),round(x['wkoff'])] for l,x in sorted(rows.items(),key=lambda z:-z[1]['wk']) if x['wk'] or x['wkoff']]
     e=loops.setdefault(n,dict(id='loop-'+re.sub('[^a-z0-9]+','-',n.lower()).strip('-'),label='Station' if r['Exchange_Primary_Type']=='Station' else 'Loop',name=FULL.get(n) or n+(' Station' if r['Exchange_Primary_Type']=='Station' else ' Loop' if r['Exchange_Primary_Type']=='Loop' else ' Exchange'),mode='loop',map=True,former=False,y={},stn=stid.get(n)))
     e['y'][y]=v;e['xy']=[round(float(r['Exch_Centre_Longitude']),5),round(float(r['Exch_Centre_Latitude']),5)]
+# 2025 loops: TransLink has no counts yet. Each route's riders at a loop in the last count grow as that route did, fall to fall, region-wide.
+HRS={'4':2,'6':3,'9':6,'15':3,'18':3,'21':3,'24':4}   # length of each time range
+def falls(v):
+    """Fall riders on one average day, by (route, year, day type), from one report's seasonal table."""
+    o=C.defaultdict(float);n=lambda x:0. if (x or '').strip() in('','NULL') else float(x.replace(',',''))
+    for r in csv.DictReader(open(f'{T}/{v}/tspr{v}_bus_yearlinedaytypeseasontimerange.csv',encoding='utf-8-sig')):
+        if r['Season']=='Fall':
+            l='/'.join(x.lstrip('0') for x in r['Lineno_renamed'].split('/'))
+            o[l,r['SeasonYear'],{'MF':'wk','SAT':'sat'}.get(r['DayType'].upper(),'sun')]+=2*HRS[r['Hour_Range']]*n(r['Average_Trips_Per_Clock_Hour_Per_Direction'])*n(r['Average_Boardings_Per_Trip'])
+    return o
+def onward(n,e,a,b,F):
+    """A loop's year b from its year a. Routes without fall figures follow the region; none more than doubles or halves."""
+    v={}
+    for k in('wk','sat','sun'):
+        both=[(F[l,a,d],F[l,b,d]) for l,y,d in list(F) if y==a and d==k and F.get((l,a,k)) and F.get((l,b,k))]
+        g0=sum(q for _,q in both)/sum(p for p,_ in both)
+        g=lambda l:max(.5,min(2,F[l,b,k]/F[l,a,k])) if F.get((l,a,k)) and F.get((l,b,k)) else g0
+        rows={l:x for l,x in at[n,a].items() if l!='SeaBus' and not re.search('Line|Express',l)}
+        for o in(k,k+'off'):
+            w=sum(x[o] for x in rows.values());v[o]=e['y'][a][o]*(sum(x[o]*g(l) for l,x in rows.items())/w if w else g0)
+        if k=='wk':v['at']=[[l,i,on*g(l),off*g(l)] for l,i,on,off in e['y'][a]['at']]
+    return v
+def tidy(x):return round(x,-2) if x>=1000 else round(x,-1) if x>=100 else round(x)
+import statistics
+for a,b in(('2022','2023'),('2023','2024')):          # how it would have done in years TransLink did count
+    F=falls(b)
+    for k in('wk','sat','sun'):
+        q=[(onward(n,e,a,b,F)[k],e['y'][a][k],e['y'][b][k]) for n,e in loops.items() if a in e['y'] and b in e['y'] and e['y'][b][k]>=1000]
+        print('loop estimate',a,'to',b,k,len(q),'loops, typical error %.1f%%'%(100*statistics.median(abs(x/z-1) for x,_,z in q)),'against %.1f%% for repeating the last count'%(100*statistics.median(abs(y/z-1) for _,y,z in q)),'within 10%%: %d and %d'%(sum(abs(x/z-1)<=.1 for x,_,z in q),sum(abs(y/z-1)<=.1 for _,y,z in q)))
+F=falls('2025')
+for n,e in loops.items():
+    if '2024' in e['y'] and '2025' not in e['y']:
+        v=onward(n,e,'2024','2025',F)
+        e['y']['2025']={**{k:int(tidy(x)) for k,x in v.items() if k!='at'},'at':sorted(([l,i,int(tidy(p)),int(tidy(q))] for l,i,p,q in v['at']),key=lambda z:-z[2]),'est':['wk','sat','sun']}
 shift=[]
 for e in loops.values():
     old=e.pop('xy');e['y']=dict(sorted(e['y'].items()));recs.append(e)
