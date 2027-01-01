@@ -42,6 +42,9 @@ by the report each file was published with.
   `python -I build/read_old_reports.py <dir>` downloads and reads them (needs PyMuPDF). Where reports overlap the newest is used; 99% of repeated figures agree.
   2010 is read too but not shown, as only 86 routes were found. Expo and Millennium have no totals before 2016, only one-day station counts in 2011.
 - Bus loops and exchanges (`source/exchanges/`, `build/fetch_exchanges.py`): TransLink's TSPR open data catalogue, falls of 2019 and 2022 to 2024.
+  2025 is not out yet, so it is an estimate (`est`): each route's riders at a loop in fall 2024, times that route's change from fall 2024 to fall 2025.
+  The build prints how the same method would have done. Typical weekday error is 3.4% for 2023 (10.0% if the last count is repeated) and 7.4% for 2024 (6.9%).
+  Once `build/fetch_exchanges.py` brings in 2025 counts, they replace the estimate.
 - Colours are from TransLink's brand guide, except Expo, which uses the dark blue in the schedule data. Local buses use a red scale, a hue
   no TransLink service uses: pale to deep red on the light map, dark to bright red on the dark one, never white. On the dark map Expo, West Coast
   Express and SeaBus are lightened so they can be seen without an outline.
