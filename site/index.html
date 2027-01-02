@@ -20,16 +20,18 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--pick);outline-offset:-2px}
 #app{display:grid;grid-template:minmax(0,1fr)/minmax(330px,410px) minmax(0,1fr);height:100%}
 #side{display:flex;flex-direction:column;border-right:1px solid var(--line);height:100%;overflow:hidden}
-header{padding:18px 18px 12px}h1{font-size:24px;line-height:1.1;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
+header{padding:14px 18px 10px}h1{font-size:24px;line-height:1.1;font-weight:800;margin:0 0 4px;letter-spacing:-.01em}
 h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}header p{margin:0;color:var(--dim);font-size:16px}
-#ctl{padding:0 18px 12px;display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-#years{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:0 0 -4px}
-#years button{height:44px;padding:3px 0 0;border:0;border-radius:6px;background:none;font-size:16px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-#years button:not([aria-pressed=true]):hover{background:var(--soft)}#years [aria-pressed=true]{background:var(--ink);color:var(--bg)}#years #play{border:1px solid var(--line);border-radius:6px;padding:0;display:grid;place-items:center}
+#ctl{padding:0 18px 12px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+#years{display:flex;align-items:center;gap:12px}
+#play{flex:none;width:44px;height:44px;border:1px solid var(--line);border-radius:6px;background:none;padding:0;display:grid;place-items:center}#play:hover{background:var(--soft)}
+#tl{flex:1;position:relative;height:44px;--w:20px}#year{appearance:none;-webkit-appearance:none;display:block;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+#year::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--at) 100% no-repeat var(--line)}#year::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(var(--ink),var(--ink)) 0/var(--at) 100% no-repeat var(--line)}
+#year::-webkit-slider-thumb{-webkit-appearance:none;width:var(--w);height:var(--w);margin-top:-8px;border:0;border-radius:50%;background:var(--ink)}#year::-moz-range-thumb{width:var(--w);height:var(--w);border:0;border-radius:50%;background:var(--ink)}
+#tl span{position:absolute;top:26px;font-size:14px;line-height:18px;color:var(--dim);font-variant-numeric:tabular-nums;pointer-events:none}#tl .b{right:0}#tl .now{left:calc(var(--w)/2 + (100% - var(--w))*var(--f));transform:translateX(-50%);color:var(--ink);font-weight:700}#tl .now.a{left:0;transform:none}#tl .now.z{left:auto;right:0;transform:none}#tl [hidden]{display:none}
 #years svg{width:16px;height:16px;fill:currentColor}
 #yn{font-size:14px;line-height:1.35;color:var(--dim);margin:0}#yn button{border:0;background:none;padding:0;color:var(--pick);text-decoration:underline;font-weight:600;white-space:nowrap}
-#back{display:inline-block;height:44px;line-height:44px;padding:1px 14px 0;border:1px solid var(--line);border-radius:6px;text-decoration:none;color:var(--ink);font-size:16px;font-weight:600;margin-bottom:8px}#back:hover{background:var(--soft)}#back[hidden]{display:none}
-label span{display:block;font-size:14px;color:var(--dim);margin-bottom:4px}
+#back{display:inline-block;position:relative;text-decoration:none;color:var(--dim);font-size:14px;font-weight:600;margin-bottom:2px}#back::after{content:"";position:absolute;inset:-14px -14px -6px -18px}#back:hover{color:var(--ink);text-decoration:underline}#back[hidden]{display:none}
 select,input[type=search]{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:var(--soft);padding:2px 10px 0;font-size:16px}
 #mapbox{position:relative;height:100%;color:var(--ink)}
 #modes,#hue,#view>div{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
@@ -82,13 +84,13 @@ dl{display:grid;grid-template-columns:1fr auto;gap:3px 12px;margin:14px 0 0;font
 </style></head><body>
 <main id="app">
 <section id="side" aria-label="Routes">
-<header><a id="back" href="../" hidden>← Back</a><h1>Metro Vancouver ridership map</h1><p>Thicker lines carry more riders.</p></header>
+<header><a id="back" href="../" hidden>← Home</a><h1>Metro Vancouver ridership map</h1><p>Thicker lines carry more riders.</p></header>
 <div id="ctl">
-<label><span>Show</span><select id="metric"></select></label>
-<div id="years" role="group" aria-label="Year"></div><p id="yn" aria-live="polite"></p>
+<select id="metric" aria-label="Riders to show"></select>
+<div id="years" role="group" aria-label="Year"><button type="button" id="play"></button><div id="tl"><input id="year" type="range" step="1" aria-label="Year"><span class="a"></span><span class="b"></span><span class="now"></span></div></div><p id="yn" aria-live="polite"></p>
 <div id="lay" class="w" role="group" aria-label="Services on the map"></div>
 <div id="modes" class="w" role="group" aria-label="List"></div>
-<label class="w"><span>Search</span><input id="q" type="search" placeholder="99, 0-99 or Hastings" autocomplete="off"></label>
+<input class="w" id="q" type="search" aria-label="Search" placeholder="99, 0-99 or Hastings" autocomplete="off">
 </div>
 <div id="count" aria-live="polite"><span></span><span></span></div>
 <ol id="list"></ol>
@@ -168,7 +170,9 @@ const LOOPY=['2019','2022','2023','2024','2025'];
 const isDay=()=>['wk','sat','sun'].includes(S.metric),segs=()=>F.some(f=>f.properties.seg&&f.properties['wk'+S.year]!=null);
 let timer=0;
 function years(){
- $('#years').innerHTML=`<button type="button" id="play" aria-label="${timer?'Pause':'Play through the years'}"><svg viewBox="0 0 16 16"><path d="${timer?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1.5v13L14 8z'}"/></svg></button>`+YEARS.map(y=>`<button type="button" data-y="${y}" aria-label="${y}" aria-pressed="${y==S.year}">’${y.slice(2)}</button>`).join('');
+ $('#play').setAttribute('aria-label',timer?'Pause':'Play through the years');$('#play').innerHTML=`<svg viewBox="0 0 16 16"><path d="${timer?'M3 2h4v12H3zM9 2h4v12H9z':'M3 1.5v13L14 8z'}"/></svg>`;
+ const i=YEARS.indexOf(S.year),z=YEARS.length-1,r=$('#year'),t=$('#tl'),[a,b,now]=t.querySelectorAll('span');r.max=z;r.value=i;r.setAttribute('aria-valuetext',S.year);t.style.setProperty('--f',i/z);r.style.setProperty('--at',i/z*100+'%');
+ a.textContent=YEARS[0];b.textContent=YEARS[z];now.textContent=S.year;now.className='now'+(i<1?' a':i==z?' z':'');a.hidden=i<3;b.hidden=i>z-3;
  const n=k=>R.filter(r=>inMode(r)&&r.y[S.year]?.[k]!=null).length,best=n('yr')>n('wk')?'yr':'wk',alt=best!=S.metric&&n(best)>2*n(S.metric);
  $('#yn').innerHTML=(S.mode=='loop'?S.year=='2025'?'Bus riders only, estimated from 2024 counts.':'Bus riders only, counted in fall.':S.year=='2017'&&isDay()?'Buses are estimated from their yearly totals.':NOTE[S.year]||'')+(alt?` <button type="button" data-k="${best}">Show ${best=='yr'?'yearly':'weekday'} riders</button>`:'');$('#yn').hidden=!$('#yn').textContent;
 }
@@ -298,7 +302,7 @@ function card(){
  const go2=c.querySelector('.rank');if(go2)go2.onclick=()=>toRank(go2.dataset.rank);for(const b of c.querySelectorAll('[data-l]'))b.onclick=()=>select(b.dataset.l,{scroll:1});$('#x').onclick=()=>select(null);$('#up').onclick=()=>{select(L[i-1].id,{scroll:1});$('#up').focus()};$('#dn').onclick=()=>{select(L[i+1].id,{scroll:1});$('#dn').focus()};
 }
 function all(){list();card();paint()}
-$('#metric').onchange=e=>{S.metric=e.target.value;all()};$('#years').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='play')return play();stop();go(b.dataset.y);$(`#years [data-y="${S.year}"]`).focus()};
+$('#metric').onchange=e=>{S.metric=e.target.value;all()};$('#play').onclick=play;$('#year').oninput=e=>{stop();go(YEARS[e.target.value])};
 $('#yn').onclick=e=>{const k=e.target.dataset.k;if(k){stop();S.metric=k;$('#metric').value=k;all()}};
 $('#card').addEventListener('click',e=>{const b=e.target.closest('.yr');if(b){stop();go(b.dataset.y);$(`#card [data-y="${S.year}"]`)?.focus()}});
 if(/\/transit(\/|$)/.test(location.pathname))$('#back').hidden=false;
